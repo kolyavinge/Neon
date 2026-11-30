@@ -1,6 +1,7 @@
 #pragma once
 
 #include <common/EventManager.h>
+#include <lib/calc/Vector3.h>
 #include <lib/di/Resolver.h>
 #include <lib/system.h>
 #include <render/common/ShaderProgramCollection.h>
@@ -11,6 +12,7 @@ class BackgroundRenderer : public Object {
 
     MainSceneBackgroundShaderProgram& _shader;
     VAORenderer& _vaoRenderer;
+    Vector3 _backgroundColor;
 
 public:
     static BackgroundRenderer* resolve(Resolver& resolver) {

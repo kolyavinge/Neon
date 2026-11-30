@@ -31,7 +31,8 @@ WorldObjectBuilder& WorldObjectBuilder::setGroundPrimitives(List<WorldPrimitive>
 WorldObjectBuilder& WorldObjectBuilder::setKind(WorldObjectKind kind) {
     Assert::isTrue(
         kind == WorldObjectKind::streetLight1 ||
-        kind == WorldObjectKind::building1);
+        kind == WorldObjectKind::building1 ||
+        kind == WorldObjectKind::tree1);
 
     _kind = kind;
 

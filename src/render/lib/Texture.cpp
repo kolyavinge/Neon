@@ -30,6 +30,14 @@ void Texture::init(GLuint id, GLint width, GLint height) {
     _height = height;
 }
 
+String& Texture::getName() {
+    return _name;
+}
+
+void Texture::setName(String name) {
+    _name = name;
+}
+
 GLuint Texture::getId() {
     return _id;
 }

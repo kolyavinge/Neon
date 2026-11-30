@@ -5,6 +5,7 @@
 
 class Texture : public Object {
 
+    String _name;
     GLuint _id;
     GLint _width;
     GLint _height;
@@ -20,6 +21,8 @@ public:
     Texture();
     ~Texture();
     void init(GLuint id, GLint width, GLint height);
+    String& getName();
+    void setName(String name);
     GLuint getId();
     GLint getWidth();
     GLint getHeight();

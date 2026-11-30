@@ -5,10 +5,12 @@
 RenderModel3dCollection::RenderModel3dCollection(
     AssetsDirectory& assetsDirectory,
     Model3dLoader& model3dLoader,
-    RenderModel3dLoader& renderModel3dLoader) :
+    RenderModel3dLoader& renderModel3dLoader,
+    FileSystem& fileSystem) :
     _assetsDirectory(assetsDirectory),
     _model3dLoader(model3dLoader),
-    _renderModel3dLoader(renderModel3dLoader) {
+    _renderModel3dLoader(renderModel3dLoader),
+    _fileSystem(fileSystem) {
 }
 
 void RenderModel3dCollection::loadAllModels() {
@@ -60,6 +62,10 @@ void RenderModel3dCollection::loadAllModels() {
             VisibilityState state = (VisibilityState)stateIndex;
             modelPath = models3dDirectory;
             modelPath.append(getModelNameFrom(kind, state));
+            if (!_fileSystem.fileExists(modelPath)) {
+                // TODO log
+                continue;
+            }
             _model3dLoader.load(modelPath, output tmpModel);
             tmpModel.setMaterial(Material::standardWithoutSpecular);
             transformModel(kind, tmpModel);
@@ -75,6 +81,7 @@ String RenderModel3dCollection::getModelNameFrom(WorldObjectKind kind, Visibilit
     if (kind == WorldObjectKind::metalFence1) name = "metal_fence_1_";
     else if (kind == WorldObjectKind::streetLight1) name = "street_light_1_";
     else if (kind == WorldObjectKind::building1) name = "building_1_";
+    else if (kind == WorldObjectKind::tree1) name = "tree_1_";
     else throw WrongWorldObjectKindException();
 
     if (state == VisibilityState::high) name.append("high.obj");
@@ -94,6 +101,8 @@ void RenderModel3dCollection::transformModel(WorldObjectKind kind, Model3d& mode
     } else if (kind == WorldObjectKind::streetLight1) {
         model.scale(WorldObjectData::getHightFor(kind) / measures.zLength);
     } else if (kind == WorldObjectKind::building1) {
+        model.scale(WorldObjectData::getHightFor(kind) / measures.zLength);
+    } else if (kind == WorldObjectKind::tree1) {
         model.scale(WorldObjectData::getHightFor(kind) / measures.zLength);
     }
 }

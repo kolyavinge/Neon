@@ -6,6 +6,7 @@ BackgroundRenderer::BackgroundRenderer(
     EventManager& eventManager) :
     _shader(shaderProgramCollection.mainSceneBackground),
     _vaoRenderer(vaoRenderer) {
+    _backgroundColor = Vector3(43, 37, 46).getNormalized();
     eventManager.attachToEvent(Events::onResizeScreen, [&](EventArgs& args) {
         ResizeScreenEventArgs& rsArgs = (ResizeScreenEventArgs&)args;
         _shader.use();
@@ -16,7 +17,7 @@ BackgroundRenderer::BackgroundRenderer(
 
 void BackgroundRenderer::render() {
     _shader.use();
-    _shader.setBackgroundColor(Vector3(43, 37, 46).getNormalized());
+    _shader.setBackgroundColor(_backgroundColor);
     _vaoRenderer.renderScreenQuad();
     _shader.unuse();
 }

@@ -16,6 +16,7 @@ void MoonlightRide::buildInternal() {
     makeRoadBarriers();
     makeStreetLights();
     //makeBuildings();
+    makeTrees();
     _globalLight.setDirection(Vector3(1.0f, -1.0f, -1.0f).getNormalized());
     _globalLight.setColor(Vector3(0.4f));
     setPlayerPosition();
@@ -322,10 +323,25 @@ void MoonlightRide::makeBuildings() {
         .build();
 }
 
+void MoonlightRide::makeTrees() {
+    WorldObjectBuilder builder;
+    builder
+        .setWorldPrimitiveResultList(_barrierPrimitives)
+        .setWorldObjectResultList(_worldObjects)
+        .setGroundPrimitives(_groundPrimitives);
+
+    builder
+        .setKind(WorldObjectKind::tree1)
+        .setPosition(Vector3(10.0f, 280.0f, 4.0f))
+        .setOffset(Vector3(0.0f, 40.0f, 0.0f))
+        .setCount(5)
+        .build();
+}
+
 void MoonlightRide::setPlayerPosition() {
     _playerCenter.set(Vector3(10.0f, 10.1f, 1.0f));
     //_playerCenter.set(Vector3(10.0f, 200.0f, 5.0f));
-    //_playerCenter.set(Vector3(10.0f, 270.0f, 4.0f));
+    _playerCenter.set(Vector3(8.0f, 280.0f, 4.0f));
     //_playerCenter.set(Vector3(10.0f, 1000.0f, 4.0f));
     //_playerCenter.set(Vector3(310.0f, 700.0f, 5.0f));
     //_playerCenter.set(Vector3(300.0f, 10.0f, -8.0f));

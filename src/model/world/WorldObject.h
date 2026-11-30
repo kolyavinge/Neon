@@ -9,6 +9,7 @@ enum class WorldObjectKind {
     metalFence1,
     streetLight1,
     building1,
+    tree1,
     _count
 };
 

@@ -16,6 +16,7 @@ private:
     void makeRoadBarriers();
     void makeStreetLights();
     void makeBuildings();
+    void makeTrees();
     void makeSplitPlanes();
     void setPlayerPosition();
 };

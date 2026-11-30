@@ -16,7 +16,7 @@ void TextureCollection::loadAllTextures() {
     auto loadWorldPrimitiveTextures = [&](const wchar_t* fileName, WorldPrimitiveKind kind) {
         String texturePath = texturesDirectory;
         texturePath.append(fileName);
-        _textureLoader.loadTexture(texturePath, output _worldPrimitiveTextures[(int)kind]);
+        _textureLoader.loadTexture(texturePath, TextureWrapMode::clampToEdge, TextureWrapMode::clampToEdge, output _worldPrimitiveTextures[(int)kind]);
     };
 
     loadWorldPrimitiveTextures(L"asphalt1.png", WorldPrimitiveKind::asphalt1);
