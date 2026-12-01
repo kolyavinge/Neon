@@ -1,5 +1,6 @@
 #pragma once
 
+#include <lib/Random.h>
 #include <lib/calc/Vector3.h>
 #include <lib/system.h>
 #include <model/world/WorldObject.h>
@@ -15,7 +16,12 @@ class WorldObjectBuilder : public Object {
     float _angle;
     Vector3 _color;
     Vector3 _offset;
+    bool _isRandomRotationEnable;
+    bool _isRandomScaleEnable;
+    float _randomScaleFrom;
+    float _randomScaleTo;
     int _count;
+    Random _rand;
 
 public:
     WorldObjectBuilder();
@@ -27,6 +33,8 @@ public:
     WorldObjectBuilder& setRotation(float angle);
     WorldObjectBuilder& setColor(float intensity, Vector3 color);
     WorldObjectBuilder& setOffset(Vector3 offset);
+    WorldObjectBuilder& setRandomRotation();
+    WorldObjectBuilder& setRandomScale(float from, float to);
     WorldObjectBuilder& setCount(int count);
     WorldObjectBuilder& build();
 

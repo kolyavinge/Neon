@@ -52,6 +52,7 @@ public:
     Mesh& getMesh(int index);
     int getMeshesCount();
     Texture& createNewTexture();
+    void addTexture(Texture& texture);
     Texture& getTexture(int index);
     Collection<Texture*>& getTextures();
     int getTexturesCount();

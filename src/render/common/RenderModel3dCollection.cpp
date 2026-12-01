@@ -56,6 +56,8 @@ void RenderModel3dCollection::loadAllModels() {
     tmpModel.clear();
 
     // world objects
+    List<Texture*> objectKindShareTextures;
+    _model3dLoader.setShareTextures(&objectKindShareTextures);
     for (int kindIndex = 0; kindIndex < (int)WorldObjectKind::_count; kindIndex++) {
         WorldObjectKind kind = (WorldObjectKind)kindIndex;
         for (int stateIndex = 0; stateIndex < (int)VisibilityState::_count; stateIndex++) {
@@ -72,7 +74,9 @@ void RenderModel3dCollection::loadAllModels() {
             _renderModel3dLoader.load(tmpModel, output _worldObjects[(int)kind][(int)state]);
             tmpModel.clear();
         }
+        objectKindShareTextures.clear();
     }
+    _model3dLoader.setShareTextures(nullptr);
 }
 
 String RenderModel3dCollection::getModelNameFrom(WorldObjectKind kind, VisibilityState state) {

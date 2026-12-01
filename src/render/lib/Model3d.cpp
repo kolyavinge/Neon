@@ -107,6 +107,10 @@ Texture& Model3d::createNewTexture() {
     return *tex;
 }
 
+void Model3d::addTexture(Texture& texture) {
+    _textures.add(&texture);
+}
+
 Texture& Model3d::getTexture(int index) {
     return *_textures[index];
 }

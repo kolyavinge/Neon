@@ -13,13 +13,20 @@ Model3dLoader::Model3dLoader(
     TextureLoader& textureLoader) :
     _fileSystem(fileSystem),
     _textureLoader(textureLoader) {
+    _shareTextures = nullptr;
+}
+
+void Model3dLoader::setShareTextures(List<Texture*>* shareTextures) {
+    _shareTextures = shareTextures;
 }
 
 void Model3dLoader::load(String& modelFilePath, output Model3d& model3d) {
     Assimp::Importer importer;
-    char filePath[1024];
+    char filePath[1024] = {};
     modelFilePath.getCharPointer(filePath, 1024);
-    const aiScene& aiScene = *importer.ReadFile(filePath, aiProcess_Triangulate);
+    // флаг aiProcess_Triangulate использовать не нужно
+    // все модели должны быть уже преобразованы соответствующим образом
+    const aiScene& aiScene = *importer.ReadFile(filePath, 0);
     loadTextures(modelFilePath, aiScene, output model3d);
     loadMeshes(aiScene, output model3d);
 }
@@ -39,7 +46,7 @@ void Model3dLoader::loadMeshes(const aiScene& aiScene, output Model3d& model3d) 
             mesh.texCoords.prepareEnoughCapacity(2 * (int)aiMesh.mNumVertices);
             mesh.texture = findTexture(aiScene, aiMesh, model3d);
             loadTexture = true;
-        } else if (aiGetMaterialColor(aiMaterial, AI_MATKEY_COLOR_DIFFUSE, output &diffuseColor) == AI_SUCCESS) {
+        } else if (aiGetMaterialColor(aiMaterial, AI_MATKEY_COLOR_DIFFUSE, output & diffuseColor) == AI_SUCCESS) {
             mesh.colors.prepareEnoughCapacity(4 * (int)aiMesh.mNumVertices);
             loadColor = true;
         }
@@ -68,6 +75,7 @@ void Model3dLoader::loadMeshes(const aiScene& aiScene, output Model3d& model3d) 
                 mesh.faces.add(face.mIndices[1]);
                 mesh.faces.add(face.mIndices[2]);
             } else if (face.mNumIndices == 2) {
+                // это для моделей с низкой детализацией (shape)
                 mesh.faces.add(face.mIndices[0]);
                 mesh.faces.add(face.mIndices[1]);
                 mesh.faces.add(face.mIndices[1]);
@@ -82,19 +90,31 @@ void Model3dLoader::loadTextures(String& modelFilePath, const aiScene& aiScene, 
     String modelDirectoryPath = Path::getDirectoryPath(modelFilePath);
     for (unsigned int i = 0; i < aiScene.mNumMaterials; i++) {
         aiMaterial* material = aiScene.mMaterials[i];
-        if (material->GetTextureCount(aiTextureType_DIFFUSE) > 0) {
-            aiString texturePath;
-            aiTextureMapMode mapMode[2] = { aiTextureMapMode_Wrap, aiTextureMapMode_Wrap };
-            if (material->GetTexture(aiTextureType_DIFFUSE, 0, output &texturePath, nullptr, nullptr, nullptr, nullptr, mapMode) == AI_SUCCESS) {
-                String fullTextureFileName = modelDirectoryPath;
-                fullTextureFileName.append(L"\\");
-                fullTextureFileName.append(texturePath.C_Str());
-                TextureWrapMode wrapS = getTextureWrapMode(mapMode[0]);
-                TextureWrapMode wrapT = getTextureWrapMode(mapMode[1]);
-                Texture& texture = model3d.createNewTexture();
-                _textureLoader.loadTexture(fullTextureFileName, wrapS, wrapT, output texture);
-                texture.setName(texturePath.C_Str());
-            }
+        if (material->GetTextureCount(aiTextureType_DIFFUSE) == 0) continue;
+        aiString texturePath;
+        aiTextureMapMode mapMode[2] = { aiTextureMapMode_Wrap, aiTextureMapMode_Wrap };
+        if (material->GetTexture(aiTextureType_DIFFUSE, 0, output & texturePath, nullptr, nullptr, nullptr, nullptr, mapMode) != AI_SUCCESS) {
+            continue;
+        }
+        String texturePathStr = texturePath.C_Str();
+        // ищим текстуру среди уже загруженных
+        Texture** findedTexture = nullptr;
+        if (_shareTextures != nullptr &&
+            _shareTextures->find([&](Texture*& t) { return t->getName().equals(texturePathStr); }, output findedTexture)) {
+            model3d.addTexture(**findedTexture);
+            continue;
+        }
+        // не нашли - грузим новую
+        String fullTextureFileName = modelDirectoryPath;
+        fullTextureFileName.append(L"\\");
+        fullTextureFileName.append(texturePath.C_Str());
+        TextureWrapMode wrapS = getTextureWrapMode(mapMode[0]);
+        TextureWrapMode wrapT = getTextureWrapMode(mapMode[1]);
+        Texture& newTexture = model3d.createNewTexture();
+        _textureLoader.loadTexture(fullTextureFileName, wrapS, wrapT, output newTexture);
+        newTexture.setName(texturePathStr);
+        if (_shareTextures != nullptr) {
+            _shareTextures->add(&newTexture);
         }
     }
 }
@@ -114,7 +134,7 @@ Texture* Model3dLoader::findTexture(const aiScene& aiScene, aiMesh& aiMesh, Mode
     aiMaterial* material = aiScene.mMaterials[aiMesh.mMaterialIndex];
     if (material->GetTextureCount(aiTextureType_DIFFUSE) > 0) {
         aiString texturePath;
-        if (material->GetTexture(aiTextureType_DIFFUSE, 0, output &texturePath) == AI_SUCCESS) {
+        if (material->GetTexture(aiTextureType_DIFFUSE, 0, output & texturePath) == AI_SUCCESS) {
             Texture** findedTexture = nullptr;
             String texturePathStr = texturePath.C_Str();
             if (model3d.getTextures().find([&](Texture*& t) { return t->getName().equals(texturePathStr); }, output findedTexture)) {

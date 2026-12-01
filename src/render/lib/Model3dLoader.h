@@ -20,6 +20,7 @@ class Model3dLoader : public Object {
 
     FileSystem& _fileSystem;
     TextureLoader& _textureLoader;
+    List<Texture*>* _shareTextures;
 
 public:
     static Model3dLoader* resolve(Resolver& resolver) {
@@ -32,6 +33,7 @@ public:
         FileSystem& fileSystem,
         TextureLoader& textureLoader);
 
+    void setShareTextures(List<Texture*>* shareTextures);
     void load(String& modelFilePath, output Model3d& model3d);
 
 private:

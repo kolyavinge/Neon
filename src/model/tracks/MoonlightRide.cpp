@@ -223,7 +223,7 @@ void MoonlightRide::makeRoadBarriers() {
         .build()
         .setDirection(Vector3(-1.0f, 0.0f, 0.0f))
         .calculateZ()
-        .setCount(21)
+        .setCount(20)
         .build()
         .rotateDirection(-Math::piQuarter)
         .setCount(1)
@@ -332,18 +332,46 @@ void MoonlightRide::makeTrees() {
 
     builder
         .setKind(WorldObjectKind::tree1)
-        .setPosition(Vector3(10.0f, 280.0f, 4.0f))
-        .setOffset(Vector3(0.0f, 40.0f, 0.0f))
-        .setCount(5)
+        .setPosition(Vector3(300.0f, 620.0f, -18.0f))
+        .setOffset(Vector3(0.0f, -42.4f, 0.0f))
+        .setRandomRotation()
+        .setRandomScale(0.8f, 1.5f)
+        .setCount(8)
+        .build()
+        .setOffset(Vector3(-8.0f, -38.6f, 0.0f))
+        .setRandomRotation()
+        .setRandomScale(0.8f, 1.5f)
+        .setCount(3)
+        .build()
+        .setOffset(Vector3(4.0f, -40.0f, 0.0f))
+        .setRandomRotation()
+        .setRandomScale(0.8f, 1.5f)
+        .setCount(3)
+        .build();
+
+    // длинная прямая
+    builder
+        .setKind(WorldObjectKind::tree1)
+        .setPosition(Vector3(1.0f, 269.2f, 4.0f))
+        .setOffset(Vector3(0.0f, 46.4f, 0.0f))
+        .setRandomRotation()
+        .setRandomScale(0.8f, 1.5f)
+        .setCount(18)
+        .build()
+        .setPosition(Vector3(10.0f, 281.0f, 4.0f))
+        .setOffset(Vector3(0.0f, 44.6f, 0.0f))
+        .setRandomRotation()
+        .setRandomScale(0.8f, 1.5f)
+        .setCount(18)
         .build();
 }
 
 void MoonlightRide::setPlayerPosition() {
-    _playerCenter.set(Vector3(10.0f, 10.1f, 1.0f));
+    _playerCenter.set(Vector3(10.0f, 10.1f, 5.0f));
     //_playerCenter.set(Vector3(10.0f, 200.0f, 5.0f));
-    _playerCenter.set(Vector3(8.0f, 280.0f, 4.0f));
+    //_playerCenter.set(Vector3(8.0f, 280.0f, 4.0f));
     //_playerCenter.set(Vector3(10.0f, 1000.0f, 4.0f));
-    //_playerCenter.set(Vector3(310.0f, 700.0f, 5.0f));
+    //_playerCenter.set(Vector3(310.0f, 700.0f, -10.0f));
     //_playerCenter.set(Vector3(300.0f, 10.0f, -8.0f));
-    //_playerRotationAngle = Math::piHalf;
+    //_playerRotationAngle = Math::pi;
 }

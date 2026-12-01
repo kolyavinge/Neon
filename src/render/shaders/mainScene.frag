@@ -94,5 +94,5 @@ void main() {
         }
         FragColor *= vec4(diffuse + specular + ambient, alphaFactor);
     }
-    FragColor *= 1.5; // общая контрастность
+    FragColor *= vec4(vec3(1.5), 1.0); // общая контрастность
 }

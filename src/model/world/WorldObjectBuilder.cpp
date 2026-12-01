@@ -10,6 +10,10 @@ WorldObjectBuilder::WorldObjectBuilder() {
     _groundPrimitives = nullptr;
     _kind = (WorldObjectKind)-1;
     _angle = 0.0f;
+    _isRandomRotationEnable = false;
+    _isRandomScaleEnable = false;
+    _randomScaleFrom = 0.0f;
+    _randomScaleTo = 0.0f;
     _count = 1;
 }
 
@@ -61,6 +65,19 @@ WorldObjectBuilder& WorldObjectBuilder::setOffset(Vector3 offset) {
     return *this;
 }
 
+WorldObjectBuilder& WorldObjectBuilder::setRandomRotation() {
+    _isRandomRotationEnable = true;
+    return *this;
+}
+
+WorldObjectBuilder& WorldObjectBuilder::setRandomScale(float from, float to) {
+    _isRandomScaleEnable = true;
+    _randomScaleFrom = from;
+    _randomScaleTo = to;
+
+    return *this;
+}
+
 WorldObjectBuilder& WorldObjectBuilder::setCount(int count) {
     _count = count;
     return *this;
@@ -72,12 +89,21 @@ WorldObjectBuilder& WorldObjectBuilder::build() {
         _position.z = getGroundZ(_position);
         boundaryPoints[0] = _position;
         Vector3 frontNormal = Math::rotatePoint(CommonConstants::frontAxis, _angle, CommonConstants::upAxis, CommonConstants::axisOrigin);
-        WorldObject object(_kind, _position, boundaryPoints, frontNormal, CommonConstants::upAxis);
+        if (_isRandomRotationEnable) {
+            frontNormal = Math::rotatePoint(frontNormal, _rand.getFloat(-Math::piDouble, Math::piDouble), CommonConstants::upAxis, CommonConstants::axisOrigin);
+        }
+        float scale = 1.0f;
+        if (_isRandomScaleEnable) {
+            scale = _rand.getFloat(_randomScaleFrom, _randomScaleTo);
+        }
+        WorldObject object(_kind, _position, boundaryPoints, frontNormal, CommonConstants::upAxis, scale);
         makeLightIfNeed(object);
         _resultObjects->add(object);
         _position.add(_offset);
     }
 
+    _isRandomRotationEnable = false;
+    _isRandomScaleEnable = false;
     _count = 1;
 
     return *this;

@@ -59,6 +59,7 @@ void WorldSegmentRenderer::renderWorldSegment(
     }
 
     // render ground
+    shader.setAlphaFactor(1.0f);
     shader.useTexture(withDetails);
     shader.enableInstances(false);
     shader.setModelMatrix(TransformMatrix4::identity);
@@ -90,10 +91,13 @@ void WorldSegmentRenderer::renderWorldSegment(
         for (int meshIndex = 0; meshIndex < objectRenderModel.getMeshesCount(); meshIndex++) {
             RenderMesh& mesh = objectRenderModel.getMesh(meshIndex);
             if (withDetails) {
+                //glEnable(GL_BLEND);
+                //glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                 mesh.texture->bind(GL_TEXTURE0);
                 shader.setMaterial(mesh.material);
             }
             _vaoRenderer.renderInstances(mesh.vao, info.count);
+            //glDisable(GL_BLEND);
         }
     }
 }

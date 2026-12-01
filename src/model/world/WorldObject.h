@@ -38,7 +38,14 @@ class WorldObject : public Object {
 
 public:
     WorldObject();
-    WorldObject(WorldObjectKind kind, Vector3 basePoint, Collection<Vector3>& boundaryPoints, Vector3 frontNormal, Vector3 upNormal);
+    WorldObject(
+        WorldObjectKind kind,
+        Vector3 basePoint,
+        Collection<Vector3>& boundaryPoints,
+        Vector3 frontNormal,
+        Vector3 upNormal,
+        float scale = 1.0f);
+
     WorldObjectKind getKind();
     Collection<Vector3>& getBoundaryPoints();
     bool hasLight();
@@ -47,5 +54,5 @@ public:
     TransformMatrix4& getModelMatrix();
 
 private:
-    void calculateModelMatrix();
+    void calculateModelMatrix(float scale);
 };
