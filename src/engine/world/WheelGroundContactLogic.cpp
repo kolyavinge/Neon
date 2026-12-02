@@ -12,10 +12,10 @@ void WheelGroundContactLogic::init(WorldSegmentCollection& segmentCollection) {
 
 bool WheelGroundContactLogic::resolveWheelGroundContacts(Vehicle& vehicle) {
     int wheelsWithSameGroundContact = 0;
-    bool isVehicleStopped = Numeric::floatEquals(vehicle.getLinearVelocity().getLength(), 0.0f, VehicleConstants::linearVelocityEps);
+    float vehicleLinearVelocity = vehicle.getLinearVelocity().getLength();
+    bool isVehicleStopped = Numeric::floatEquals(vehicleLinearVelocity, 0.0f, VehicleConstants::linearVelocityEps);
     Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
-    // бот все время в движении => для него можно точность взять по-меньше
-    float collisionEps = vehicle.isPlayer() ? 0.0001f : 0.001f;
+    float collisionEps = vehicleLinearVelocity > 15.0f ? 0.001f : 0.0001f;
     for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         Spring& spring = vehicle.getSpring(wheelIndex);
