@@ -23,7 +23,7 @@ class VehiclesCollisionLogic : public Object {
 
 public:
     VehiclesCollisionLogic();
-    bool resolveVehiclesCollision(Collection<Vehicle>& vehicles);
+    Array<bool, GameConstants::maxVehiclesCount> resolveVehiclesCollision(Collection<Vehicle>& vehicles);
 
 private:
     void findVehiclesCollision(Collection<Vehicle>& vehicles);

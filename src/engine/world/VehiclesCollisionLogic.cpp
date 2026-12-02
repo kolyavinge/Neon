@@ -6,8 +6,10 @@ VehiclesCollisionLogic::VehiclesCollisionLogic() {
     _anyCollisionsFound = false;
 }
 
-bool VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
+Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
     // ищим коллизии
+
+    Array<bool, GameConstants::maxVehiclesCount> anyVehicleCollisions;
 
     for (int i = 0; i < _collisionInfo.getCount(); i++) {
         _collisionInfo[i].collisionPoints.clear();
@@ -17,7 +19,7 @@ bool VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehic
     _anyCollisionsFound = false;
     findVehiclesCollision(vehicles);
     _calculatedBodyPlanesCache.fillZero();
-    if (!_anyCollisionsFound) return false;
+    if (!_anyCollisionsFound) return anyVehicleCollisions;
 
     // устраняем коллизии
 
@@ -40,9 +42,10 @@ bool VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehic
         if (collisionInfo.collisionPoints.getCount() == 0) continue;
         Vector3 longestCollisionDepth = Vector3::getLongest(collisionInfo.collisionDepths);
         vehicle.moveByVector(longestCollisionDepth);
+        anyVehicleCollisions[vehicle.getId()] = true;
     }
 
-    return true;
+    return anyVehicleCollisions;
 }
 
 void VehiclesCollisionLogic::findVehiclesCollision(Collection<Vehicle>& vehicles) {

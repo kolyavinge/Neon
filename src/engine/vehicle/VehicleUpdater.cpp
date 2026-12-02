@@ -22,6 +22,7 @@ VehicleUpdater::VehicleUpdater(
 
 void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
     const float dt = CommonConstants::modelDeltaTimeSec;
+    Array<bool, GameConstants::maxVehiclesCount> anyBarrierCollisions;
 
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
@@ -36,24 +37,11 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
         _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle);
         _forceLogic.calculateAndApplyForces(vehicle);
         vehicle.calculateBodyPosition();
-        _barrierCollisionLogic.resolveBarrierCollisions(vehicle);
-        // после поиска соударений габаритные точки кузова будут скорректированы
-    }
-
-    _vehiclesCollisionLogic.resolveVehiclesCollision(vehicles);
-    // после поиска соударений габаритные точки кузова будут скорректированы
-
-    for (int i = 0; i < vehicles.getCount(); i++) {
-        Vehicle& vehicle = vehicles[i];
-        if (vehicle.isFrozen()) continue;
         vehicle.calculatePositionForAllSprings();
         bool wheelsHaveNewGroundContacts = _wheelGroundContactLogic.resolveWheelGroundContacts(vehicle);
         if (wheelsHaveNewGroundContacts) {
             // рассчитываем новую позицию
             vehicle.calculateLengthForAllSprings();
-            if (_barrierCollisionLogic.resolveBarrierCollisions(vehicle)) {
-                vehicle.calculatePositionForAllSprings();
-            }
             vehicle.calculateCenterVelocityForAllWheels();
             vehicle.calculateBodyPosition();
             _wheelLogic.updateFrontAndOutsideNormals(vehicle);
@@ -65,11 +53,27 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
             vehicle.clearAllVelocitiesAndForces();
         }
         vehicle.calculateModelMatrixForAllWheels();
+        bool hasCollisions = _barrierCollisionLogic.resolveBarrierCollisions(vehicle);
+        // после поиска соударений габаритные точки кузова будут скорректированы
+        anyBarrierCollisions[vehicle.getId()] = hasCollisions;
     }
 
-    // дополнительные штуки
+    Array<bool, GameConstants::maxVehiclesCount> anyVehicleCollisions = _vehiclesCollisionLogic.resolveVehiclesCollision(vehicles);
+    // после поиска соударений габаритные точки кузова будут скорректированы
+
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
+        bool anyCollisions = anyBarrierCollisions[vehicle.getId()] || anyVehicleCollisions[vehicle.getId()];
+        if (anyCollisions) {
+            vehicle.calculatePositionForAllSprings();
+            _wheelGroundContactLogic.resolveWheelGroundContacts(vehicle);
+            vehicle.calculateCenterVelocityForAllWheels();
+            vehicle.calculateBodyPosition();
+            _wheelLogic.updateFrontAndOutsideNormals(vehicle);
+            vehicle.calculateModelMatrixForAllWheels();
+        }
+
+        // дополнительные штуки
         vehicle.updateLights(dt);
     }
 }

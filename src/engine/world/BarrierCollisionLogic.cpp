@@ -108,8 +108,8 @@ void BarrierCollisionLogic::findSpringsGroundCollisions(Vehicle& vehicle, Array<
 void BarrierCollisionLogic::findSpringGroundCollisions(
     Vector3 chassisUpNormal, Spring& spring, float wheelRadius, Collection<WorldPrimitive*>& groundPrimitives) {
     if (spring.getLength() != spring.getMinLength()) return;
-    // если у пружинки минимальная длина (сжата на максимум), то проверяем соударение ее колеса с землей
-    // чтобы после удара о землю, пружинка находилась над землей не ближе чем ее минимальная длина + радиус колеса
+    // если у пружинки минимальная длина (она сжата на максимум), то проверяем соударение ее колеса с землей, кузов получает снизу вверх
+    // если это не делать, колесо будет вылазить сверху через кузов
     for (int primitiveIndex = 0; primitiveIndex < groundPrimitives.getCount(); primitiveIndex++) {
         WorldPrimitive& groundPrimitive = *groundPrimitives[primitiveIndex];
         Vector3 rayFrom = spring.getPosition();
