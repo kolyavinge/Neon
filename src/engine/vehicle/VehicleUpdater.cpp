@@ -51,6 +51,9 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
         if (wheelsHaveNewGroundContacts) {
             // рассчитываем новую позицию
             vehicle.calculateLengthForAllSprings();
+            if (_barrierCollisionLogic.resolveBarrierCollisions(vehicle)) {
+                vehicle.calculatePositionForAllSprings();
+            }
             vehicle.calculateCenterVelocityForAllWheels();
             vehicle.calculateBodyPosition();
             _wheelLogic.updateFrontAndOutsideNormals(vehicle);

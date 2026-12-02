@@ -18,12 +18,14 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
 
     _collisionPoints.clear();
     _collisionDepths.clear();
-    Collection<Vector3>& bodyPoints = vehicle.getBody().getPoints();
+    Body& body = vehicle.getBody();
+    Collection<Vector3>& bodyPoints = body.getPoints();
     Array<WorldSegment*, Box3dPoint::_count> pointSegments;
     findPointSegments(bodyPoints, output pointSegments);
-    findBarrierCollisions(vehicle.getBody(), pointSegments);
+    findBodyBarrierCollisions(body, pointSegments);
+    findSpringsGroundCollisions(vehicle, pointSegments);
     if (_collisionPoints.getCount() == 0) {
-        findOuterCornerCollisions(vehicle.getBody(), vehicle.getLinearVelocity(), pointSegments);
+        findBodyOuterCornerCollisions(body, vehicle.getLinearVelocity(), pointSegments);
     }
     if (_collisionPoints.getCount() == 0) return false;
 
@@ -55,7 +57,7 @@ void BarrierCollisionLogic::findPointSegments(Collection<Vector3>& bodyPoints, o
     result[Box3dPoint::topUpRight] = result[Box3dPoint::bottomUpRight];
 }
 
-void BarrierCollisionLogic::findBarrierCollisions(Body& body, Array<WorldSegment*, Box3dPoint::_count>& pointSegments) {
+void BarrierCollisionLogic::findBodyBarrierCollisions(Body& body, Array<WorldSegment*, Box3dPoint::_count>& pointSegments) {
     // проверяем на соударение 8 точек кузова в 4 сегментах
     // алгоритм рассчитан на поиск соударений только с лицевой гранью препятствия
     Collection<Vector3>& bodyPoints = body.getPoints();
@@ -93,9 +95,43 @@ void BarrierCollisionLogic::findBarrierCollisions(Body& body, Array<WorldSegment
     }
 }
 
-void BarrierCollisionLogic::findOuterCornerCollisions(
+void BarrierCollisionLogic::findSpringsGroundCollisions(Vehicle& vehicle, Array<WorldSegment*, Box3dPoint::_count>& pointSegments) {
+    Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
+    float frontWheelRadius = vehicle.getWheel(WheelPosition::frontLeft).getRadius();
+    float rearWheelRadius = vehicle.getWheel(WheelPosition::rearLeft).getRadius();
+    findSpringGroundCollisions(chassisUpNormal, vehicle.getSpring(WheelPosition::frontLeft), frontWheelRadius, pointSegments[Box3dPoint::bottomUpLeft]->getGroundPrimitives());
+    findSpringGroundCollisions(chassisUpNormal, vehicle.getSpring(WheelPosition::frontRight), frontWheelRadius, pointSegments[Box3dPoint::bottomUpRight]->getGroundPrimitives());
+    findSpringGroundCollisions(chassisUpNormal, vehicle.getSpring(WheelPosition::rearLeft), rearWheelRadius, pointSegments[Box3dPoint::bottomDownLeft]->getGroundPrimitives());
+    findSpringGroundCollisions(chassisUpNormal, vehicle.getSpring(WheelPosition::rearRight), rearWheelRadius, pointSegments[Box3dPoint::bottomDownRight]->getGroundPrimitives());
+}
+
+void BarrierCollisionLogic::findSpringGroundCollisions(
+    Vector3 chassisUpNormal, Spring& spring, float wheelRadius, Collection<WorldPrimitive*>& groundPrimitives) {
+    if (spring.getLength() != spring.getMinLength()) return;
+    // если у пружинки минимальная длина (сжата на максимум), то проверяем соударение ее колеса с землей
+    // чтобы после удара о землю, пружинка находилась над землей не ближе чем ее минимальная длина + радиус колеса
+    for (int primitiveIndex = 0; primitiveIndex < groundPrimitives.getCount(); primitiveIndex++) {
+        WorldPrimitive& groundPrimitive = *groundPrimitives[primitiveIndex];
+        Vector3 rayFrom = spring.getPosition();
+        Vector3 rayTo = spring.getPosition();
+        rayFrom.addMultiplied(chassisUpNormal, 1.0f);
+        rayTo.subMultiplied(chassisUpNormal, spring.getLength());
+        rayTo.subMultiplied(chassisUpNormal, wheelRadius);
+        Vector3 _;
+        if (!groundPrimitive.hasCollision(rayFrom, rayTo, 0.01f, output _)) {
+            continue;
+        }
+        Vector3 collisionPoint = groundPrimitive.getProjectedPoint(rayTo);
+        Vector3 collisionDepth = rayTo.getDirectionTo(collisionPoint);
+        _collisionPoints.addByValue(collisionPoint);
+        _collisionDepths.addByValue(collisionDepth);
+    }
+}
+
+void BarrierCollisionLogic::findBodyOuterCornerCollisions(
     Body& body, Vector3 vehicleLinearVelocity, Array<WorldSegment*, Box3dPoint::_count>& pointSegments) {
-    // если обьекты игрового мира образуют внешние углы, то обрабатываем эти углы отдельно
+    // обьекты игрового мира могут образовывать внешние углы
+    // обрабатываем их в этом методе, отдельно от остальных препядствий
     if (vehicleLinearVelocity.isZero()) return;
     bool hasOuterCorners = false;
     for (int segmentIndex = 0; segmentIndex < Box3dPoint::_bottomPointsCount; segmentIndex++) {

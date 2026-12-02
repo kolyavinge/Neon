@@ -93,14 +93,14 @@ VehicleData::VehicleData() {
     frontSpringStiffness = 50.0f * stiffnessMul;
     frontSpringDamperCompression = 2.5f * stiffnessMul;
     frontSpringDamperRebound = 3.0f * frontSpringDamperCompression;
-    frontSpringMinLength = 0.1f;
+    frontSpringMinLength = 0.15f;
     frontSpringMaxLength = 0.3f;
     frontAntiRollStiffness = 10000.0f;
 
     rearSpringStiffness = 50.0f * stiffnessMul;
     rearSpringDamperCompression = 2.5f * stiffnessMul;
     rearSpringDamperRebound = 3.0f * rearSpringDamperCompression;
-    rearSpringMinLength = 0.1f;
+    rearSpringMinLength = 0.15f;
     rearSpringMaxLength = 0.3f;
     rearAntiRollStiffness = 10000.0f;
 
