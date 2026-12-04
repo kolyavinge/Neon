@@ -16,6 +16,10 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
         _collisionInfo[i].collisionDepths.clear();
         _collisionInfo[i].anotherVehicleId.clear();
     }
+    //for (int i = 0; i < vehicles.getCount(); i++) {
+    //    vehicles[i].getBody().getCollisionData().clearVehicleCollisions();
+    //}
+
     _anyCollisionsFound = false;
     findVehiclesCollision(vehicles);
     _calculatedBodyPlanesCache.fillZero();
@@ -26,10 +30,12 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
     // расчитываем новые скорости в точках соударения
     for (int i = 0; i < _collisionInfo.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
+        //bodyCollisionData = vehicle.getBody().getCollisionData();
         VehicleCollisionInfo& collisionInfo = _collisionInfo[vehicle.getId()];
         if (collisionInfo.collisionPoints.getCount() == 0) continue;
         for (int j = 0; j < collisionInfo.collisionPoints.getCount(); j++) {
             Vehicle& anotherVehicle = vehicles[collisionInfo.anotherVehicleId[j]];
+            //bodyCollisionData.addVehicleCollision(collisionInfo.collisionPoints[j], &anotherVehicle);
             vehicle.calculateVelocitiesAfterCollisionToAnotherVehicle(
                 collisionInfo.collisionPoints[j], collisionInfo.collisionDepths[j].getNormalized(), anotherVehicle);
         }

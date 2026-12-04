@@ -3,6 +3,7 @@
 #include <lib/calc/Plane.h>
 #include <lib/calc/TruncatedPlane.h>
 #include <lib/calc/Vector3.h>
+#include <model/vehicle/BodyCollisionData.h>
 #include <model/vehicle/Wheel.h>
 
 BarrierCollisionLogic::BarrierCollisionLogic() {
@@ -19,6 +20,9 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
     _collisionPoints.clear();
     _collisionDepths.clear();
     Body& body = vehicle.getBody();
+    BodyCollisionData& bodyCollisionData = body.getCollisionData();
+    bodyCollisionData.clearPrimitiveCollisions();
+
     Collection<Vector3>& bodyPoints = body.getPoints();
     Array<WorldSegment*, Box3dPoint::_count> pointSegments;
     findPointSegments(bodyPoints, output pointSegments);
@@ -33,6 +37,7 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
 
     // расчитываем новые скорости в точках соударения
     for (int i = 0; i < _collisionPoints.getCount(); i++) {
+        bodyCollisionData.addPrimitiveCollision(_collisionPoints[i]);
         vehicle.calculateVelocitiesAfterCollisionToBarrier(_collisionPoints[i], _collisionDepths[i].getNormalized());
     }
 
@@ -89,8 +94,8 @@ void BarrierCollisionLogic::findBodyBarrierCollisions(Body& body, Array<WorldSeg
             Vector3 collisionPoint = barrierPrimitive.getProjectedPoint(collidedPoint);
             // выталкиваем точку кузова из препятствия наружу
             Vector3 collisionDepth = collidedPoint.getDirectionTo(collisionPoint);
-            _collisionPoints.addByValue(collisionPoint);
-            _collisionDepths.addByValue(collisionDepth);
+            _collisionPoints.add(collisionPoint);
+            _collisionDepths.add(collisionDepth);
         }
     }
 }
@@ -123,8 +128,8 @@ void BarrierCollisionLogic::findSpringGroundCollisions(
         }
         Vector3 collisionPoint = groundPrimitive.getProjectedPoint(rayTo);
         Vector3 collisionDepth = rayTo.getDirectionTo(collisionPoint);
-        _collisionPoints.addByValue(collisionPoint);
-        _collisionDepths.addByValue(collisionDepth);
+        _collisionPoints.add(collisionPoint);
+        _collisionDepths.add(collisionDepth);
     }
 }
 
@@ -166,8 +171,8 @@ void BarrierCollisionLogic::findBodyOuterCornerCollisions(
                     Vector3 collisionDepth = sidePlaneCollisionPoint.getDirectionTo(bodyCollisionPoint);
                     collisionDepth = bottomPlane.getProjectedVector(collisionDepth);
                     if (collisionDepth.isZero()) return;
-                    _collisionPoints.addByValue(bodyCollisionPoint);
-                    _collisionDepths.addByValue(collisionDepth);
+                    _collisionPoints.add(bodyCollisionPoint);
+                    _collisionDepths.add(collisionDepth);
                     // нашли соударение с одним внешним углом - остальные не проверяем
                     // ибо практически нереально удариться более чем в один внешний угол одновременно
                     return;

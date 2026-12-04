@@ -31,4 +31,5 @@ private:
     void adjustLongitudinalForces(Vehicle& vehicle);
     void calculateAirDragForces(Vehicle& vehicle);
     void calculateRearWingForces(Vehicle& vehicle);
+    void calculateBodyCollisionForces(Vehicle& vehicle);
 };

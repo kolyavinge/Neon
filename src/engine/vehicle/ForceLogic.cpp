@@ -18,6 +18,7 @@ void ForceLogic::calculateAndApplyForces(Vehicle& vehicle) {
     adjustLongitudinalForces(vehicle);
     calculateAirDragForces(vehicle);
     calculateRearWingForces(vehicle);
+    calculateBodyCollisionForces(vehicle);
     applyForces(vehicle);
 }
 
@@ -46,6 +47,12 @@ void ForceLogic::applyForces(Vehicle& vehicle) {
         Vector3 springForce = chassisUpNormal;
         springForce.mul(spring.getSpringForce());
         vehicle.applyForceAtPoint(springForce, applyPoint);
+    }
+    // силы после соударений, трения о препядствия
+    Collection<BodyPrimitiveCollision>& bodyPrimitiveCollisions = body.getCollisionData().getPrimitiveCollisions();
+    for (int i = 0; i < bodyPrimitiveCollisions.getCount(); i++) {
+        BodyPrimitiveCollision& pc = bodyPrimitiveCollisions[i];
+        vehicle.applyForceAtPoint(pc.getForce(), pc.getApplyPoint());
     }
     vehicle.applyForceAtCenter(body.getAirDragForce());
     vehicle.applyTorque(body.getAirDragTorque());
@@ -161,4 +168,10 @@ void ForceLogic::calculateRearWingForces(Vehicle& vehicle) {
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     body.calculateRearWingDownForce(vehicleLinearVelocity, chassisFrontNormal);
     body.calculateRearWingDragForce(vehicleLinearVelocity, chassisFrontNormal);
+}
+
+void ForceLogic::calculateBodyCollisionForces(Vehicle& vehicle) {
+    Body& body = vehicle.getBody();
+    Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
+    body.calculateCollisionForces(vehicleLinearVelocity);
 }

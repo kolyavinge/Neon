@@ -66,6 +66,10 @@ Collection<TruncatedPlane>& Body::getSideTruncatedPlanes() {
     return _sideTruncatedPlanes;
 }
 
+BodyCollisionData& Body::getCollisionData() {
+    return _collisionData;
+}
+
 void Body::calculateAirDragForce(Vector3 vehicleLinearVelocity) {
     _airDragForce = vehicleLinearVelocity;
     _airDragForce.mul(vehicleLinearVelocity.getLength());
@@ -94,6 +98,16 @@ void Body::calculateRearWingDragForce(Vector3 vehicleLinearVelocity, Vector3 cha
     float force = _data.rearWingDragForceCoeff * (vehicleFrontLinearVelocity * vehicleFrontLinearVelocity);
     _rearWingDragForce.normalize();
     _rearWingDragForce.mul(-force);
+}
+
+void Body::calculateCollisionForces(Vector3 vehicleLinearVelocity) {
+    Collection<BodyPrimitiveCollision>& primitiveCollisions = _collisionData.getPrimitiveCollisions();
+    for (int i = 0; i < primitiveCollisions.getCount(); i++) {
+        BodyPrimitiveCollision& pc = primitiveCollisions[i];
+        Vector3 force = vehicleLinearVelocity;
+        force.mul(-1.0f * _data.barrierFrictionCoeff);
+        pc.setForce(force);
+    }
 }
 
 void Body::calculateBox(Vector3 vehicleCenter, Vector3 chassisRightNormal, Vector3 chassisFrontNormal, Vector3 chassisUpNormal) {

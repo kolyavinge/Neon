@@ -41,6 +41,7 @@ void Vehicle::init() {
         VehicleConstants::angularVelocityEps);
     _rigidBody.setElastic(0.05f);
     _rigidBody.setCenter(Vector3(12.0f, 20.0f, 1.0f)); // TODO убрать позиции ботов в Track
+    //_rigidBody.setRotation(Math::pi, CommonConstants::frontAxis);
 }
 
 void Vehicle::initWheelAndSpring(WheelPosition position) {

@@ -5,6 +5,7 @@
 #include <lib/system.h>
 #include <model/common/RigidBody.h>
 #include <model/common/common.h>
+#include <model/vehicle/BodyCollisionData.h>
 #include <model/vehicle/VehicleData.h>
 
 class Body : public Object {
@@ -18,6 +19,7 @@ class Body : public Object {
     TruncatedPlane _topTruncatedPlane;
     TruncatedPlane _bottomTruncatedPlane;
     Array<TruncatedPlane, 4> _sideTruncatedPlanes;
+    BodyCollisionData _collisionData;
     RigidBody& _rigidBody;
 
 public:
@@ -35,10 +37,12 @@ public:
     TruncatedPlane& getTopTruncatedPlane();
     TruncatedPlane& getBottomTruncatedPlane();
     Collection<TruncatedPlane>& getSideTruncatedPlanes();
+    BodyCollisionData& getCollisionData();
     void calculateAirDragForce(Vector3 vehicleLinearVelocity);
     void calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicleAngularVelocity, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
     void calculateRearWingDownForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
     void calculateRearWingDragForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
+    void calculateCollisionForces(Vector3 vehicleLinearVelocity);
     void calculateBox(Vector3 vehicleCenter, Vector3 chassisRightNormal, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
     void calculateTopTruncatedPlane();
     void calculateBottomTruncatedPlane();

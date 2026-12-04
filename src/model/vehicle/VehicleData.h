@@ -49,6 +49,7 @@ public:
     float rearWingArea;
     float rearWingDownForceCoeff;
     float rearWingDragForceCoeff;
+    float barrierFrictionCoeff;
 
     /* lights */
     float frontLightsColorIntensity;
