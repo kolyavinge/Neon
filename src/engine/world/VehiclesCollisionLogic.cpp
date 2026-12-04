@@ -34,7 +34,7 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
         if (collisionInfo.collisionPoints.getCount() == 0) continue;
         for (int j = 0; j < collisionInfo.collisionPoints.getCount(); j++) {
             Vehicle& anotherVehicle = vehicles[collisionInfo.anotherVehicleId[j]];
-            vehicle.getBody().getCollisionData().addVehicleCollision(collisionInfo.collisionPoints[j]);
+            vehicle.getBody().getCollisionData().addVehicleCollision(collisionInfo.collisionPoints[j], collisionInfo.collisionDepths[j].getLength());
             vehicle.calculateVelocitiesAfterCollisionToAnotherVehicle(
                 collisionInfo.collisionPoints[j], collisionInfo.collisionDepths[j].getNormalized(), anotherVehicle);
         }

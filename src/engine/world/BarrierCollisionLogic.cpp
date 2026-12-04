@@ -36,7 +36,7 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
 
     // расчитываем новые скорости в точках соударения
     for (int i = 0; i < _collisionPoints.getCount(); i++) {
-        body.getCollisionData().addPrimitiveCollision(_collisionPoints[i]);
+        body.getCollisionData().addPrimitiveCollision(_collisionPoints[i], _collisionDepths[i].getLength());
         vehicle.calculateVelocitiesAfterCollisionToBarrier(_collisionPoints[i], _collisionDepths[i].getNormalized());
     }
 
@@ -93,6 +93,9 @@ void BarrierCollisionLogic::findBodyBarrierCollisions(Body& body, Array<WorldSeg
             Vector3 collisionPoint = barrierPrimitive.getProjectedPoint(collidedPoint);
             // выталкиваем точку кузова из препятствия наружу
             Vector3 collisionDepth = collidedPoint.getDirectionTo(collisionPoint);
+            if (collisionDepth.isZero()) {
+                continue;
+            }
             _collisionPoints.add(collisionPoint);
             _collisionDepths.add(collisionDepth);
         }
@@ -122,9 +125,7 @@ void BarrierCollisionLogic::findSpringGroundCollisions(
         rayTo.subMultiplied(chassisUpNormal, spring.getLength());
         rayTo.subMultiplied(chassisUpNormal, wheelRadius);
         Vector3 _;
-        if (!groundPrimitive.hasCollision(rayFrom, rayTo, 0.01f, output _)) {
-            continue;
-        }
+        if (!groundPrimitive.hasCollision(rayFrom, rayTo, 0.01f, output _)) continue;
         Vector3 collisionPoint = groundPrimitive.getProjectedPoint(rayTo);
         Vector3 collisionDepth = rayTo.getDirectionTo(collisionPoint);
         _collisionPoints.add(collisionPoint);

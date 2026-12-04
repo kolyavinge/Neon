@@ -106,7 +106,7 @@ void Body::calculateCollisionForces(Vector3 vehicleLinearVelocity) {
     for (int i = 0; i < primitiveCollisions.getCount(); i++) {
         BodyCollision& collision = primitiveCollisions[i];
         Vector3 force = vehicleLinearVelocity;
-        force.mul(-1.0f * _data.barrierFrictionCoeff);
+        force.mul(-1.0f * _data.barrierFrictionCoeff * collision.getCollisionDepth());
         collision.setForce(force);
     }
 
@@ -115,7 +115,7 @@ void Body::calculateCollisionForces(Vector3 vehicleLinearVelocity) {
     for (int i = 0; i < vehicleCollisions.getCount(); i++) {
         BodyCollision& collision = vehicleCollisions[i];
         Vector3 force = vehicleLinearVelocity;
-        force.mul(-1.0f * _data.barrierFrictionCoeff);
+        force.mul(-1.0f * _data.barrierFrictionCoeff * collision.getCollisionDepth());
         collision.setForce(force);
     }
 }

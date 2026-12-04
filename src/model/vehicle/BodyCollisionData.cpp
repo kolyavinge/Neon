@@ -1,9 +1,12 @@
 #include <model/vehicle/BodyCollisionData.h>
 
-BodyCollision::BodyCollision() {}
+BodyCollision::BodyCollision() {
+    _collisionDepth = 0.0f;
+}
 
-BodyCollision::BodyCollision(Vector3 applyPoint) {
-    _applyPoint = applyPoint;
+BodyCollision::BodyCollision(Vector3 collisionPoint, float collisionDepth) {
+    _collisionPoint = collisionPoint;
+    _collisionDepth = collisionDepth;
 }
 
 Vector3 BodyCollision::getForce() {
@@ -14,16 +17,20 @@ void BodyCollision::setForce(Vector3 force) {
     _force = force;
 }
 
-Vector3 BodyCollision::getApplyPoint() {
-    return _applyPoint;
+Vector3 BodyCollision::getCollisionPoint() {
+    return _collisionPoint;
 }
 
-void BodyCollisionData::addPrimitiveCollision(Vector3 collisionPoint) {
-    _primitiveCollisions.addByValue(BodyCollision(collisionPoint));
+float BodyCollision::getCollisionDepth() {
+    return _collisionDepth;
 }
 
-void BodyCollisionData::addVehicleCollision(Vector3 collisionPoint) {
-    _vehicleCollisions.addByValue(BodyCollision(collisionPoint));
+void BodyCollisionData::addPrimitiveCollision(Vector3 collisionPoint, float collisionDepth) {
+    _primitiveCollisions.addByValue(BodyCollision(collisionPoint, collisionDepth));
+}
+
+void BodyCollisionData::addVehicleCollision(Vector3 collisionPoint, float collisionDepth) {
+    _vehicleCollisions.addByValue(BodyCollision(collisionPoint, collisionDepth));
 }
 
 Collection<BodyCollision>& BodyCollisionData::getPrimitiveCollisions() {
