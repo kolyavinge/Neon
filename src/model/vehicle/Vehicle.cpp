@@ -121,7 +121,7 @@ void Vehicle::applyForceAtPoint(Vector3 force, Vector3 point) {
 }
 
 void Vehicle::applyGravity() {
-    Vector3 gravity = PhysixConstants::gravityVector;
+    Vector3 gravity = CommonConstants::gravityVector;
     gravity.mul(_data.vehicleMass);
     _rigidBody.applyForceAtCenter(gravity);
 }

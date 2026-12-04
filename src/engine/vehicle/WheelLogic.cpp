@@ -177,7 +177,7 @@ Vector3 WheelLogic::calculateRollingResistanceForce(Wheel& wheel, float vehicleF
     rollingResistanceForce = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
     if (rollingResistanceForce.isZero()) return rollingResistanceForce;
     rollingResistanceForce.normalize();
-    float force = -1.0f * _data.minRollingResistanceCoeff * _data.vehicleMass * PhysixConstants::g;
+    float force = -1.0f * _data.minRollingResistanceCoeff * _data.vehicleMass * CommonConstants::gravityAccel;
     rollingResistanceForce.mul(force);
 
     return rollingResistanceForce;

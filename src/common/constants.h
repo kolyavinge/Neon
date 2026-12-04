@@ -19,17 +19,12 @@ public:
     inline static Vector3 rightAxis = Vector3(1.0f, 0.0f, 0.0f);
     inline static Vector3 frontAxis = Vector3(0.0f, 1.0f, 0.0f);
     inline static Vector3 upAxis = Vector3(0.0f, 0.0f, 1.0f);
+    inline static const float gravityAccel = 9.81f;
+    inline static Vector3 gravityVector = Vector3(0.0f, 0.0f, -gravityAccel);
     inline static const float verticalFieldOfViewDegrees = 45.0f;
     inline static const float verticalFieldOfView = UnitConverter::degreesToRadians(verticalFieldOfViewDegrees);
     inline static const float minPerspectiveDepth = 0.1f; // при меньшем значении возможен z-fighting
     inline static const float maxPerspectiveDepth = 1000.0f;
-};
-
-class PhysixConstants {
-
-public:
-    inline static const float g = 9.81f;
-    inline static Vector3 gravityVector = Vector3(0.0f, 0.0f, -g);
 };
 
 class GameConstants {
