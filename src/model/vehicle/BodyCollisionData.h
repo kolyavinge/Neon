@@ -3,14 +3,14 @@
 #include <lib/calc/Vector3.h>
 #include <lib/system.h>
 
-class BodyPrimitiveCollision : public Object {
+class BodyCollision : public Object {
 
     Vector3 _force;
     Vector3 _applyPoint;
 
 public:
-    BodyPrimitiveCollision();
-    BodyPrimitiveCollision(Vector3 applyPoint);
+    BodyCollision();
+    BodyCollision(Vector3 applyPoint);
     Vector3 getForce();
     void setForce(Vector3 force);
     Vector3 getApplyPoint();
@@ -18,10 +18,14 @@ public:
 
 class BodyCollisionData : public Object {
 
-    List<BodyPrimitiveCollision> _primitiveCollisions;
+    List<BodyCollision> _primitiveCollisions;
+    List<BodyCollision> _vehicleCollisions;
 
 public:
     void addPrimitiveCollision(Vector3 collisionPoint);
-    Collection<BodyPrimitiveCollision>& getPrimitiveCollisions();
+    void addVehicleCollision(Vector3 collisionPoint);
+    Collection<BodyCollision>& getPrimitiveCollisions();
+    Collection<BodyCollision>& getVehicleCollisions();
     void clearPrimitiveCollisions();
+    void clearVehicleCollisions();
 };

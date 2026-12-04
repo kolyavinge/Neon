@@ -1,31 +1,43 @@
 #include <model/vehicle/BodyCollisionData.h>
 
-BodyPrimitiveCollision::BodyPrimitiveCollision() {}
+BodyCollision::BodyCollision() {}
 
-BodyPrimitiveCollision::BodyPrimitiveCollision(Vector3 applyPoint) {
+BodyCollision::BodyCollision(Vector3 applyPoint) {
     _applyPoint = applyPoint;
 }
 
-Vector3 BodyPrimitiveCollision::getForce() {
+Vector3 BodyCollision::getForce() {
     return _force;
 }
 
-void BodyPrimitiveCollision::setForce(Vector3 force) {
+void BodyCollision::setForce(Vector3 force) {
     _force = force;
 }
 
-Vector3 BodyPrimitiveCollision::getApplyPoint() {
+Vector3 BodyCollision::getApplyPoint() {
     return _applyPoint;
 }
 
 void BodyCollisionData::addPrimitiveCollision(Vector3 collisionPoint) {
-    _primitiveCollisions.addByValue(BodyPrimitiveCollision(collisionPoint));
+    _primitiveCollisions.addByValue(BodyCollision(collisionPoint));
 }
 
-Collection<BodyPrimitiveCollision>& BodyCollisionData::getPrimitiveCollisions() {
+void BodyCollisionData::addVehicleCollision(Vector3 collisionPoint) {
+    _vehicleCollisions.addByValue(BodyCollision(collisionPoint));
+}
+
+Collection<BodyCollision>& BodyCollisionData::getPrimitiveCollisions() {
     return _primitiveCollisions;
+}
+
+Collection<BodyCollision>& BodyCollisionData::getVehicleCollisions() {
+    return _vehicleCollisions;
 }
 
 void BodyCollisionData::clearPrimitiveCollisions() {
     _primitiveCollisions.clear();
+}
+
+void BodyCollisionData::clearVehicleCollisions() {
+    _vehicleCollisions.clear();
 }

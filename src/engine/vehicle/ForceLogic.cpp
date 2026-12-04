@@ -3,6 +3,7 @@
 #include <lib/calc/Math.h>
 #include <lib/calc/Vector3.h>
 #include <model/vehicle/Body.h>
+#include <model/vehicle/BodyCollisionData.h>
 #include <model/vehicle/Spring.h>
 #include <model/vehicle/Wheel.h>
 
@@ -32,7 +33,7 @@ void ForceLogic::applyForces(Vehicle& vehicle) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         if (!wheel.hasGroundContact()) continue;
         Vector3 applyPoint = wheel.getGroundContactPoint();
-        applyPoint.addMultiplied(vehicle.getChassisUpNormal(), 0.1f); // чуть выше земли, чтоб сильно не кренилась
+        applyPoint.addMultiplied(vehicle.getChassisUpNormal(), 0.2f); // чуть выше земли, чтоб сильно не кренилась
         vehicle.applyForceAtPoint(wheel.getLongitudinalForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getLateralForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getRollingResistanceForce(), applyPoint);
@@ -48,11 +49,17 @@ void ForceLogic::applyForces(Vehicle& vehicle) {
         springForce.mul(spring.getSpringForce());
         vehicle.applyForceAtPoint(springForce, applyPoint);
     }
-    // силы после соударений, трения о препядствия
-    Collection<BodyPrimitiveCollision>& bodyPrimitiveCollisions = body.getCollisionData().getPrimitiveCollisions();
+    // силы после соударений о препядствия
+    Collection<BodyCollision>& bodyPrimitiveCollisions = body.getCollisionData().getPrimitiveCollisions();
     for (int i = 0; i < bodyPrimitiveCollisions.getCount(); i++) {
-        BodyPrimitiveCollision& pc = bodyPrimitiveCollisions[i];
-        vehicle.applyForceAtPoint(pc.getForce(), pc.getApplyPoint());
+        BodyCollision& collision = bodyPrimitiveCollisions[i];
+        vehicle.applyForceAtPoint(collision.getForce(), collision.getApplyPoint());
+    }
+    // силы после соударений о другие машинки
+    Collection<BodyCollision>& bodyVehicleCollisions = body.getCollisionData().getVehicleCollisions();
+    for (int i = 0; i < bodyVehicleCollisions.getCount(); i++) {
+        BodyCollision& collision = bodyVehicleCollisions[i];
+        vehicle.applyForceAtPoint(collision.getForce(), collision.getApplyPoint());
     }
     vehicle.applyForceAtCenter(body.getAirDragForce());
     vehicle.applyTorque(body.getAirDragTorque());

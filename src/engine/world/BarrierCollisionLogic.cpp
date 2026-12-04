@@ -20,8 +20,7 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
     _collisionPoints.clear();
     _collisionDepths.clear();
     Body& body = vehicle.getBody();
-    BodyCollisionData& bodyCollisionData = body.getCollisionData();
-    bodyCollisionData.clearPrimitiveCollisions();
+    body.getCollisionData().clearPrimitiveCollisions();
 
     Collection<Vector3>& bodyPoints = body.getPoints();
     Array<WorldSegment*, Box3dPoint::_count> pointSegments;
@@ -37,7 +36,7 @@ bool BarrierCollisionLogic::resolveBarrierCollisions(Vehicle& vehicle) {
 
     // расчитываем новые скорости в точках соударения
     for (int i = 0; i < _collisionPoints.getCount(); i++) {
-        bodyCollisionData.addPrimitiveCollision(_collisionPoints[i]);
+        body.getCollisionData().addPrimitiveCollision(_collisionPoints[i]);
         vehicle.calculateVelocitiesAfterCollisionToBarrier(_collisionPoints[i], _collisionDepths[i].getNormalized());
     }
 
