@@ -9,7 +9,7 @@
 
 class VehiclesCollisionLogic : public Object {
 
-    class VehicleCollisionInfo : public Object {
+    class CollisionInfo : public Object {
 
     public:
         List<Vector3> collisionPoints;
@@ -17,7 +17,7 @@ class VehiclesCollisionLogic : public Object {
         List<int> anotherVehicleId;
     };
 
-    Array<VehicleCollisionInfo, GameConstants::maxVehiclesCount> _collisionInfo;
+    Array<CollisionInfo, GameConstants::maxVehiclesCount> _collisionInfo;
     Array<bool, GameConstants::maxVehiclesCount> _calculatedBodyPlanesCache;
     bool _anyCollisionsFound;
 

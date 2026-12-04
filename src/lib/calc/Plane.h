@@ -26,7 +26,7 @@ public:
     static bool isPointInFront(Vector3 frontNormal, Vector3 basePoint, Vector3& point);
     bool pointsOnBothSides(Vector3& pointA, Vector3& pointB);
     Vector3 getProjectedVector(Vector3 v);
-    Vector3 getProjectedPoint(Vector3 v, CollisionPointPosition cpp = CollisionPointPosition::front);
+    Vector3 getProjectedPoint(Vector3 v);
     Vector3 getAnyVector();
     virtual bool contains(Vector3& point, float eps);
     virtual bool hasCollision(

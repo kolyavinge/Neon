@@ -86,6 +86,7 @@ void BarrierCollisionLogic::findBodyBarrierCollisions(Body& body, Array<WorldSeg
             } else {
                 // такое может быть если collidedPoint лежит на препятствии (скалярное произведение в isPointInFront() равно нулю)
                 // в итоге считаем что пересечения нет
+                // эту проверку тоже лучше оставить, несмотря на то, что ниже мы проверяем collisionDepth.isZero()
                 continue;
             }
             // ищим точку пересечения - точка на которую должна переместиться текущая точка кузова
@@ -93,9 +94,7 @@ void BarrierCollisionLogic::findBodyBarrierCollisions(Body& body, Array<WorldSeg
             Vector3 collisionPoint = barrierPrimitive.getProjectedPoint(collidedPoint);
             // выталкиваем точку кузова из препятствия наружу
             Vector3 collisionDepth = collidedPoint.getDirectionTo(collisionPoint);
-            if (collisionDepth.isZero()) {
-                continue;
-            }
+            if (collisionDepth.isZero()) continue;
             _collisionPoints.add(collisionPoint);
             _collisionDepths.add(collisionDepth);
         }
@@ -128,6 +127,7 @@ void BarrierCollisionLogic::findSpringGroundCollisions(
         if (!groundPrimitive.hasCollision(rayFrom, rayTo, 0.01f, output _)) continue;
         Vector3 collisionPoint = groundPrimitive.getProjectedPoint(rayTo);
         Vector3 collisionDepth = rayTo.getDirectionTo(collisionPoint);
+        if (collisionDepth.isZero()) continue;
         _collisionPoints.add(collisionPoint);
         _collisionDepths.add(collisionDepth);
     }

@@ -30,7 +30,7 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
     // расчитываем новые скорости в точках соударения
     for (int i = 0; i < _collisionInfo.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
-        VehicleCollisionInfo& collisionInfo = _collisionInfo[vehicle.getId()];
+        CollisionInfo& collisionInfo = _collisionInfo[vehicle.getId()];
         if (collisionInfo.collisionPoints.getCount() == 0) continue;
         for (int j = 0; j < collisionInfo.collisionPoints.getCount(); j++) {
             Vehicle& anotherVehicle = vehicles[collisionInfo.anotherVehicleId[j]];
@@ -43,7 +43,7 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
     // вытаскиваем точки кузова из другой машины
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
-        VehicleCollisionInfo& collisionInfo = _collisionInfo[vehicle.getId()];
+        CollisionInfo& collisionInfo = _collisionInfo[vehicle.getId()];
         if (collisionInfo.collisionPoints.getCount() == 0) continue;
         Vector3 longestCollisionDepth = Vector3::getLongest(collisionInfo.collisionDepths);
         vehicle.moveByVector(longestCollisionDepth);
@@ -122,7 +122,7 @@ bool VehiclesCollisionLogic::findCollisionDepthForBodySide(int vehicleAId, int v
     Vector3 collisionPoint = vehicleBPlane.getProjectedPoint(rayTo);
     Vector3 collisionDepth = rayTo.getDirectionTo(collisionPoint);
     if (collisionDepth.isZero()) return false;
-    VehicleCollisionInfo& collisionInfo = _collisionInfo[vehicleAId];
+    CollisionInfo& collisionInfo = _collisionInfo[vehicleAId];
     collisionInfo.collisionPoints.add(collisionPoint);
     collisionInfo.collisionDepths.add(collisionDepth);
     collisionInfo.anotherVehicleId.add(vehicleBId);

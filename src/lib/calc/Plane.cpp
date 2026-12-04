@@ -43,15 +43,10 @@ Vector3 Plane::getProjectedVector(Vector3 v) {
     return v;
 }
 
-Vector3 Plane::getProjectedPoint(Vector3 v, CollisionPointPosition cpp) {
+Vector3 Plane::getProjectedPoint(Vector3 v) {
     v.sub(_basePoint);
     float dot = v.dotProduct(_frontNormal);
     v.subMultiplied(_frontNormal, dot);
-    if (cpp == CollisionPointPosition::front) {
-        v.addMultiplied(_frontNormal, 1e-7f);
-    } else { // back
-        v.subMultiplied(_frontNormal, 1e-7f);
-    }
     v.add(_basePoint);
 
     return v;

@@ -36,8 +36,8 @@ Vector3 WorldPrimitive::getProjectedVector(Vector3 v) {
     return _plane.getProjectedVector(v);
 }
 
-Vector3 WorldPrimitive::getProjectedPoint(Vector3 v, CollisionPointPosition cpp) {
-    return _plane.getProjectedPoint(v, cpp);
+Vector3 WorldPrimitive::getProjectedPoint(Vector3 v) {
+    return _plane.getProjectedPoint(v);
 }
 
 Vector3 WorldPrimitive::getCenter() {
