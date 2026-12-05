@@ -22,6 +22,12 @@ protected:
     void innerUpdate(Vehicle& vehicle) override;
 };
 
+class BonnetCamera : public Camera {
+
+protected:
+    void innerUpdate(Vehicle& vehicle) override;
+};
+
 class MirroredCamera : public Camera {
 
 protected:

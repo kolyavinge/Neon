@@ -39,6 +39,16 @@ void BackSideCamera::innerUpdate(Vehicle& vehicle) {
     setLookDirection(lookDirection);
 }
 
+void BonnetCamera::innerUpdate(Vehicle& vehicle) {
+    Vector3 position = vehicle.getCenter();
+    position.subMultiplied(vehicle.getChassisFrontNormal(), 0.12f);
+    position.addMultiplied(CommonConstants::upAxis, 0.55f);
+    Vector3 lookDirection = vehicle.getChassisFrontNormal();
+    lookDirection = Math::rotatePoint(lookDirection, -0.1f, vehicle.getChassisRightNormal(), CommonConstants::axisOrigin);
+    setPosition(position);
+    setLookDirection(lookDirection);
+}
+
 void MirroredCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();
     position.addMultiplied(vehicle.getChassisFrontNormal(), 6.0f);
