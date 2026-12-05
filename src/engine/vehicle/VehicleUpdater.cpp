@@ -35,6 +35,7 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
         _engineLogic.applyEngineTorqueToWheels(vehicle);
         _wheelLogic.brakeByWheels(vehicle);
         _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle);
+        _wheelLogic.calculateWheelAngularVelocityWithoutGroundContact(vehicle);
         _forceLogic.calculateAndApplyForces(vehicle);
         vehicle.calculateBodyPosition();
         vehicle.calculatePositionForAllSprings();

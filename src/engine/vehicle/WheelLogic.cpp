@@ -81,6 +81,19 @@ void WheelLogic::calculateWheelAngularVelocityByLinear(Vehicle& vehicle) {
     }
 }
 
+void WheelLogic::calculateWheelAngularVelocityWithoutGroundContact(Vehicle& vehicle) {
+    const float dt = CommonConstants::modelDeltaTimeSec;
+    float throttleRatio = vehicle.getDrivingInputData().getThrottleRatio();
+    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+        Wheel& wheel = vehicle.getWheel(i);
+        if (wheel.hasGroundContact()) continue;
+        if (wheel.isDrive() && throttleRatio == 0.0f || !wheel.isDrive()) {
+            wheel.mulAngularVelocityBy(0.99f);
+            wheel.updateRotateAngle(dt);
+        }
+    }
+}
+
 SlipRatio WheelLogic::calculateSlipRatio(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal) {
     // slip ratio (коэффициент скольжения) - соотношение угловой скорости колеса к линейной
     float drivenVelocity = wheel.getAngularVelocity() * wheel.getRadius();

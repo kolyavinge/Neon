@@ -14,6 +14,7 @@ public:
     void calculateDriveWheelAngularVelocity(Wheel& wheel, float vehicleLinearVelocity, float engineTorque, float gearRatio, float springForce, float dt);
     void brakeByWheels(Vehicle& vehicle);
     void calculateWheelAngularVelocityByLinear(Vehicle& vehicle);
+    void calculateWheelAngularVelocityWithoutGroundContact(Vehicle& vehicle);
     SlipRatio calculateSlipRatio(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
     float calculateSlipAngle(Wheel& wheel, Vector3 vehicleLinearVelocity);
     Vector3 calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal, float springForce, float dt);

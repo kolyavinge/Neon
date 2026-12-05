@@ -5,10 +5,11 @@
 
 void LeftSideCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();
+    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
     position.addMultiplied(vehicle.getChassisFrontNormal(), 2.0f);
-    position.subMultiplied(vehicle.getChassisRightNormal(), 6.0f);
+    position.subMultiplied(cameraRightNormal, 6.0f);
     position.addMultiplied(CommonConstants::upAxis, 2.0f);
-    Vector3 lookDirection = vehicle.getChassisRightNormal();
+    Vector3 lookDirection = cameraRightNormal;
     lookDirection = Math::rotatePoint(lookDirection, 0.2f, vehicle.getChassisFrontNormal(), CommonConstants::axisOrigin);
     setPosition(position);
     setLookDirection(lookDirection);
@@ -16,10 +17,11 @@ void LeftSideCamera::innerUpdate(Vehicle& vehicle) {
 
 void RightSideCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();
+    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
     position.addMultiplied(vehicle.getChassisFrontNormal(), 2.0f);
-    position.addMultiplied(vehicle.getChassisRightNormal(), 6.0f);
+    position.addMultiplied(cameraRightNormal, 6.0f);
     position.addMultiplied(CommonConstants::upAxis, 2.0f);
-    Vector3 lookDirection = vehicle.getChassisRightNormal();
+    Vector3 lookDirection = cameraRightNormal;
     lookDirection.mul(-1.0f);
     lookDirection = Math::rotatePoint(lookDirection, -0.2f, vehicle.getChassisFrontNormal(), CommonConstants::axisOrigin);
     setPosition(position);
