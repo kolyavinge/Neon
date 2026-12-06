@@ -8,8 +8,10 @@ WorldObjectBuilder::WorldObjectBuilder() {
     _resultPrimitives = nullptr;
     _resultObjects = nullptr;
     _groundPrimitives = nullptr;
+    _outerCorners = nullptr;
     _kind = (WorldObjectKind)-1;
     _angle = 0.0f;
+    _isCollisionEnable = true;
     _isRandomRotationEnable = false;
     _isRandomScaleEnable = false;
     _randomScaleFrom = 0.0f;
@@ -29,6 +31,11 @@ WorldObjectBuilder& WorldObjectBuilder::setWorldObjectResultList(List<WorldObjec
 
 WorldObjectBuilder& WorldObjectBuilder::setGroundPrimitives(List<WorldPrimitive>& groundPrimitives) {
     _groundPrimitives = &groundPrimitives;
+    return *this;
+}
+
+WorldObjectBuilder& WorldObjectBuilder::setOuterCorners(List<Line>& outerCorners) {
+    _outerCorners = &outerCorners;
     return *this;
 }
 
@@ -62,6 +69,11 @@ WorldObjectBuilder& WorldObjectBuilder::setColor(float intensity, Vector3 color)
 
 WorldObjectBuilder& WorldObjectBuilder::setOffset(Vector3 offset) {
     _offset = offset;
+    return *this;
+}
+
+WorldObjectBuilder& WorldObjectBuilder::enableCollision(bool enable) {
+    _isCollisionEnable = enable;
     return *this;
 }
 
@@ -99,9 +111,16 @@ WorldObjectBuilder& WorldObjectBuilder::build() {
         WorldObject object(_kind, _position, boundaryPoints, frontNormal, CommonConstants::upAxis, scale);
         makeLightIfNeed(object);
         _resultObjects->add(object);
+        if (_isCollisionEnable) {
+            Vector3 from = _position;
+            Vector3 to = _position;
+            to.addMultiplied(CommonConstants::upAxis, WorldObjectData::getHightFor(_kind));
+            _outerCorners->addByValue(Line(from, to));
+        }
         _position.add(_offset);
     }
 
+    _isCollisionEnable = true;
     _isRandomRotationEnable = false;
     _isRandomScaleEnable = false;
     _count = 1;

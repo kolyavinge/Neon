@@ -281,7 +281,8 @@ void MoonlightRide::makeStreetLights() {
     builder
         .setWorldPrimitiveResultList(_barrierPrimitives)
         .setWorldObjectResultList(_worldObjects)
-        .setGroundPrimitives(_groundPrimitives);
+        .setGroundPrimitives(_groundPrimitives)
+        .setOuterCorners(_outerCorners);
 
     builder
         .setKind(WorldObjectKind::streetLight1)
@@ -289,6 +290,7 @@ void MoonlightRide::makeStreetLights() {
         .setColor(150.0f, Vector3(1.0f))
         .setPosition(Vector3(1.0f, 20.0f, 0.0f))
         .setOffset(Vector3(0.0f, 40.0f, 0.0f))
+        .enableCollision(false)
         .setCount(4)
         .build();
 
@@ -296,6 +298,7 @@ void MoonlightRide::makeStreetLights() {
         .setRotation(Math::piHalf)
         .setPosition(Vector3(19.0f, 40.0f, 0.0f))
         .setOffset(Vector3(0.0f, 40.0f, 0.0f))
+        .enableCollision(false)
         .setCount(3)
         .build();
 
@@ -303,6 +306,7 @@ void MoonlightRide::makeStreetLights() {
         .setRotation(Math::piHalf)
         .setPosition(Vector3(19.0f, 280.0f, 3.5f))
         .setOffset(Vector3(0.0f, 100.0f, 0.0f))
+        .enableCollision(false)
         .setCount(8)
         .build();
 }
@@ -328,7 +332,8 @@ void MoonlightRide::makeTrees() {
     builder
         .setWorldPrimitiveResultList(_barrierPrimitives)
         .setWorldObjectResultList(_worldObjects)
-        .setGroundPrimitives(_groundPrimitives);
+        .setGroundPrimitives(_groundPrimitives)
+        .setOuterCorners(_outerCorners);
 
     builder
         .setKind(WorldObjectKind::tree1)
@@ -354,6 +359,7 @@ void MoonlightRide::makeTrees() {
         .setKind(WorldObjectKind::tree1)
         .setPosition(Vector3(1.0f, 269.2f, 4.0f))
         .setOffset(Vector3(0.0f, 46.4f, 0.0f))
+        .enableCollision(false)
         .setRandomRotation()
         .setRandomScale(0.8f, 1.5f)
         .setCount(18)
