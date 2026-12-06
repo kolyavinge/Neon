@@ -43,6 +43,8 @@ VehicleData::VehicleData() {
     bodyMaxPitch = UnitConverter::degreesToRadians(10.0f);
     bodyMaxRoll = UnitConverter::degreesToRadians(15.0f);
     airDragCoeff = 0.2f;
+    slipstreamActiveDistance = bodyMeasures.yLength + 0.5f;
+    slipstreamActiveDistanceSquared = slipstreamActiveDistance * slipstreamActiveDistance;
     bodyBaseYawDamping = 500.0f; // сопротивление вращению на месте/низкой скорости
     bodyAirYawDamping = 10.0f;   // насколько сильнее воздух держит машину на скорости
     airDensity = 1.225f;

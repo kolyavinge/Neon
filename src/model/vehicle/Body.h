@@ -38,7 +38,7 @@ public:
     TruncatedPlane& getBottomTruncatedPlane();
     Collection<TruncatedPlane>& getSideTruncatedPlanes();
     BodyCollisionData& getCollisionData();
-    void calculateAirDragForce(Vector3 vehicleLinearVelocity);
+    void calculateAirDragForce(Vector3 vehicleLinearVelocity, float airDragCoeff);
     void calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicleAngularVelocity, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
     void calculateRearWingDownForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
     void calculateRearWingDragForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);

@@ -1,5 +1,6 @@
 #include <common/constants.h>
 #include <engine/vehicle/ForceLogic.h>
+#include <lib/Numeric.h>
 #include <lib/calc/Math.h>
 #include <lib/calc/Vector3.h>
 #include <model/vehicle/Body.h>
@@ -12,12 +13,12 @@ ForceLogic::ForceLogic(
     _wheelLogic(wheelLogic) {
 }
 
-void ForceLogic::calculateAndApplyForces(Vehicle& vehicle) {
+void ForceLogic::calculateAndApplyForces(Vehicle& vehicle, Collection<Vehicle>& vehicles) {
     calculateSpringForces(vehicle);
     calculateAntiRollForces(vehicle);
     calculateWheelForces(vehicle);
     adjustLongitudinalForces(vehicle);
-    calculateAirDragForces(vehicle);
+    calculateAirDragForces(vehicle, vehicles);
     calculateRearWingForces(vehicle);
     calculateBodyCollisionForces(vehicle);
     applyForces(vehicle);
@@ -159,14 +160,36 @@ void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle) {
     }
 }
 
-void ForceLogic::calculateAirDragForces(Vehicle& vehicle) {
+void ForceLogic::calculateAirDragForces(Vehicle& vehicle, Collection<Vehicle>& vehicles) {
+    VehicleData& data = vehicle.getData();
     Body& body = vehicle.getBody();
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 vehicleAngularVelocity = vehicle.getAngularVelocity();
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
-    body.calculateAirDragForce(vehicleLinearVelocity);
+    float airDragCoeff = getAirDragCoeff(vehicle, vehicles);
+    body.calculateAirDragForce(vehicleLinearVelocity, airDragCoeff);
     body.calculateAirDragTorque(vehicleLinearVelocity, vehicleAngularVelocity, chassisFrontNormal, chassisUpNormal);
+}
+
+float ForceLogic::getAirDragCoeff(Vehicle& vehicle, Collection<Vehicle>& vehicles) {
+    VehicleData& data = vehicle.getData();
+    for (int i = 0; i < vehicles.getCount(); i++) {
+        Vehicle& otherVehicle = vehicles[i];
+        if (vehicle.getId() == otherVehicle.getId()) continue;
+        // check for slipstream
+        Vector3 directionBetweenCenters = vehicle.getCenter().getDirectionTo(otherVehicle.getCenter());
+        float lengthSquaredToCenter = directionBetweenCenters.getLengthSquared();
+        if (lengthSquaredToCenter > data.slipstreamActiveDistanceSquared) continue;
+        float lengthToCenter = Math::sqrt(lengthSquaredToCenter);
+        float dotProductBetweenCenters = vehicle.getChassisFrontNormal().dotProduct(directionBetweenCenters) / lengthToCenter;
+        bool isCollinear = Numeric::floatEquals(dotProductBetweenCenters, 1.0f, 0.1f);
+        if (!isCollinear) continue;
+
+        return 0.0f; // no air drag, active slipstream
+    }
+
+    return data.airDragCoeff;
 }
 
 void ForceLogic::calculateRearWingForces(Vehicle& vehicle) {

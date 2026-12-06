@@ -70,10 +70,10 @@ BodyCollisionData& Body::getCollisionData() {
     return _collisionData;
 }
 
-void Body::calculateAirDragForce(Vector3 vehicleLinearVelocity) {
+void Body::calculateAirDragForce(Vector3 vehicleLinearVelocity, float airDragCoeff) {
     _airDragForce = vehicleLinearVelocity;
     _airDragForce.mul(vehicleLinearVelocity.getLength());
-    _airDragForce.mul(-_data.airDragCoeff);
+    _airDragForce.mul(-airDragCoeff);
 }
 
 void Body::calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicleAngularVelocity, Vector3 chassisFrontNormal, Vector3 chassisUpNormal) {

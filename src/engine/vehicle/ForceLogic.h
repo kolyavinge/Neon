@@ -20,7 +20,7 @@ public:
     ForceLogic(
         WheelLogic& wheelLogic);
 
-    void calculateAndApplyForces(Vehicle& vehicle);
+    void calculateAndApplyForces(Vehicle& vehicle, Collection<Vehicle>& vehicles);
 
 private:
     void applyForces(Vehicle& vehicle);
@@ -29,7 +29,8 @@ private:
     void calculateAntiRollForces(Wheel& leftWheel, Wheel& rightWheel, Spring& leftSpring, Spring& rightSpring, float antiRollStiffness);
     void calculateWheelForces(Vehicle& vehicle);
     void adjustLongitudinalForces(Vehicle& vehicle);
-    void calculateAirDragForces(Vehicle& vehicle);
+    void calculateAirDragForces(Vehicle& vehicle, Collection<Vehicle>& vehicles);
+    float getAirDragCoeff(Vehicle& vehicle, Collection<Vehicle>& vehicles);
     void calculateRearWingForces(Vehicle& vehicle);
     void calculateBodyCollisionForces(Vehicle& vehicle);
 };

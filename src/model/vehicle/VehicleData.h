@@ -39,6 +39,8 @@ public:
     float bodyMaxPitch;
     float bodyMaxRoll;
     float airDragCoeff;
+    float slipstreamActiveDistance;
+    float slipstreamActiveDistanceSquared;
     float bodyBaseYawDamping;
     float bodyAirYawDamping;
     float airDensity;
