@@ -19,14 +19,12 @@ class VehiclesCollisionLogic : public Object {
 
     Array<CollisionInfo, GameConstants::maxVehiclesCount> _collisionInfo;
     Array<bool, GameConstants::maxVehiclesCount> _calculatedBodyPlanesCache;
-    bool _anyCollisionsFound;
 
 public:
-    VehiclesCollisionLogic();
     Array<bool, GameConstants::maxVehiclesCount> resolveVehiclesCollision(Collection<Vehicle>& vehicles);
 
 private:
-    void findVehiclesCollision(Collection<Vehicle>& vehicles);
+    bool findVehiclesCollision(Collection<Vehicle>& vehicles);
     bool findCollisionDepth(Vehicle& vehicleA, Vehicle& vehicleB);
     bool hasCollision(Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPoint, output int& vehicleACollisionPointIndex);
     bool findCollisionDepthForBodySide(int vehicleAId, int vehicleBId, Plane& vehicleBPlane, Vector3 rayFrom, Vector3 rayTo);

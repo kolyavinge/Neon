@@ -2,10 +2,6 @@
 #include <lib/calc/Plane.h>
 #include <lib/calc/TruncatedPlane.h>
 
-VehiclesCollisionLogic::VehiclesCollisionLogic() {
-    _anyCollisionsFound = false;
-}
-
 Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
     // ищим коллизии
 
@@ -20,10 +16,9 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
         vehicles[i].getBody().getCollisionData().clearVehicleCollisions();
     }
 
-    _anyCollisionsFound = false;
-    findVehiclesCollision(vehicles);
     _calculatedBodyPlanesCache.fillZero();
-    if (!_anyCollisionsFound) return anyVehicleCollisions;
+    bool anyCollisionsFound = findVehiclesCollision(vehicles);
+    if (!anyCollisionsFound) return anyVehicleCollisions;
 
     // устраняем коллизии
 
@@ -53,7 +48,8 @@ Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehi
     return anyVehicleCollisions;
 }
 
-void VehiclesCollisionLogic::findVehiclesCollision(Collection<Vehicle>& vehicles) {
+bool VehiclesCollisionLogic::findVehiclesCollision(Collection<Vehicle>& vehicles) {
+    bool anyCollisionsFound = false;
     float maxVehicleCollisionLengthSquared = vehicles.first().getData().maxVehicleCollisionLengthSquared;
     for (int i = 0; i < vehicles.getCount() - 1; i++) {
         Vehicle& vehicleA = vehicles[i];
@@ -61,9 +57,11 @@ void VehiclesCollisionLogic::findVehiclesCollision(Collection<Vehicle>& vehicles
             Vehicle& vehicleB = vehicles[j];
             float lengthSquaredBetweenVehicles = vehicleA.getCenter().getLengthSquaredTo(vehicleB.getCenter());
             if (lengthSquaredBetweenVehicles > maxVehicleCollisionLengthSquared) continue;
-            _anyCollisionsFound |= findCollisionDepth(vehicleA, vehicleB) || findCollisionDepth(vehicleB, vehicleA);
+            anyCollisionsFound |= findCollisionDepth(vehicleA, vehicleB) || findCollisionDepth(vehicleB, vehicleA);
         }
     }
+
+    return anyCollisionsFound;
 }
 
 bool VehiclesCollisionLogic::findCollisionDepth(Vehicle& vehicleA, Vehicle& vehicleB) {
