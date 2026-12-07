@@ -42,7 +42,7 @@ public:
     void calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicleAngularVelocity, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
     void calculateRearWingDownForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
     void calculateRearWingDragForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal);
-    void calculateCollisionForces(Vector3 vehicleLinearVelocity);
+    void calculateCollisionForces();
     void calculateBox(Vector3 vehicleCenter, Vector3 chassisRightNormal, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
     void calculateTopTruncatedPlane();
     void calculateBottomTruncatedPlane();

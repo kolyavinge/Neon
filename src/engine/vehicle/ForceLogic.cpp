@@ -161,7 +161,6 @@ void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle) {
 }
 
 void ForceLogic::calculateAirDragForces(Vehicle& vehicle, Collection<Vehicle>& vehicles) {
-    VehicleData& data = vehicle.getData();
     Body& body = vehicle.getBody();
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 vehicleAngularVelocity = vehicle.getAngularVelocity();
@@ -202,6 +201,5 @@ void ForceLogic::calculateRearWingForces(Vehicle& vehicle) {
 
 void ForceLogic::calculateBodyCollisionForces(Vehicle& vehicle) {
     Body& body = vehicle.getBody();
-    Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
-    body.calculateCollisionForces(vehicleLinearVelocity);
+    body.calculateCollisionForces();
 }

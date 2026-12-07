@@ -100,12 +100,12 @@ void Body::calculateRearWingDragForce(Vector3 vehicleLinearVelocity, Vector3 cha
     _rearWingDragForce.mul(-force);
 }
 
-void Body::calculateCollisionForces(Vector3 vehicleLinearVelocity) {
+void Body::calculateCollisionForces() {
     // primitive collisions
     Collection<BodyCollision>& primitiveCollisions = _collisionData.getPrimitiveCollisions();
     for (int i = 0; i < primitiveCollisions.getCount(); i++) {
         BodyCollision& collision = primitiveCollisions[i];
-        Vector3 force = vehicleLinearVelocity;
+        Vector3 force = _rigidBody.getVelocityAtPoint(collision.getCollisionPoint());
         force.mul(-1.0f * _data.barrierFrictionCoeff * collision.getCollisionDepth());
         collision.setForce(force);
     }
@@ -114,7 +114,7 @@ void Body::calculateCollisionForces(Vector3 vehicleLinearVelocity) {
     Collection<BodyCollision>& vehicleCollisions = _collisionData.getVehicleCollisions();
     for (int i = 0; i < vehicleCollisions.getCount(); i++) {
         BodyCollision& collision = vehicleCollisions[i];
-        Vector3 force = vehicleLinearVelocity;
+        Vector3 force = _rigidBody.getVelocityAtPoint(collision.getCollisionPoint());
         force.mul(-1.0f * _data.barrierFrictionCoeff * collision.getCollisionDepth());
         collision.setForce(force);
     }
