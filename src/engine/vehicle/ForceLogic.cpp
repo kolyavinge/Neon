@@ -201,5 +201,10 @@ void ForceLogic::calculateRearWingForces(Vehicle& vehicle) {
 
 void ForceLogic::calculateBodyCollisionForces(Vehicle& vehicle) {
     Body& body = vehicle.getBody();
-    body.calculateCollisionForces();
+    bool hasAnyForces = body.calculateCollisionForces();
+    if (hasAnyForces &&
+        Numeric::floatEquals(vehicle.getLinearVelocity().getLength(), 0.0f, VehicleConstants::linearVelocityEps) &&
+        Numeric::floatEquals(vehicle.getAngularVelocity().getLength(), 0.0f, VehicleConstants::angularVelocityEps)) {
+        vehicle.clearAllVelocitiesAndForces();
+    }
 }

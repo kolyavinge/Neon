@@ -55,7 +55,7 @@ VehicleData::VehicleData() {
     rearWingArea = rearWingWidth * rearWingLength;
     rearWingDownForceCoeff = 0.5f * airDensity * rearWingArea * rearWingLiftCoeff;
     rearWingDragForceCoeff = 0.5f * airDensity * rearWingArea * rearWingDragCoeff;
-    barrierFrictionCoeff = 10000.0f;
+    barrierFrictionCoeff = 20000.0f;
 
     /* lights */
     frontLightsColorIntensity = 25.0f;
