@@ -1,5 +1,6 @@
 #pragma once
 
+#include <debug/DebugRenderer.h>
 #include <engine/world/GameWorldInitializer.h>
 #include <lib/di/Resolver.h>
 #include <lib/system.h>
@@ -24,6 +25,7 @@ class GameInitializer : public Object {
     VAORenderer& _vaoRenderer;
     VehicleRenderer& _vehicleRenderer;
     WorldSegmentRenderer& _worldSegmentRenderer;
+    DebugRenderer& _debugRenderer;
 
 public:
     static GameInitializer* resolve(Resolver& resolver) {
@@ -36,7 +38,8 @@ public:
             resolver.resolve<RenderModel3dCollection>(),
             resolver.resolve<VAORenderer>(),
             resolver.resolve<VehicleRenderer>(),
-            resolver.resolve<WorldSegmentRenderer>());
+            resolver.resolve<WorldSegmentRenderer>(),
+            resolver.resolve<DebugRenderer>());
     }
 
     GameInitializer(
@@ -48,7 +51,8 @@ public:
         RenderModel3dCollection& renderModel3dCollection,
         VAORenderer& vaoRenderer,
         VehicleRenderer& vehicleRenderer,
-        WorldSegmentRenderer& worldSegmentRenderer);
+        WorldSegmentRenderer& worldSegmentRenderer,
+        DebugRenderer& debugRenderer);
 
     void initGame();
     void initGameWorld(GameWorld& gameWorld);

@@ -9,7 +9,8 @@ GameInitializer::GameInitializer(
     RenderModel3dCollection& renderModel3dCollection,
     VAORenderer& vaoRenderer,
     VehicleRenderer& vehicleRenderer,
-    WorldSegmentRenderer& worldSegmentRenderer) :
+    WorldSegmentRenderer& worldSegmentRenderer,
+    DebugRenderer& debugRenderer) :
     _gameWorldInitializer(gameWorldInitializer),
     _debugScreen(debugScreen),
     _textureCollection(textureCollection),
@@ -18,7 +19,8 @@ GameInitializer::GameInitializer(
     _renderModel3dCollection(renderModel3dCollection),
     _vaoRenderer(vaoRenderer),
     _vehicleRenderer(vehicleRenderer),
-    _worldSegmentRenderer(worldSegmentRenderer) {
+    _worldSegmentRenderer(worldSegmentRenderer),
+    _debugRenderer(debugRenderer) {
 }
 
 void GameInitializer::initGame() {
@@ -36,4 +38,5 @@ void GameInitializer::initGameWorld(GameWorld& gameWorld) {
     List<WorldSegment*> allWorldSegments;
     gameWorld.getSegmentTree().getDataForAllNodes(output allWorldSegments);
     _worldSegmentRenderer.init(allWorldSegments);
+    _debugRenderer.setGameWorld(gameWorld);
 }

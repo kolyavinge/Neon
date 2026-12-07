@@ -10,6 +10,14 @@
 #include <model/world/WorldSegment.h>
 #include <render/lib/opengl.h>
 
+DebugRenderer::DebugRenderer() {
+    _gameWorld = nullptr;
+}
+
+void DebugRenderer::setGameWorld(GameWorld& gameWorld) {
+    _gameWorld = &gameWorld;
+}
+
 void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objectVisibility) {
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
@@ -29,7 +37,7 @@ void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objec
     }
     //renderGrid();
     //renderGlobalAxis();
-    //Vehicle& vehicle = gameWorld.getPlayerVehicle();
+    //Vehicle& vehicle = _gameWorld->getPlayerVehicle();
     //renderVehicleWheels(vehicle);
     //renderVehicleBody(vehicle);
     //renderVehicleChassis(vehicle);
