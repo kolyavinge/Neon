@@ -6,6 +6,12 @@
 
 Body::Body(RigidBody& rigidBody) :
     _rigidBody(rigidBody) {
+    _allSidesTruncatedPlanes[0] = &_sideTruncatedPlanes[0];
+    _allSidesTruncatedPlanes[1] = &_sideTruncatedPlanes[1];
+    _allSidesTruncatedPlanes[2] = &_sideTruncatedPlanes[2];
+    _allSidesTruncatedPlanes[3] = &_sideTruncatedPlanes[3];
+    _allSidesTruncatedPlanes[4] = &_topTruncatedPlane;
+    _allSidesTruncatedPlanes[5] = &_bottomTruncatedPlane;
     _box.setMeasures(_data.bodyMeasures);
 }
 
@@ -64,6 +70,10 @@ TruncatedPlane& Body::getBottomTruncatedPlane() {
 
 Collection<TruncatedPlane>& Body::getSideTruncatedPlanes() {
     return _sideTruncatedPlanes;
+}
+
+Collection<TruncatedPlane*>& Body::getAllSidesTruncatedPlanes() {
+    return _allSidesTruncatedPlanes;
 }
 
 BodyCollisionData& Body::getCollisionData() {

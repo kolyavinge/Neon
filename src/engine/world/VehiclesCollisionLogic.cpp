@@ -75,24 +75,12 @@ bool VehiclesCollisionLogic::findCollisionDepth(Vehicle& vehicleA, Vehicle& vehi
     Vector3 vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(vehicleACollisionPointIndex);
     calculateBodyPlanesIfNeedFor(vehicleA);
     calculateBodyPlanesIfNeedFor(vehicleB);
-
-    Collection<TruncatedPlane>& vehicleBSidePlanes = vehicleBBody.getSideTruncatedPlanes();
+    Collection<TruncatedPlane*>& vehicleBSidePlanes = vehicleBBody.getAllSidesTruncatedPlanes();
     for (int i = 0; i < vehicleBSidePlanes.getCount(); i++) {
         if (findCollisionDepthForBodySide(
-            vehicleA.getId(), vehicleB.getId(), vehicleBSidePlanes[i], vehicleACollisionPointFrom, vehicleACollisionPointTo)) {
+            vehicleA.getId(), vehicleB.getId(), *vehicleBSidePlanes[i], vehicleACollisionPointFrom, vehicleACollisionPointTo)) {
             return true;
         }
-    }
-
-    if (findCollisionDepthForBodySide(
-        vehicleA.getId(), vehicleB.getId(), vehicleBBody.getTopTruncatedPlane(), vehicleACollisionPointFrom, vehicleACollisionPointTo)) {
-        return true;
-    }
-
-    if (!vehicleB.allWheelsHaveGroundContact() &&
-        findCollisionDepthForBodySide(
-            vehicleA.getId(), vehicleB.getId(), vehicleBBody.getBottomTruncatedPlane(), vehicleACollisionPointFrom, vehicleACollisionPointTo)) {
-        return true;
     }
 
     // если точка пересечения точно лежит на стороне кузова, в findCollisionDepthForBodySide collisionDepth равен нулевому вектору

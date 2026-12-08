@@ -19,6 +19,7 @@ class Body : public Object {
     TruncatedPlane _topTruncatedPlane;
     TruncatedPlane _bottomTruncatedPlane;
     Array<TruncatedPlane, 4> _sideTruncatedPlanes;
+    Array<TruncatedPlane*, 6> _allSidesTruncatedPlanes;
     BodyCollisionData _collisionData;
     RigidBody& _rigidBody;
 
@@ -37,6 +38,7 @@ public:
     TruncatedPlane& getTopTruncatedPlane();
     TruncatedPlane& getBottomTruncatedPlane();
     Collection<TruncatedPlane>& getSideTruncatedPlanes();
+    Collection<TruncatedPlane*>& getAllSidesTruncatedPlanes();
     BodyCollisionData& getCollisionData();
     void calculateAirDragForce(Vector3 vehicleLinearVelocity, float airDragCoeff);
     void calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicleAngularVelocity, Vector3 chassisFrontNormal, Vector3 chassisUpNormal);
