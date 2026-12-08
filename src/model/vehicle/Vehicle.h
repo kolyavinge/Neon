@@ -77,6 +77,7 @@ public:
     void moveByVector(Vector3 v);
     void calculateVelocitiesAfterCollisionToBarrier(Vector3 collisionPoint, Vector3 collisionNormalToVehicle);
     void calculateVelocitiesAfterCollisionToAnotherVehicle(Vector3 collisionPoint, Vector3 collisionNormalToVehicle, Vehicle& anotherVehicle);
+    void calculateWheelSmokeRate();
 
 private:
     void initWheelAndSpring(WheelPosition position);

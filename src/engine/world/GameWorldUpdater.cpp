@@ -19,5 +19,5 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
     camera.update(gameWorld.getPlayerVehicle());
     _gameObjectVisibilityUpdater.updateVisibility(
         gameWorld.getSegmentTree().getRoot(), gameWorld.getAllVehicles(), camera, output gameWorld.getObjectVisibility());
-    //_vehicleDebuger.printDebugInfo(gameWorld.getPlayerVehicle());
+    _vehicleDebuger.printDebugInfo(gameWorld.getPlayerVehicle());
 }

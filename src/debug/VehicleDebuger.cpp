@@ -31,6 +31,7 @@ void VehicleDebuger::printDebugInfo(Vehicle& vehicle) {
     //printWheelsGroundContactPoint(vehicle);
     //printWheelsGroundContactPointLength(vehicle);
     //printWheelsGroundContact(vehicle);
+    printWheelsSmokeRate(vehicle);
 
     printf("\r\n");
 }
@@ -205,6 +206,14 @@ void VehicleDebuger::printWheelsGroundContact(Vehicle& vehicle) {
         vehicle.getWheel(1).hasGroundContact() ? 1 : 0,
         vehicle.getWheel(2).hasGroundContact() ? 1 : 0,
         vehicle.getWheel(3).hasGroundContact() ? 1 : 0);
+}
+
+void VehicleDebuger::printWheelsSmokeRate(Vehicle& vehicle) {
+    printf("Smoke %.2f %.2f %.2f %.2f|",
+        vehicle.getWheel(0).getSmokeRate(),
+        vehicle.getWheel(1).getSmokeRate(),
+        vehicle.getWheel(2).getSmokeRate(),
+        vehicle.getWheel(3).getSmokeRate());
 }
 
 void VehicleDebuger::printVector(Vector3 v) {

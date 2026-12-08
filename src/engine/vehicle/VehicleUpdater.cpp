@@ -37,6 +37,7 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
         _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle);
         _wheelLogic.calculateWheelAngularVelocityWithoutGroundContact(vehicle);
         _forceLogic.calculateAndApplyForces(vehicle, vehicles);
+        vehicle.calculateWheelSmokeRate();
         vehicle.calculateBodyPosition();
         vehicle.calculatePositionForAllSprings();
         bool wheelsHaveNewGroundContacts = _wheelGroundContactLogic.resolveWheelGroundContacts(vehicle);

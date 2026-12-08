@@ -16,6 +16,10 @@ int Vehicle::getId() {
 
 void Vehicle::setId(int id) {
     _id = id;
+    if (_id == 1) {
+        _rigidBody.setCenter(Vector3(10.0f, 15.0f, 1.0f)); // TODO убрать позиции ботов в Track
+        _rigidBody.setRotation(Math::piHalf, CommonConstants::frontAxis);
+    }
 }
 
 void Vehicle::init() {
@@ -40,8 +44,6 @@ void Vehicle::init() {
         VehicleConstants::linearVelocityEps,
         VehicleConstants::angularVelocityEps);
     _rigidBody.setElastic(0.05f);
-    _rigidBody.setCenter(Vector3(12.0f, 20.0f, 1.0f)); // TODO убрать позиции ботов в Track
-    //_rigidBody.setRotation(Math::pi, CommonConstants::frontAxis);
 }
 
 void Vehicle::initWheelAndSpring(WheelPosition position) {
@@ -286,4 +288,12 @@ void Vehicle::calculateVelocitiesAfterCollisionToBarrier(Vector3 collisionPoint,
 
 void Vehicle::calculateVelocitiesAfterCollisionToAnotherVehicle(Vector3 collisionPoint, Vector3 collisionNormalToVehicle, Vehicle& anotherVehicle) {
     _rigidBody.calculateVelocitiesAfterCollisionToAnotherBody(collisionPoint, collisionNormalToVehicle, anotherVehicle._rigidBody);
+}
+
+void Vehicle::calculateWheelSmokeRate() {
+    float linearVelocity = getLinearVelocity().getLength();
+    float brakeRatio = _drivingInputData.getBrakeRatio();
+    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+        getWheel(i).calculateSmokeRate(linearVelocity, brakeRatio);
+    }
 }

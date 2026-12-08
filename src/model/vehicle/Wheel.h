@@ -36,13 +36,14 @@ class Wheel : public Object {
     Vector3 _frontNormal;
     Vector3 _outsideNormal;
     Vector3 _center;
-    Vector3 _centerVelocity;
+    Vector3 _centerVelocity; // TODO заменить на rigidbody.getVelocityAtPoint ?
     Vector3 _longitudinalForce;
     Vector3 _lateralForce;
     Vector3 _rollingResistanceForce;
     Vector3 _antiSpinTorque;
     float _longitudinalForceBeforeNormalize;
     float _lateralForceBeforeNormalize;
+    float _smokeRate;
     float _accumulatedDeflection;
     SlipRatio _slipRatio;
     float _slipAngle;
@@ -87,11 +88,18 @@ public:
     Vector3 getAntiSpinTorque(); // TODO попробовать сделать через линейную силу, а не через крутящий момент
     float getLongitudinalForceBeforeNormalize();
     float getLateralForceBeforeNormalize();
+    float getSmokeRate();
     void setForces(
-        Vector3 longitudinalForce, Vector3 lateralForce, Vector3 rollingResistanceForce, Vector3 antiSpinTorque, float longitudinalForceBeforeNormalize, float lateralForceBeforeNormalize);
+        Vector3 longitudinalForce,
+        Vector3 lateralForce,
+        Vector3 rollingResistanceForce,
+        Vector3 antiSpinTorque,
+        float longitudinalForceBeforeNormalize,
+        float lateralForceBeforeNormalize);
     void mulLongitudinalForceBy(float coeff);
     void clearAllForces();
     void calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, float brakeRatio);
+    void calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio);
     bool hasGroundContact();
     void setGroundContact(bool value);
     bool gotGroundContactThisFrame();

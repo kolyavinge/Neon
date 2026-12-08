@@ -25,6 +25,7 @@ Wheel::Wheel() {
     _angularVelocity = 0.0f;
     _longitudinalForceBeforeNormalize = 0.0f;
     _lateralForceBeforeNormalize = 0.0f;
+    _smokeRate = 0.0f;
     _accumulatedDeflection = 0.0f;
     _slipAngle = 0.0f;
     _hasGroundContact = false;
@@ -47,6 +48,7 @@ void Wheel::init(WheelPosition position) {
     _angularVelocity = 0.0f;
     _longitudinalForceBeforeNormalize = 0.0f;
     _lateralForceBeforeNormalize = 0.0f;
+    _smokeRate = 0.0f;
     _accumulatedDeflection = 0.0f;
     _slipAngle = 0.0f;
     _hasGroundContact = false;
@@ -198,8 +200,17 @@ float Wheel::getLateralForceBeforeNormalize() {
     return _lateralForceBeforeNormalize;
 }
 
+float Wheel::getSmokeRate() {
+    return _smokeRate;
+}
+
 void Wheel::setForces(
-    Vector3 longitudinalForce, Vector3 lateralForce, Vector3 rollingResistanceForce, Vector3 antiSpinTorque, float longitudinalForceBeforeNormalize, float lateralForceBeforeNormalize) {
+    Vector3 longitudinalForce,
+    Vector3 lateralForce,
+    Vector3 rollingResistanceForce,
+    Vector3 antiSpinTorque,
+    float longitudinalForceBeforeNormalize,
+    float lateralForceBeforeNormalize) {
     _longitudinalForce = longitudinalForce;
     _lateralForce = lateralForce;
     _rollingResistanceForce = rollingResistanceForce;
@@ -227,6 +238,18 @@ void Wheel::calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, f
     if (lockedByBrakes) return;
     float destinationAngularVelocity = vehicleFrontLinearVelocity / getRadius();
     _angularVelocity = SmoothValue<float>::getUpdated(_angularVelocity, destinationAngularVelocity, 1.0f);
+}
+
+void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
+    _smokeRate = 0.0f;
+    if (!_hasGroundContact) return;
+    if (isSpinning()) {
+        const float min = _data.minSmokeRateSlipRatio;
+        const float max = _data.maxSmokeRateSlipRatio;
+        _smokeRate = Numeric::clamp((_slipRatio.value - min) / (max - min), 0.0f, 1.0f);
+    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, VehicleConstants::linearVelocityEps)) {
+        _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
+    }
 }
 
 bool Wheel::hasGroundContact() {

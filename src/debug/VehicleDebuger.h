@@ -35,6 +35,7 @@ private:
     void printWheelsGroundContactPoint(Vehicle& vehicle);
     void printWheelsGroundContactPointLength(Vehicle& vehicle);
     void printWheelsGroundContact(Vehicle& vehicle);
+    void printWheelsSmokeRate(Vehicle& vehicle);
     void printVector(Vector3 v);
     void paintText(DrivingInputData& inputData);
 };

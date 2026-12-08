@@ -83,6 +83,9 @@ public:
     float tireDamping;
     float longitudinalForceLowVelocityLimit;
     float lateralForceLowVelocityLimit;
+    float minSmokeRateSlipRatio;
+    float maxSmokeRateSlipRatio;
+    float smokeRateBlockedWheel;
 
     /* spring */
     float frontSpringStiffness;

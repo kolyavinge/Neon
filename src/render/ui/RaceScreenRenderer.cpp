@@ -2,8 +2,10 @@
 #include <render/ui/RaceScreenRenderer.h>
 
 RaceScreenRenderer::RaceScreenRenderer(
-    MainSceneRenderer& mainSceneRenderer) :
-    _mainSceneRenderer(mainSceneRenderer) {
+    MainSceneRenderer& mainSceneRenderer,
+    RenderDebuger& renderDebuger) :
+    _mainSceneRenderer(mainSceneRenderer),
+    _renderDebuger(renderDebuger) {
     _screen = nullptr;
 }
 
@@ -21,6 +23,8 @@ void RaceScreenRenderer::render() {
         gameWorld.getGlobalLight());
     // dash board renderer
     // vignette renderer
+
+    //_renderDebuger.print(gameWorld);
 }
 
 // split screen render

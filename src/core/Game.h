@@ -4,7 +4,6 @@
 #include <common/InputManager.h>
 #include <core/GameInitializer.h>
 #include <core/ScreenManager.h>
-#include <debug/RenderDebuger.h>
 #include <lib/di/Resolver.h>
 #include <lib/system.h>
 #include <model/world/GameWorld.h>
@@ -15,7 +14,6 @@ class Game : public Object {
     ScreenManager& _screenManager;
     GameInitializer& _gameInitializer;
     EventManager& _eventManager;
-    RenderDebuger& _renderDebuger;
     GameWorld _gameWorld;
 
 public:
@@ -24,16 +22,14 @@ public:
             resolver.resolve<InputManager>(),
             resolver.resolve<ScreenManager>(),
             resolver.resolve<GameInitializer>(),
-            resolver.resolve<EventManager>(),
-            resolver.resolve<RenderDebuger>());
+            resolver.resolve<EventManager>());
     }
 
     Game(
         InputManager& inputManager,
         ScreenManager& screenManager,
         GameInitializer& gameInitializer,
-        EventManager& eventManager,
-        RenderDebuger& debugInfo);
+        EventManager& eventManager);
 
     void init();
     void update();

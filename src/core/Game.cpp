@@ -6,13 +6,11 @@ Game::Game(
     InputManager& inputManager,
     ScreenManager& screenManager,
     GameInitializer& gameInitializer,
-    EventManager& eventManager,
-    RenderDebuger& renderDebuger) :
+    EventManager& eventManager) :
     _inputManager(inputManager),
     _screenManager(screenManager),
     _gameInitializer(gameInitializer),
-    _eventManager(eventManager),
-    _renderDebuger(renderDebuger) {
+    _eventManager(eventManager) {
 }
 
 void Game::init() {
@@ -28,7 +26,6 @@ void Game::update() {
 
 void Game::render() {
     _screenManager.getCurrentScreenRenderer().render();
-    _renderDebuger.print(_gameWorld);
 }
 
 void Game::raiseEvent(Events event, EventArgs& args) {

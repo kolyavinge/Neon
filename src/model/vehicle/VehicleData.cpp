@@ -90,6 +90,9 @@ VehicleData::VehicleData() {
     tireDamping = 1500.0f;
     longitudinalForceLowVelocityLimit = 2.0f;
     lateralForceLowVelocityLimit = 4.0f;
+    minSmokeRateSlipRatio = 2.0f;
+    maxSmokeRateSlipRatio = 10.0f;
+    smokeRateBlockedWheel = 0.8f;
 
     /* spring */
     const float stiffnessMul = 1000.0f;
