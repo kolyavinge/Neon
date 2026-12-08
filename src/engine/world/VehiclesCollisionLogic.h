@@ -26,7 +26,7 @@ public:
 private:
     bool findVehiclesCollision(Collection<Vehicle>& vehicles);
     bool findCollisionDepth(Vehicle& vehicleA, Vehicle& vehicleB);
-    bool hasCollision(Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPoint, output int& vehicleACollisionPointIndex);
+    bool findCollisionPoint(Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPointFrom, output Vector3& vehicleACollisionPointTo);
     bool findCollisionDepthForBodySide(int vehicleAId, int vehicleBId, Plane& vehicleBPlane, Vector3 rayFrom, Vector3 rayTo);
     void calculateBodyPlanesIfNeedFor(Vehicle& vehicle);
 };

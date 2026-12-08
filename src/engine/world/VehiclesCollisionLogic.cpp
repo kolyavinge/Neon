@@ -69,10 +69,8 @@ bool VehiclesCollisionLogic::findCollisionDepth(Vehicle& vehicleA, Vehicle& vehi
     // vehicleB - машинка в которую ударилась vehicleA
     Body& vehicleABody = vehicleA.getBody();
     Body& vehicleBBody = vehicleB.getBody();
-    Vector3 vehicleACollisionPointTo;
-    int vehicleACollisionPointIndex;
-    if (!hasCollision(vehicleABody, vehicleBBody, output vehicleACollisionPointTo, output vehicleACollisionPointIndex)) return false;
-    Vector3 vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(vehicleACollisionPointIndex);
+    Vector3 vehicleACollisionPointFrom, vehicleACollisionPointTo;
+    if (!findCollisionPoint(vehicleABody, vehicleBBody, output vehicleACollisionPointFrom, output vehicleACollisionPointTo)) return false;
     calculateBodyPlanesIfNeedFor(vehicleA);
     calculateBodyPlanesIfNeedFor(vehicleB);
     Collection<TruncatedPlane*>& vehicleBSidePlanes = vehicleBBody.getAllSidesTruncatedPlanes();
@@ -84,17 +82,17 @@ bool VehiclesCollisionLogic::findCollisionDepth(Vehicle& vehicleA, Vehicle& vehi
     }
 
     // если точка пересечения точно лежит на стороне кузова, в findCollisionDepthForBodySide collisionDepth равен нулевому вектору
-    // то в итоге считаем что пересечения нет, хотя hasCollision выше показал что оно есть
+    // то в итоге считаем что пересечения нет, хотя findCollisionPoint выше показал что оно есть
     return false;
 }
 
-bool VehiclesCollisionLogic::hasCollision(
-    Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPoint, output int& vehicleACollisionPointIndex) {
+bool VehiclesCollisionLogic::findCollisionPoint(
+    Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPointFrom, output Vector3& vehicleACollisionPointTo) {
     Collection<Vector3>& vehicleABodyPoints = vehicleABody.getPoints();
     for (int pointIndex = 0; pointIndex < vehicleABodyPoints.getCount(); pointIndex++) {
         if (vehicleBBody.isPointInside(vehicleABodyPoints[pointIndex])) {
-            vehicleACollisionPoint = vehicleABodyPoints[pointIndex];
-            vehicleACollisionPointIndex = pointIndex;
+            vehicleACollisionPointTo = vehicleABodyPoints[pointIndex];
+            vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(pointIndex);
             return true;
         }
     }

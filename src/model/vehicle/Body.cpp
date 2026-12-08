@@ -156,6 +156,7 @@ void Body::calculateBottomTruncatedPlane() {
         points[Box3dPoint::bottomDownRight],
         points[Box3dPoint::bottomUpLeft]
     );
+    // TODO нормаль смотрит внутрь машинки. должна ли она смотреть наружу?
 }
 
 void Body::calculateSideTruncatedPlanes() {

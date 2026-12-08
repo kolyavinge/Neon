@@ -6,7 +6,7 @@
 void LeftSideCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
-    position.addMultiplied(vehicle.getChassisFrontNormal(), 2.0f);
+    position.addMultiplied(vehicle.getChassisFrontNormal(), 1.0f);
     position.subMultiplied(cameraRightNormal, 6.0f);
     position.addMultiplied(CommonConstants::upAxis, 2.0f);
     Vector3 lookDirection = cameraRightNormal;
@@ -18,7 +18,7 @@ void LeftSideCamera::innerUpdate(Vehicle& vehicle) {
 void RightSideCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
-    position.addMultiplied(vehicle.getChassisFrontNormal(), 2.0f);
+    position.addMultiplied(vehicle.getChassisFrontNormal(), 1.0f);
     position.addMultiplied(cameraRightNormal, 6.0f);
     position.addMultiplied(CommonConstants::upAxis, 2.0f);
     Vector3 lookDirection = cameraRightNormal;
