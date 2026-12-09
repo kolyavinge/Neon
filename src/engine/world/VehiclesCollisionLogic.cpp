@@ -1,6 +1,7 @@
 #include <engine/world/VehiclesCollisionLogic.h>
 #include <lib/calc/Plane.h>
 #include <lib/calc/TruncatedPlane.h>
+#include <model/common/common.h>
 
 Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
     // ищим коллизии
@@ -88,6 +89,8 @@ bool VehiclesCollisionLogic::findCollisionDepth(Vehicle& vehicleA, Vehicle& vehi
 
 bool VehiclesCollisionLogic::findCollisionPoint(
     Body& vehicleABody, Body& vehicleBBody, output Vector3& vehicleACollisionPointFrom, output Vector3& vehicleACollisionPointTo) {
+
+    // проверяем на соударение основные точки кузова
     Collection<Vector3>& vehicleABodyPoints = vehicleABody.getPoints();
     for (int pointIndex = 0; pointIndex < vehicleABodyPoints.getCount(); pointIndex++) {
         if (vehicleBBody.isPointInside(vehicleABodyPoints[pointIndex])) {
@@ -97,7 +100,58 @@ bool VehiclesCollisionLogic::findCollisionPoint(
         }
     }
 
-    return false;
+    // если по ним не получилось найти соударение, то проверяем доп точки
+    // делим каждую сторону кузова на отрезки помельче
+
+    bool result = false;
+    Vector3::divideByParts(vehicleABodyPoints[Box3dPoint::topUpLeft], vehicleABodyPoints[Box3dPoint::topUpRight], 4.0f, [&](Vector3 v) -> bool {
+        if (vehicleBBody.isPointInside(v)) {
+            vehicleACollisionPointTo = v;
+            vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(Box3dPoint::topUpLeft);
+            result = true;
+            return true;
+        } else {
+            return false;
+        }
+    });
+    if (result) return true;
+
+    Vector3::divideByParts(vehicleABodyPoints[Box3dPoint::topDownLeft], vehicleABodyPoints[Box3dPoint::topDownRight], 4.0f, [&](Vector3 v) -> bool {
+        if (vehicleBBody.isPointInside(v)) {
+            vehicleACollisionPointTo = v;
+            vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(Box3dPoint::topDownLeft);
+            result = true;
+            return true;
+        } else {
+            return false;
+        }
+    });
+    if (result) return true;
+
+    Vector3::divideByParts(vehicleABodyPoints[Box3dPoint::topDownLeft], vehicleABodyPoints[Box3dPoint::topUpLeft], 8.0f, [&](Vector3 v) -> bool {
+        if (vehicleBBody.isPointInside(v)) {
+            vehicleACollisionPointTo = v;
+            vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(Box3dPoint::topDownLeft);
+            result = true;
+            return true;
+        } else {
+            return false;
+        }
+    });
+    if (result) return true;
+
+    Vector3::divideByParts(vehicleABodyPoints[Box3dPoint::topDownRight], vehicleABodyPoints[Box3dPoint::topUpRight], 8.0f, [&](Vector3 v) -> bool {
+        if (vehicleBBody.isPointInside(v)) {
+            vehicleACollisionPointTo = v;
+            vehicleACollisionPointFrom = vehicleABody.getOppositeDiagonalPointFor(Box3dPoint::topDownRight);
+            result = true;
+            return true;
+        } else {
+            return false;
+        }
+    });
+
+    return result;
 }
 
 bool VehiclesCollisionLogic::findCollisionDepthForBodySide(int vehicleAId, int vehicleBId, Plane& vehicleBPlane, Vector3 rayFrom, Vector3 rayTo) {

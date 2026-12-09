@@ -373,7 +373,7 @@ void MoonlightRide::makeTrees() {
 }
 
 void MoonlightRide::setPlayerPosition() {
-    _playerCenter.set(Vector3(10.0f, 10.1f, 1.0f));
+    _playerCenter.set(Vector3(10.0f, 10.0f, 1.0f));
     //_playerCenter.set(Vector3(10.0f, 200.0f, 5.0f));
     //_playerCenter.set(Vector3(8.0f, 280.0f, 4.0f));
     //_playerCenter.set(Vector3(10.0f, 1000.0f, 4.0f));

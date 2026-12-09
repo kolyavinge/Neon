@@ -17,8 +17,8 @@ int Vehicle::getId() {
 void Vehicle::setId(int id) {
     _id = id;
     if (_id == 1) {
-        _rigidBody.setCenter(Vector3(10.0f, 15.0f, 1.0f)); // TODO убрать позиции ботов в Track
-        _rigidBody.setRotation(Math::piHalf, CommonConstants::frontAxis);
+        _rigidBody.setCenter(Vector3(12.0f, 15.0f, 1.0f)); // TODO убрать позиции ботов в Track
+        //_rigidBody.setRotation(Math::piHalf, CommonConstants::frontAxis);
     }
 }
 

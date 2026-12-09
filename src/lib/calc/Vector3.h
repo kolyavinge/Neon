@@ -50,6 +50,20 @@ public:
     static Vector3& getLongest(Collection<Vector3>& vectors);
     static Vector3 getRightNormal(Vector3 front, Vector3 up);
 
+    template<class TAction>
+    static void divideByParts(Vector3 from, Vector3 to, float divider, TAction&& action) {
+        Vector3 step = from.getDirectionTo(to);
+        step.div(divider);
+        Vector3 v = from;
+        v.add(step);
+        int n = (int)divider - 1;
+        for (int i = 0; i < n; i++) {
+            bool isDone = action(v);
+            if (isDone) return;
+            v.add(step);
+        }
+    }
+
 private:
     void raiseErrorIfCurrentLengthZero(float length);
 };
