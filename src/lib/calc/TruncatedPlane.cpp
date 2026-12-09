@@ -21,10 +21,10 @@ void TruncatedPlane::initByPoints(Vector3 downLeft, Vector3 downRight, Vector3 u
     Vector3 rightCuttingPlaneFrontNormal = downRight.getDirectionTo(downLeft).getNormalized();
     Vector3 downCuttingPlaneFrontNormal = downLeft.getDirectionTo(upLeft).getNormalized();
     _cuttingPlanes.clear();
-    _cuttingPlanes.addByValue(Plane(leftCuttingPlaneFrontNormal, upLeft));
-    _cuttingPlanes.addByValue(Plane(upCuttingPlaneFrontNormal, upLeft));
-    _cuttingPlanes.addByValue(Plane(rightCuttingPlaneFrontNormal, downRight));
-    _cuttingPlanes.addByValue(Plane(downCuttingPlaneFrontNormal, downRight));
+    _cuttingPlanes.add(Plane(leftCuttingPlaneFrontNormal, upLeft));
+    _cuttingPlanes.add(Plane(upCuttingPlaneFrontNormal, upLeft));
+    _cuttingPlanes.add(Plane(rightCuttingPlaneFrontNormal, downRight));
+    _cuttingPlanes.add(Plane(downCuttingPlaneFrontNormal, downRight));
 }
 
 Collection<Plane>& TruncatedPlane::getCuttingPlanes() {

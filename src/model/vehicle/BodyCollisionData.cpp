@@ -26,11 +26,11 @@ float BodyCollision::getCollisionDepth() {
 }
 
 void BodyCollisionData::addPrimitiveCollision(Vector3 collisionPoint, float collisionDepth) {
-    _primitiveCollisions.addByValue(BodyCollision(collisionPoint, collisionDepth));
+    _primitiveCollisions.add(BodyCollision(collisionPoint, collisionDepth));
 }
 
 void BodyCollisionData::addVehicleCollision(Vector3 collisionPoint, float collisionDepth) {
-    _vehicleCollisions.addByValue(BodyCollision(collisionPoint, collisionDepth));
+    _vehicleCollisions.add(BodyCollision(collisionPoint, collisionDepth));
 }
 
 Collection<BodyCollision>& BodyCollisionData::getPrimitiveCollisions() {

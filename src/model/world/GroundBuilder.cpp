@@ -207,7 +207,7 @@ void GroundBuilder::build() {
             getTexCoord(p1, p2, p4, output tc1, output tc2, output tc3, output tc4);
             WorldPrimitive groundPrimitive(_kind, p1, p2, p3, p4);
             groundPrimitive.setTextureCoords(tc1, tc2, tc3, tc4);
-            _resultPrimitives->addByValue(groundPrimitive);
+            _resultPrimitives->add(groundPrimitive);
         }
     }
 

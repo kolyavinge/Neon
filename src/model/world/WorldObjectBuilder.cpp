@@ -115,7 +115,7 @@ WorldObjectBuilder& WorldObjectBuilder::build() {
             Vector3 from = _position;
             Vector3 to = _position;
             to.addMultiplied(CommonConstants::upAxis, WorldObjectData::getHightFor(_kind));
-            _outerCorners->addByValue(Line(from, to));
+            _outerCorners->add(Line(from, to));
         }
         _position.add(_offset);
     }

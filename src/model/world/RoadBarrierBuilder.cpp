@@ -94,7 +94,7 @@ RoadBarrierBuilder& RoadBarrierBuilder::build() {
         barriers.add(barrierPrimitive);
         barrierOrientations.add(_orientation);
         WorldObject barrierObject(_kind, barrierPrimitive.getCenter(), barrierPrimitive.getPoints(), barrierPrimitive.getFrontNormal(), _upNormal);
-        _resultObjects->addByValue(barrierObject);
+        _resultObjects->add(barrierObject);
         p1 = p2;
     }
     _lastPosition = p1;

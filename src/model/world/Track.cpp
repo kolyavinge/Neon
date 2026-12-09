@@ -68,26 +68,26 @@ void Track::makeSplitPlanes() {
     diff.sub(min);
     const float segmentSize = 50.0f;
     if (diff.x > diff.y) {
-        _splitPlanes.addByValue(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(0.0f, (min.y + max.y) / 2.0f, 0.0f)));
+        _splitPlanes.add(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(0.0f, (min.y + max.y) / 2.0f, 0.0f)));
 
         auto splitRec = [&](float minX, float maxX, auto&& self) {
             if (maxX - minX <= segmentSize) return;
             float middle = (minX + maxX) / 2.0f;
-            _splitPlanes.addByValue(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3(middle, min.y, 0.0f)));
-            _splitPlanes.addByValue(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3(middle, max.y, 0.0f)));
+            _splitPlanes.add(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3(middle, min.y, 0.0f)));
+            _splitPlanes.add(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3(middle, max.y, 0.0f)));
             self(minX, middle, self);
             self(middle, maxX, self);
         };
 
         splitRec(min.x, max.x, splitRec);
     } else {
-        _splitPlanes.addByValue(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3((min.x + max.x) / 2.0f, 0.0f, 0.0f)));
+        _splitPlanes.add(Plane(Vector3(1.0f, 0.0f, 0.0f), Vector3((min.x + max.x) / 2.0f, 0.0f, 0.0f)));
 
         auto splitRec = [&](float minY, float maxY, auto&& self) {
             if (maxY - minY <= segmentSize) return;
             float middle = (minY + maxY) / 2.0f;
-            _splitPlanes.addByValue(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(min.x, middle, 0.0f)));
-            _splitPlanes.addByValue(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(max.x, middle, 0.0f)));
+            _splitPlanes.add(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(min.x, middle, 0.0f)));
+            _splitPlanes.add(Plane(Vector3(0.0f, 1.0f, 0.0f), Vector3(max.x, middle, 0.0f)));
             self(minY, middle, self);
             self(middle, maxY, self);
         };

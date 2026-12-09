@@ -122,7 +122,7 @@ void WorldSegment::addWorldObject(WorldObject& object) {
         assert(finded != nullptr);
         finded->count++;
     } else {
-        _worldObjectKindInfo.addByValue(WorldObjectKindInfo(object.getKind(), 1));
+        _worldObjectKindInfo.add(WorldObjectKindInfo(object.getKind(), 1));
     }
 
     _worldObjectModelMatrices[(int)object.getKind()].addRange(object.getModelMatrix().getItems(), TransformMatrix4::itemsCount);
