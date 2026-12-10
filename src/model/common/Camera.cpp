@@ -3,6 +3,7 @@
 #include <model/common/Camera.h>
 
 Camera::Camera() {
+    _currentView = nullptr;
     _verticalViewAngle = 0.0f;
     _horizontalViewAngle = 0.0f;
 }
@@ -12,11 +13,11 @@ float Camera::getVerticalViewAngle() {
 }
 
 Vector3 Camera::getPosition() {
-    return _position;
+    return _currentView->getPosition();
 }
 
 Vector3 Camera::getLookDirection() {
-    return _lookDirection;
+    return _currentView->getLookDirection();
 }
 
 TransformMatrix4& Camera::getViewMatrix() {
@@ -40,9 +41,13 @@ bool Camera::inFrustum(Vector3 point) {
     return result;
 }
 
+void Camera::switchToView(CameraView& destinationView) {
+    _currentView = &destinationView;
+}
+
 void Camera::update(Vehicle& vehicle) {
     setVerticalViewAngle(CommonConstants::verticalFieldOfView);
-    innerUpdate(vehicle);
+    _currentView->update(vehicle);
     calculateViewMatrix();
     calculateProjectionMatrix();
     calculateFrustumPlanes();
@@ -53,16 +58,8 @@ void Camera::setVerticalViewAngle(float verticalViewAngle) {
     _horizontalViewAngle = _verticalViewAngle * CommonConstants::screenAspect;
 }
 
-void Camera::setPosition(Vector3& position) {
-    _position = position;
-}
-
-void Camera::setLookDirection(Vector3& lookDirection) {
-    _lookDirection = lookDirection;
-}
-
 void Camera::calculateViewMatrix() {
-    _viewMatrix.lookAt(_position, _lookDirection, CommonConstants::upAxis);
+    _viewMatrix.lookAt(getPosition(), getLookDirection(), CommonConstants::upAxis);
 }
 
 void Camera::calculateProjectionMatrix() {
@@ -71,9 +68,9 @@ void Camera::calculateProjectionMatrix() {
 }
 
 void Camera::calculateFrustumPlanes() {
-    _frustumPlanes[(int)FrustumPlanePosition::front].set(_lookDirection, _position);
+    _frustumPlanes[(int)FrustumPlanePosition::front].set(getLookDirection(), getPosition());
 
-    Vector3 lookDirection2d = _lookDirection;
+    Vector3 lookDirection2d = getLookDirection();
     lookDirection2d.z = 0.0f;
     lookDirection2d.normalize();
 
@@ -83,6 +80,6 @@ void Camera::calculateFrustumPlanes() {
     Vector3 rightPlaneFrontNormal = Math::rotatePoint(lookDirection2d, Math::piHalf, CommonConstants::upAxis, CommonConstants::axisOrigin);
     rightPlaneFrontNormal = Math::rotatePoint(rightPlaneFrontNormal, -_horizontalViewAngle / 2.0f, CommonConstants::upAxis, CommonConstants::axisOrigin);
 
-    _frustumPlanes[(int)FrustumPlanePosition::left].set(leftPlaneFrontNormal, _position);
-    _frustumPlanes[(int)FrustumPlanePosition::right].set(rightPlaneFrontNormal, _position);
+    _frustumPlanes[(int)FrustumPlanePosition::left].set(leftPlaneFrontNormal, getPosition());
+    _frustumPlanes[(int)FrustumPlanePosition::right].set(rightPlaneFrontNormal, getPosition());
 }

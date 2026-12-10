@@ -4,6 +4,7 @@
 #include <lib/calc/TransformMatrix4.h>
 #include <lib/calc/Vector3.h>
 #include <lib/system.h>
+#include <model/common/CameraView.h>
 #include <model/vehicle/Vehicle.h>
 
 // для усеченной пирамиды используем только эти грани, ибо остальные в этой игре не нужны
@@ -16,8 +17,7 @@ enum class FrustumPlanePosition {
 
 class Camera : public Object {
 
-    Vector3 _position;
-    Vector3 _lookDirection;
+    CameraView* _currentView;
     float _verticalViewAngle;
     float _horizontalViewAngle;
     TransformMatrix4 _viewMatrix;
@@ -33,15 +33,11 @@ public:
     TransformMatrix4& getProjectionMatrix();
     Plane& getFrustumPlane(FrustumPlanePosition position);
     bool inFrustum(Vector3 point);
+    void switchToView(CameraView& destinationView);
     void update(Vehicle& vehicle);
 
-protected:
-    void virtual innerUpdate(Vehicle& vehicle) = 0;
-    void setVerticalViewAngle(float verticalViewAngle);
-    void setPosition(Vector3& position);
-    void setLookDirection(Vector3& lookDirection);
-
 private:
+    void setVerticalViewAngle(float verticalViewAngle);
     void calculateViewMatrix();
     void calculateProjectionMatrix();
     void calculateFrustumPlanes();

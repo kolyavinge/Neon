@@ -1,59 +1,71 @@
 #pragma once
 
+#include <lib/calc/Vector3.h>
 #include <lib/system.h>
-#include <model/common/Camera.h>
 #include <model/vehicle/Vehicle.h>
 
-class LeftSideCamera : public Camera {
+class CameraView : public Object {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    Vector3 _position;
+    Vector3 _lookDirection;
+
+public:
+    Vector3 getPosition();
+    Vector3 getLookDirection();
+    virtual void update(Vehicle& vehicle) = 0;
 };
 
-class RightSideCamera : public Camera {
+class LeftSideCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class MainCamera : public Camera {
+class RightSideCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class BonnetCamera : public Camera {
+class MainCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class RearCamera : public Camera {
+class BonnetCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class TopSideCamera : public Camera {
+class RearCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class WheelCenterCamera : public Camera {
+class TopSideCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class RightSideStaticCamera : public Camera {
+class WheelCenterCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
 };
 
-class AirCamera : public Camera {
+class RightSideStaticCameraView : public CameraView {
 
 protected:
-    void innerUpdate(Vehicle& vehicle) override;
+    void update(Vehicle& vehicle) override;
+};
+
+class AirCameraView : public CameraView {
+
+protected:
+    void update(Vehicle& vehicle) override;
 };

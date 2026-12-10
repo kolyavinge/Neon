@@ -6,7 +6,8 @@ GameWorld::GameWorld() :
     _enemyVehicles(_allVehicles, 1),
     _segmentCollection(_segmentTree) {
     _track = nullptr;
-    _camera = new MainCamera();
+    CameraView* view = new MainCameraView();
+    _camera.switchToView(*view);
     init();
     for (int i = 0; i < _allVehicles.getCount(); i++) {
         _allVehicles[i].setId(i);
@@ -58,5 +59,5 @@ GameObjectVisibility& GameWorld::getObjectVisibility() {
 }
 
 Camera& GameWorld::getCamera() {
-    return *_camera;
+    return _camera;
 }

@@ -19,7 +19,7 @@ class GameWorld : public Object {
     WorldSegmentCollection _segmentCollection;
     // TODO видимость обьектов должна быть привязана к камере
     GameObjectVisibility _objectVisibility;
-    Camera* _camera;
+    Camera _camera;
     //RaceData _raceData;
 
 public:

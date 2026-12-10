@@ -226,7 +226,7 @@ void TransformMatrix4::translate(float x, float y, float z) {
     _items[14] = z;
 }
 
-void TransformMatrix4::translate(Vector3& v) {
+void TransformMatrix4::translate(Vector3 v) {
     translate(v.x, v.y, v.z);
 }
 
@@ -256,7 +256,7 @@ void TransformMatrix4::rotate(float angle, float axisX, float axisY, float axisZ
     _items[15] = 1.0f;
 }
 
-void TransformMatrix4::rotate(float angle, Vector3& axis) {
+void TransformMatrix4::rotate(float angle, Vector3 axis) {
     rotate(angle, axis.x, axis.y, axis.z);
 }
 
@@ -307,7 +307,7 @@ void TransformMatrix4::lookAt(
     _items[15] = 1.0f;
 }
 
-void TransformMatrix4::lookAt(Vector3& eyePosition, Vector3& lookDirection, Vector3& upDirection) {
+void TransformMatrix4::lookAt(Vector3 eyePosition, Vector3 lookDirection, Vector3 upDirection) {
     lookAt(
         eyePosition.x, eyePosition.y, eyePosition.z,
         lookDirection.x, lookDirection.y, lookDirection.z,

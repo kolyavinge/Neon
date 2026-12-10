@@ -40,13 +40,13 @@ public:
     void transpose();
     void inverse();
     void translate(float x, float y, float z);
-    void translate(Vector3& v);
+    void translate(Vector3 v);
     void rotate(float angle, float axisX, float axisY, float axisZ);
-    void rotate(float angle, Vector3& axis);
+    void rotate(float angle, Vector3 axis);
     void scale(float scale);
     void scaleNonUniform(float x, float y, float z); // стараться использовать по минимуму из-за последующих проблем с нормалями
     void lookAt(float eyeX, float eyeY, float eyeZ, float lookDirectionX, float lookDirectionY, float lookDirectionZ, float upX, float upY, float upZ);
-    void lookAt(Vector3& eyePosition, Vector3& lookDirection, Vector3& upDirection);
+    void lookAt(Vector3 eyePosition, Vector3 lookDirection, Vector3 upDirection);
     void ortho(float left, float right, float bottom, float top, float zNear, float zFar);
     void perspective(float viewAngle, float screenAspect, float zNear, float zFar);
 };
