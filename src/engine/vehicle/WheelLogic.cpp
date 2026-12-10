@@ -8,7 +8,7 @@
 
 void WheelLogic::calculateDriveWheelAngularVelocity(
     Wheel& wheel, float vehicleLinearVelocity, float engineTorque, float gearRatio, float springForce, float dt) {
-    float driveTorque = engineTorque * gearRatio * _data.gearboxEfficiency / VehicleConstants::oneAxleWheelsCount;
+    float driveTorque = engineTorque * gearRatio * _data.gearboxEfficiency / (float)VehicleConstants::oneAxleWheelsCount;
     float roadTorque = wheel.getLongitudinalForce().dotProduct(wheel.getFrontNormal()) * wheel.getRadius();
     float wheelTorque = driveTorque - roadTorque;
     float angularAcceleration = wheelTorque / _data.wheelInertia;
@@ -96,7 +96,7 @@ void WheelLogic::calculateWheelAngularVelocityWithoutGroundContact(Vehicle& vehi
 
 SlipRatio WheelLogic::calculateSlipRatio(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal) {
     // slip ratio (коэффициент скольжения) - соотношение угловой скорости колеса к линейной
-    float drivenVelocity = wheel.getAngularVelocity() * wheel.getRadius();
+    float drivenVelocity = wheel.getDrivenVelocity();
     float linearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
     if (Numeric::floatEquals(drivenVelocity, 0.0f, VehicleConstants::linearVelocityEps) &&
         Numeric::floatEquals(linearVelocity, 0.0f, VehicleConstants::linearVelocityEps)) {
@@ -137,8 +137,15 @@ Vector3 WheelLogic::calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLine
     // сила по модели упругой пружины (для низких скоростей)
     float drivenVelocity = wheel.getDrivenVelocity();
     float linearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
-    float deltaV = drivenVelocity - linearVelocity;
-    float accumulatedDeflection = wheel.getAccumulatedDeflection() + deltaV * dt;
+    float deltaV, accumulatedDeflection;
+    if (Numeric::floatEquals(drivenVelocity, 0.0f, VehicleConstants::linearVelocityEps) &&
+        Numeric::floatEquals(linearVelocity, 0.0f, VehicleConstants::linearVelocityEps)) {
+        deltaV = 0.0f;
+        accumulatedDeflection = 0.0f;
+    } else {
+        deltaV = drivenVelocity - linearVelocity;
+        accumulatedDeflection = wheel.getAccumulatedDeflection() + deltaV * dt;
+    }
     float slowVelocityForce = (_data.tireStiffness * accumulatedDeflection) + (_data.tireDamping * deltaV);
     if (Math::abs(slowVelocityForce) > maxForce) {
         slowVelocityForce = Numeric::getSign(slowVelocityForce) * maxForce;

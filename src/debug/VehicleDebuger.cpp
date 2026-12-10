@@ -37,7 +37,13 @@ void VehicleDebuger::printDebugInfo(Vehicle& vehicle) {
 }
 
 void VehicleDebuger::printGear(Vehicle& vehicle) {
-    printf("Gr %i|", (int)vehicle.getGearbox().getCurrentGear());
+    printf("Gr %i", (int)vehicle.getGearbox().getCurrentGear());
+    if (vehicle.getGearbox().isEngineAndWheelsConnected()) {
+        printf("+");
+    } else {
+        printf("-");
+    }
+    printf("|");
 }
 
 void VehicleDebuger::printThrottle(DrivingInputData& inputData) {

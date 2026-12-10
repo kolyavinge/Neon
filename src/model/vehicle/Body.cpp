@@ -142,6 +142,7 @@ void Body::calculateBox(Vector3 vehicleCenter, Vector3 chassisRightNormal, Vecto
 
 void Body::calculateTopTruncatedPlane() {
     Collection<Vector3>& points = _box.getPoints();
+    // нормаль смотрит наружу машинки
     _topTruncatedPlane.initByPoints(
         points[Box3dPoint::topDownLeft],
         points[Box3dPoint::topDownRight],
@@ -151,12 +152,12 @@ void Body::calculateTopTruncatedPlane() {
 
 void Body::calculateBottomTruncatedPlane() {
     Collection<Vector3>& points = _box.getPoints();
+    // нормаль смотрит внутрь машинки
     _bottomTruncatedPlane.initByPoints(
         points[Box3dPoint::bottomDownLeft],
         points[Box3dPoint::bottomDownRight],
         points[Box3dPoint::bottomUpLeft]
     );
-    // TODO нормаль смотрит внутрь машинки. должна ли она смотреть наружу?
 }
 
 void Body::calculateSideTruncatedPlanes() {
