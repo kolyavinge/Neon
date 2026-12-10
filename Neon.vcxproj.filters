@@ -234,7 +234,7 @@
     <ClCompile Include="src\model\common\Camera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\model\common\cameras.cpp">
+    <ClCompile Include="src\model\common\CameraView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\render\shaderprograms\MainSceneShaderProgram.cpp">
@@ -662,7 +662,7 @@
     <ClInclude Include="src\model\common\Camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\model\common\cameras.h">
+    <ClInclude Include="src\model\common\CameraView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\render\shaderprograms\MainSceneShaderProgram.h">

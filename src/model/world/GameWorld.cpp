@@ -1,4 +1,4 @@
-#include <model/common/cameras.h>
+#include <model/common/CameraView.h>
 #include <model/world/GameWorld.h>
 
 GameWorld::GameWorld() :

@@ -1,7 +1,7 @@
 #include <common/constants.h>
 #include <lib/calc/Math.h>
 #include <lib/calc/Vector3.h>
-#include <model/common/cameras.h>
+#include <model/common/CameraView.h>
 
 void LeftSideCamera::innerUpdate(Vehicle& vehicle) {
     Vector3 position = vehicle.getCenter();

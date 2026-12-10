@@ -34,7 +34,7 @@
     <ClCompile Include="src\lib\DateTime.cpp" />
     <ClCompile Include="src\lib\Stopwatch.cpp" />
     <ClCompile Include="src\lib\TimeSpan.cpp" />
-    <ClCompile Include="src\model\common\cameras.cpp" />
+    <ClCompile Include="src\model\common\CameraView.cpp" />
     <ClCompile Include="src\engine\world\BarrierCollisionLogic.cpp" />
     <ClCompile Include="src\engine\world\GameWorldInitializer.cpp" />
     <ClCompile Include="src\engine\world\VehiclesCollisionLogic.cpp" />
@@ -151,7 +151,7 @@
     <ClInclude Include="src\lib\DateTime.h" />
     <ClInclude Include="src\lib\Stopwatch.h" />
     <ClInclude Include="src\lib\TimeSpan.h" />
-    <ClInclude Include="src\model\common\cameras.h" />
+    <ClInclude Include="src\model\common\CameraView.h" />
     <ClInclude Include="src\engine\world\BarrierCollisionLogic.h" />
     <ClInclude Include="src\engine\world\GameWorldInitializer.h" />
     <ClInclude Include="src\engine\world\VehiclesCollisionLogic.h" />
