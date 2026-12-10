@@ -11,11 +11,11 @@ float Camera::getVerticalViewAngle() {
     return _verticalViewAngle;
 }
 
-Vector3& Camera::getPosition() {
+Vector3 Camera::getPosition() {
     return _position;
 }
 
-Vector3& Camera::getLookDirection() {
+Vector3 Camera::getLookDirection() {
     return _lookDirection;
 }
 

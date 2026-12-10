@@ -6,7 +6,7 @@ GameWorld::GameWorld() :
     _enemyVehicles(_allVehicles, 1),
     _segmentCollection(_segmentTree) {
     _track = nullptr;
-    _camera = new BackSideCamera();
+    _camera = new MainCamera();
     init();
     for (int i = 0; i < _allVehicles.getCount(); i++) {
         _allVehicles[i].setId(i);

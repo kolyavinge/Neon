@@ -27,8 +27,8 @@ class Camera : public Object {
 public:
     Camera();
     float getVerticalViewAngle();
-    Vector3& getPosition();
-    Vector3& getLookDirection();
+    Vector3 getPosition();
+    Vector3 getLookDirection();
     TransformMatrix4& getViewMatrix();
     TransformMatrix4& getProjectionMatrix();
     Plane& getFrustumPlane(FrustumPlanePosition position);

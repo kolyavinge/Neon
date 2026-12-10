@@ -16,7 +16,7 @@ protected:
     void innerUpdate(Vehicle& vehicle) override;
 };
 
-class BackSideCamera : public Camera {
+class MainCamera : public Camera {
 
 protected:
     void innerUpdate(Vehicle& vehicle) override;
@@ -28,7 +28,7 @@ protected:
     void innerUpdate(Vehicle& vehicle) override;
 };
 
-class MirroredCamera : public Camera {
+class RearCamera : public Camera {
 
 protected:
     void innerUpdate(Vehicle& vehicle) override;
