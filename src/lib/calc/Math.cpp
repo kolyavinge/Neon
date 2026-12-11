@@ -67,6 +67,15 @@ float Math::lerp(float start, float end, float t) {
     return start + t * (end - start);
 }
 
+Vector3 Math::lerp(Vector3 start, Vector3 end, float t) {
+    Vector3 result;
+    result.x = lerp(start.x, end.x, t);
+    result.y = lerp(start.y, end.y, t);
+    result.z = lerp(start.z, end.z, t);
+
+    return result;
+}
+
 Vector3 Math::rotatePoint(Vector3 point, float angle, Vector3 pivotAxis, Vector3 pivotPoint) {
     point.sub(pivotPoint);
 

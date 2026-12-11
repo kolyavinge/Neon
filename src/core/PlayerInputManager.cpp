@@ -1,6 +1,5 @@
 #include <common/constants.h>
 #include <core/PlayerInputManager.h>
-#include <lib/Numeric.h>
 #include <lib/calc/Math.h>
 #include <model/vehicle/DrivingInputData.h>
 #include <model/vehicle/VehicleData.h>

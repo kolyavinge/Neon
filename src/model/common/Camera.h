@@ -17,7 +17,11 @@ enum class FrustumPlanePosition {
 
 class Camera : public Object {
 
-    CameraView* _currentView;
+    CameraView* _sourceView;
+    CameraView* _destinationView;
+    float _switchTimeSec;
+    Vector3 _position;
+    Vector3 _lookDirection;
     float _verticalViewAngle;
     float _horizontalViewAngle;
     TransformMatrix4 _viewMatrix;
@@ -26,6 +30,7 @@ class Camera : public Object {
 
 public:
     Camera();
+    void init(CameraView& view);
     float getVerticalViewAngle();
     Vector3 getPosition();
     Vector3 getLookDirection();
@@ -33,7 +38,7 @@ public:
     TransformMatrix4& getProjectionMatrix();
     Plane& getFrustumPlane(FrustumPlanePosition position);
     bool inFrustum(Vector3 point);
-    void switchToView(CameraView& destinationView);
+    void switchToView(CameraView& view);
     void update(Vehicle& vehicle);
 
 private:

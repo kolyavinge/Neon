@@ -11,6 +11,20 @@ Vector3 CameraView::getLookDirection() {
     return _lookDirection;
 }
 
+CameraViewData CameraView::getInterpolatedTo(CameraView& destination, float factor) {
+    CameraViewData result;
+
+    result.position = Math::lerp(_position, destination._position, factor);
+
+    Vector3 axis = Vector3::getAxisOrZero(_lookDirection, destination._lookDirection);
+    if (axis.isZero()) axis = CommonConstants::upAxis;
+    float endAngle = Math::arccos(_lookDirection.dotProduct(destination._lookDirection));
+    float currentAngle = Math::lerp(0.0f, endAngle, factor);
+    result.lookDirection = Math::rotatePoint(_lookDirection, currentAngle, axis, CommonConstants::axisOrigin);
+
+    return result;
+}
+
 void LeftSideCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);

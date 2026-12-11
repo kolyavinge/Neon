@@ -1,4 +1,3 @@
-#include <lib/Numeric.h>
 #include <lib/calc/Math.h>
 #include <lib/calc/Plane.h>
 

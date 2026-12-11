@@ -219,6 +219,17 @@ Vector3& Vector3::getLongest(Collection<Vector3>& vectors) {
 Vector3 Vector3::getRightNormal(Vector3 front, Vector3 up) {
     Vector3 result = front;
     result.crossProduct(up);
+    result.normalize();
+
+    return result;
+}
+
+Vector3 Vector3::getAxisOrZero(Vector3 from, Vector3 to) {
+    Vector3 result = from;
+    result.crossProduct(to);
+    if (!result.isZero()) {
+        result.normalize();
+    }
 
     return result;
 }

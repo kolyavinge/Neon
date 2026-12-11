@@ -51,6 +51,7 @@ public:
     static float round(float x, float precision);
     static float normalizeRadians(float radians);
     static float lerp(float start, float end, float t);
+    static Vector3 lerp(Vector3 start, Vector3 end, float t);
     static Vector3 rotatePoint(Vector3 point, float angle, Vector3 pivotAxis, Vector3 pivotPoint);
     static float getArgumentForMaxValue(IUnaryFunction& function, float left, float right, float eps = 1e-7);
     // образуют ли внешний угол два вектора

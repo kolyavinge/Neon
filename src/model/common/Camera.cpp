@@ -3,9 +3,15 @@
 #include <model/common/Camera.h>
 
 Camera::Camera() {
-    _currentView = nullptr;
+    _sourceView = nullptr;
+    _destinationView = nullptr;
+    _switchTimeSec = GameConstants::cameraViewSwitchTimeSec;
     _verticalViewAngle = 0.0f;
     _horizontalViewAngle = 0.0f;
+}
+
+void Camera::init(CameraView& view) {
+    _sourceView = &view;
 }
 
 float Camera::getVerticalViewAngle() {
@@ -13,11 +19,11 @@ float Camera::getVerticalViewAngle() {
 }
 
 Vector3 Camera::getPosition() {
-    return _currentView->getPosition();
+    return _position;
 }
 
 Vector3 Camera::getLookDirection() {
-    return _currentView->getLookDirection();
+    return _lookDirection;
 }
 
 TransformMatrix4& Camera::getViewMatrix() {
@@ -41,13 +47,33 @@ bool Camera::inFrustum(Vector3 point) {
     return result;
 }
 
-void Camera::switchToView(CameraView& destinationView) {
-    _currentView = &destinationView;
+void Camera::switchToView(CameraView& view) {
+    _destinationView = &view;
+    _switchTimeSec = 0.0f;
 }
 
 void Camera::update(Vehicle& vehicle) {
     setVerticalViewAngle(CommonConstants::verticalFieldOfView);
-    _currentView->update(vehicle);
+    bool switchInProgress = _switchTimeSec < GameConstants::cameraViewSwitchTimeSec;
+    if (switchInProgress) {
+        const float dt = CommonConstants::modelDeltaTimeSec;
+        _sourceView->update(vehicle);
+        _destinationView->update(vehicle);
+        float factor = Numeric::clamp(_switchTimeSec / GameConstants::cameraViewSwitchTimeSec, 0.0f, 1.0f);
+        CameraViewData interpolated = _sourceView->getInterpolatedTo(*_destinationView, factor);
+        _position = interpolated.position;
+        _lookDirection = interpolated.lookDirection;
+        _switchTimeSec += dt;
+        if (_switchTimeSec >= GameConstants::cameraViewSwitchTimeSec) {
+            // last interpolation step
+            _sourceView = _destinationView;
+            _destinationView = nullptr;
+        }
+    } else {
+        _sourceView->update(vehicle);
+        _position = _sourceView->getPosition();
+        _lookDirection = _sourceView->getLookDirection();
+    }
     calculateViewMatrix();
     calculateProjectionMatrix();
     calculateFrustumPlanes();
@@ -59,7 +85,7 @@ void Camera::setVerticalViewAngle(float verticalViewAngle) {
 }
 
 void Camera::calculateViewMatrix() {
-    _viewMatrix.lookAt(getPosition(), getLookDirection(), CommonConstants::upAxis);
+    _viewMatrix.lookAt(_position, _lookDirection, CommonConstants::upAxis);
 }
 
 void Camera::calculateProjectionMatrix() {
@@ -68,9 +94,9 @@ void Camera::calculateProjectionMatrix() {
 }
 
 void Camera::calculateFrustumPlanes() {
-    _frustumPlanes[(int)FrustumPlanePosition::front].set(getLookDirection(), getPosition());
+    _frustumPlanes[(int)FrustumPlanePosition::front].set(_lookDirection, _position);
 
-    Vector3 lookDirection2d = getLookDirection();
+    Vector3 lookDirection2d = _lookDirection;
     lookDirection2d.z = 0.0f;
     lookDirection2d.normalize();
 
@@ -80,6 +106,6 @@ void Camera::calculateFrustumPlanes() {
     Vector3 rightPlaneFrontNormal = Math::rotatePoint(lookDirection2d, Math::piHalf, CommonConstants::upAxis, CommonConstants::axisOrigin);
     rightPlaneFrontNormal = Math::rotatePoint(rightPlaneFrontNormal, -_horizontalViewAngle / 2.0f, CommonConstants::upAxis, CommonConstants::axisOrigin);
 
-    _frustumPlanes[(int)FrustumPlanePosition::left].set(leftPlaneFrontNormal, getPosition());
-    _frustumPlanes[(int)FrustumPlanePosition::right].set(rightPlaneFrontNormal, getPosition());
+    _frustumPlanes[(int)FrustumPlanePosition::left].set(leftPlaneFrontNormal, _position);
+    _frustumPlanes[(int)FrustumPlanePosition::right].set(rightPlaneFrontNormal, _position);
 }

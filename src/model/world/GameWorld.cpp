@@ -7,7 +7,7 @@ GameWorld::GameWorld() :
     _segmentCollection(_segmentTree) {
     _track = nullptr;
     CameraView* view = new MainCameraView();
-    _camera.switchToView(*view);
+    _camera.init(*view);
     init();
     for (int i = 0; i < _allVehicles.getCount(); i++) {
         _allVehicles[i].setId(i);

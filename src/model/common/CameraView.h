@@ -4,6 +4,13 @@
 #include <lib/system.h>
 #include <model/vehicle/Vehicle.h>
 
+class CameraViewData : public Object {
+
+public:
+    Vector3 position;
+    Vector3 lookDirection;
+};
+
 class CameraView : public Object {
 
 protected:
@@ -14,6 +21,7 @@ public:
     Vector3 getPosition();
     Vector3 getLookDirection();
     virtual void update(Vehicle& vehicle) = 0;
+    CameraViewData getInterpolatedTo(CameraView& destination, float factor);
 };
 
 class LeftSideCameraView : public CameraView {

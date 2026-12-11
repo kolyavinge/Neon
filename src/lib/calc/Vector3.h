@@ -49,6 +49,7 @@ public:
 
     static Vector3& getLongest(Collection<Vector3>& vectors);
     static Vector3 getRightNormal(Vector3 front, Vector3 up);
+    static Vector3 getAxisOrZero(Vector3 from, Vector3 to);
 
     template<class TAction>
     static void divideByParts(Vector3 from, Vector3 to, float divider, TAction&& action) {
