@@ -9,6 +9,7 @@
 #include <debug/DebugRenderer.h>
 #include <debug/RenderDebuger.h>
 #include <debug/VehicleDebuger.h>
+#include <engine/common/CameraSwitcher.h>
 #include <engine/vehicle/EngineLogic.h>
 #include <engine/vehicle/ForceLogic.h>
 #include <engine/vehicle/GearboxLogic.h>
@@ -56,6 +57,7 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<DebugRenderer>();
     binder.bindSingleton<RenderDebuger>(RenderDebuger::resolve);
     binder.bindSingleton<VehicleDebuger>();
+    binder.bindSingleton<CameraSwitcher>();
     binder.bindSingleton<EngineLogic>(EngineLogic::resolve);
     binder.bindSingleton<ForceLogic>(ForceLogic::resolve);
     binder.bindSingleton<GearboxLogic>();

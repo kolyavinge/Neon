@@ -16,6 +16,16 @@ public:
 
 void Keyboard::updatePressedKeys() {
     Assert::isTrue(GetKeyboardState(_winKeyStates.getItemsPointer()));
+    _pressedKeys[(int)Keys::number0] = isKeyboardKeyPressed('0');
+    _pressedKeys[(int)Keys::number1] = isKeyboardKeyPressed('1');
+    _pressedKeys[(int)Keys::number2] = isKeyboardKeyPressed('2');
+    _pressedKeys[(int)Keys::number3] = isKeyboardKeyPressed('3');
+    _pressedKeys[(int)Keys::number4] = isKeyboardKeyPressed('4');
+    _pressedKeys[(int)Keys::number5] = isKeyboardKeyPressed('5');
+    _pressedKeys[(int)Keys::number6] = isKeyboardKeyPressed('6');
+    _pressedKeys[(int)Keys::number7] = isKeyboardKeyPressed('7');
+    _pressedKeys[(int)Keys::number8] = isKeyboardKeyPressed('8');
+    _pressedKeys[(int)Keys::number9] = isKeyboardKeyPressed('9');
     _pressedKeys[(int)Keys::a] = isKeyboardKeyPressed('A');
     _pressedKeys[(int)Keys::d] = isKeyboardKeyPressed('D');
     _pressedKeys[(int)Keys::e] = isKeyboardKeyPressed('E');

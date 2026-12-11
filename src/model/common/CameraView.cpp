@@ -3,6 +3,14 @@
 #include <lib/calc/Vector3.h>
 #include <model/common/CameraView.h>
 
+CameraView::CameraView() {
+    _isFrontView = true;
+}
+
+bool CameraView::isFrontView() {
+    return _isFrontView;
+}
+
 Vector3 CameraView::getPosition() {
     return _position;
 }
@@ -16,10 +24,21 @@ CameraViewData CameraView::getInterpolatedTo(CameraView& destination, float fact
 
     result.position = Math::lerp(_position, destination._position, factor);
 
-    Vector3 axis = Vector3::getAxisOrZero(_lookDirection, destination._lookDirection);
-    if (axis.isZero()) axis = CommonConstants::upAxis;
-    float endAngle = Math::arccos(_lookDirection.dotProduct(destination._lookDirection));
-    float currentAngle = Math::lerp(0.0f, endAngle, factor);
+    Vector3 axis;
+    float currentAngle;
+    if (isFrontView() && destination.isFrontView()) {
+        axis = Vector3::getAxisOrZero(_lookDirection, destination._lookDirection);
+        float dot = Numeric::clamp(_lookDirection.dotProduct(destination._lookDirection), 0.0f, 1.0f);
+        float endAngle = Math::arccos(dot);
+        currentAngle = Math::lerp(0.0f, endAngle, factor);
+    } else { // rear view
+        if (isFrontView() && !destination.isFrontView()) {
+            axis = CommonConstants::upAxis;
+        } else {
+            axis = CommonConstants::downAxis;
+        }
+        currentAngle = Math::lerp(0.0f, Math::pi, factor);
+    }
     result.lookDirection = Math::rotatePoint(_lookDirection, currentAngle, axis, CommonConstants::axisOrigin);
 
     return result;
@@ -55,6 +74,20 @@ void MainCameraView::update(Vehicle& vehicle) {
     _lookDirection = Math::rotatePoint(_lookDirection, -0.25f, cameraRightNormal, CommonConstants::axisOrigin);
 }
 
+RearMainCameraView::RearMainCameraView() {
+    _isFrontView = false;
+}
+
+void RearMainCameraView::update(Vehicle& vehicle) {
+    _position = vehicle.getCenter();
+    _position.addMultiplied(vehicle.getChassisFrontNormal(), 6.0f);
+    _position.addMultiplied(CommonConstants::upAxis, 2.5f);
+    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
+    _lookDirection = vehicle.getChassisFrontNormal();
+    _lookDirection.mul(-1.0f);
+    _lookDirection = Math::rotatePoint(_lookDirection, 0.25f, cameraRightNormal, CommonConstants::axisOrigin);
+}
+
 void BonnetCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     _position.subMultiplied(vehicle.getChassisFrontNormal(), 0.12f);
@@ -63,14 +96,17 @@ void BonnetCameraView::update(Vehicle& vehicle) {
     _lookDirection = Math::rotatePoint(_lookDirection, -0.1f, vehicle.getChassisRightNormal(), CommonConstants::axisOrigin);
 }
 
-void RearCameraView::update(Vehicle& vehicle) {
+RearBonnetCameraView::RearBonnetCameraView() {
+    _isFrontView = false;
+}
+
+void RearBonnetCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
-    _position.addMultiplied(vehicle.getChassisFrontNormal(), 6.0f);
-    _position.addMultiplied(CommonConstants::upAxis, 2.5f);
-    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
+    _position.subMultiplied(vehicle.getChassisFrontNormal(), 0.7f);
+    _position.addMultiplied(CommonConstants::upAxis, 0.55f);
     _lookDirection = vehicle.getChassisFrontNormal();
     _lookDirection.mul(-1.0f);
-    _lookDirection = Math::rotatePoint(_lookDirection, 0.25f, cameraRightNormal, CommonConstants::axisOrigin);
+    _lookDirection = Math::rotatePoint(_lookDirection, 0.1f, vehicle.getChassisRightNormal(), CommonConstants::axisOrigin);
 }
 
 void TopSideCameraView::update(Vehicle& vehicle) {

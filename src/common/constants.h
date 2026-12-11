@@ -19,6 +19,7 @@ public:
     inline static Vector3 rightAxis = Vector3(1.0f, 0.0f, 0.0f);
     inline static Vector3 frontAxis = Vector3(0.0f, 1.0f, 0.0f);
     inline static Vector3 upAxis = Vector3(0.0f, 0.0f, 1.0f);
+    inline static Vector3 downAxis = Vector3(0.0f, 0.0f, -1.0f);
     inline static const float gravityAccel = 9.81f;
     inline static Vector3 gravityVector = Vector3(0.0f, 0.0f, -gravityAccel);
     inline static const float verticalFieldOfViewDegrees = 45.0f;
@@ -32,7 +33,7 @@ class GameConstants {
 public:
     inline static const int maxVehiclesCount = 2;
     inline static const int maxWorldObjectsCountInSegment = 1000;
-    inline static const float cameraViewSwitchTimeSec = 0.5f;
+    inline static const float cameraViewSwitchTimeSec = 0.2f;
 };
 
 class VehicleConstants {

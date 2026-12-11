@@ -366,6 +366,9 @@
     <ClCompile Include="src\model\vehicle\BodyCollisionData.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\engine\common\CameraSwitcher.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\lib\Object.h">
@@ -798,6 +801,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\model\vehicle\BodyCollisionData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\common\CameraSwitcher.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

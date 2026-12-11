@@ -6,8 +6,10 @@
 #include <model/vehicle/Wheel.h>
 
 PlayerInputManager::PlayerInputManager(
-    InputManager& inputManager) :
-    _inputManager(inputManager) {
+    InputManager& inputManager,
+    CameraSwitcher& cameraSwitcher) :
+    _inputManager(inputManager),
+    _cameraSwitcher(cameraSwitcher) {
 }
 
 void PlayerInputManager::update(Vehicle& vehicle) {
@@ -64,6 +66,22 @@ void PlayerInputManager::update(Vehicle& vehicle) {
     if (_inputManager.keyboard.isKeyPressed(Keys::z)) {
         Gearbox& gearbox = vehicle.getGearbox();
         gearbox.setKind(gearbox.getKind() == GearboxKind::manual ? GearboxKind::automatic : GearboxKind::manual);
+    }
+
+    // camera
+    if (_inputManager.keyboard.isKeyPressed(Keys::number1)) {
+        _cameraSwitcher.switchTo(CameraViews::main);
+    } else if (_inputManager.keyboard.isKeyPressed(Keys::number2)) {
+        _cameraSwitcher.switchTo(CameraViews::bonnet);
+    }
+
+    if (_inputManager.keyboard.isKeyPressed(Keys::space) ||
+        _inputManager.joystick.isKeyPressed(Keys::button1)) {
+        _cameraSwitcher.enableRearView();
+    } else if (
+        _inputManager.keyboard.isKeyReleased(Keys::space) ||
+        _inputManager.joystick.isKeyReleased(Keys::button1)) {
+        _cameraSwitcher.disableRearView();
     }
 
     // debug only

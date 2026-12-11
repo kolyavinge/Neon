@@ -1,5 +1,6 @@
 #pragma once
 
+#include <engine/common/CameraSwitcher.h>
 #include <engine/world/BarrierCollisionLogic.h>
 #include <engine/world/TrackCollection.h>
 #include <engine/world/WheelGroundContactLogic.h>
@@ -14,6 +15,7 @@ class GameWorldInitializer : public Object {
     WorldSegmentTreeBuilder& _worldSegmentTreeBuilder;
     WheelGroundContactLogic& _wheelGroundContactLogic;
     BarrierCollisionLogic& _barrierCollisionLogic;
+    CameraSwitcher& _cameraSwitcher;
 
 public:
     static GameWorldInitializer* resolve(Resolver& resolver) {
@@ -21,14 +23,16 @@ public:
             resolver.resolve<TrackCollection>(),
             resolver.resolve<WorldSegmentTreeBuilder>(),
             resolver.resolve<WheelGroundContactLogic>(),
-            resolver.resolve<BarrierCollisionLogic>());
+            resolver.resolve<BarrierCollisionLogic>(),
+            resolver.resolve<CameraSwitcher>());
     }
 
     GameWorldInitializer(
         TrackCollection& trackCollection,
         WorldSegmentTreeBuilder& worldSegmentTreeBuilder,
         WheelGroundContactLogic& wheelGroundContactLogic,
-        BarrierCollisionLogic& barrierCollisionLogic);
+        BarrierCollisionLogic& barrierCollisionLogic,
+        CameraSwitcher& cameraSwitcher);
 
     void init(GameWorld& gameWorld);
 };

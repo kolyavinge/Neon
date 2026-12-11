@@ -5,11 +5,13 @@ GameWorldInitializer::GameWorldInitializer(
     TrackCollection& trackCollection,
     WorldSegmentTreeBuilder& worldSegmentTreeBuilder,
     WheelGroundContactLogic& wheelGroundContactLogic,
-    BarrierCollisionLogic& barrierCollisionLogic) :
+    BarrierCollisionLogic& barrierCollisionLogic,
+    CameraSwitcher& cameraSwitcher) :
     _trackCollection(trackCollection),
     _worldSegmentTreeBuilder(worldSegmentTreeBuilder),
     _wheelGroundContactLogic(wheelGroundContactLogic),
-    _barrierCollisionLogic(barrierCollisionLogic) {
+    _barrierCollisionLogic(barrierCollisionLogic),
+    _cameraSwitcher(cameraSwitcher) {
 }
 
 void GameWorldInitializer::init(GameWorld& gameWorld) {
@@ -21,6 +23,8 @@ void GameWorldInitializer::init(GameWorld& gameWorld) {
     _barrierCollisionLogic.init(gameWorld.getSegmentCollection());
     gameWorld.getObjectVisibility().init(
         gameWorld.getSegmentCollection(), gameWorld.getAllVehicles(), gameWorld.getSegmentTree().getCountOfAllNodes());
+    _cameraSwitcher.init(gameWorld.getCamera());
+    _cameraSwitcher.switchTo(CameraViews::main);
     // init player position for debug
     if (!track.getPlayerCenter().isZero()) {
         gameWorld.getPlayerVehicle().setCenter(track.getPlayerCenter());
