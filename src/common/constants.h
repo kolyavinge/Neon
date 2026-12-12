@@ -33,7 +33,9 @@ class GameConstants {
 public:
     inline static const int maxVehiclesCount = 2;
     inline static const int maxWorldObjectsCountInSegment = 1000;
-    inline static const float cameraViewSwitchTimeSec = 0.2f;
+    inline static const float cameraViewSwitchTimeSec = 0.2f; // это значение должно быть меньше cameraRearViewMinDelaySec
+    inline static const float cameraRearViewMinDelaySec = 0.5f;
+    inline static const float cameraRearViewChangeMinVelocitySquared = 0.1f;
 };
 
 class VehicleConstants {

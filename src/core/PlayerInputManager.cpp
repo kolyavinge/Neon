@@ -86,11 +86,11 @@ void PlayerInputManager::update(Vehicle& vehicle) {
     // rear view
     if (_inputManager.keyboard.isKeyPressed(Keys::space) ||
         _inputManager.joystick.isKeyPressed(Keys::button8)) {
-        _cameraSwitcher.enableRearView();
+        _cameraSwitcher.activateRearView();
     } else if (
         _inputManager.keyboard.isKeyReleased(Keys::space) ||
         _inputManager.joystick.isKeyReleased(Keys::button8)) {
-        _cameraSwitcher.disableRearView();
+        _cameraSwitcher.deactivateRearView();
     }
 
     // debug only

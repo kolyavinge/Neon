@@ -43,19 +43,22 @@ bool Camera::inFrustum(Vector3 point) {
     return result;
 }
 
-void Camera::switchToView(CameraView& view, CameraSwitchMode mode) {
-    if (mode == CameraSwitchMode::smooth) {
+bool Camera::isSwitching() {
+    return _switchTimeSec < GameConstants::cameraViewSwitchTimeSec;
+}
+
+void Camera::switchToView(CameraView& view, CameraSwitchModes mode) {
+    if (mode == CameraSwitchModes::smooth) {
         _destinationView = &view;
         _switchTimeSec = 0.0f;
-    } else if (mode == CameraSwitchMode::immediately) {
+    } else if (mode == CameraSwitchModes::immediately) {
         _sourceView = &view;
     }
 }
 
 void Camera::update(Vehicle& vehicle) {
     setVerticalViewAngle(CommonConstants::verticalFieldOfView);
-    bool switchInProgress = _switchTimeSec < GameConstants::cameraViewSwitchTimeSec;
-    if (switchInProgress) {
+    if (isSwitching()) {
         const float dt = CommonConstants::modelDeltaTimeSec;
         _sourceView->update(vehicle);
         _destinationView->update(vehicle);

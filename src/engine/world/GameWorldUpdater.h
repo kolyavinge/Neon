@@ -2,6 +2,7 @@
 
 #include <core/PlayerInputManager.h>
 #include <debug/VehicleDebuger.h>
+#include <engine/common/CameraSwitcher.h>
 #include <engine/vehicle/VehicleUpdater.h>
 #include <engine/world/GameObjectVisibilityUpdater.h>
 #include <lib/di/Resolver.h>
@@ -13,6 +14,7 @@ class GameWorldUpdater : public Object {
     PlayerInputManager& _playerInputManager;
     VehicleUpdater& _vehicleUpdater;
     GameObjectVisibilityUpdater& _gameObjectVisibilityUpdater;
+    CameraSwitcher& _cameraSwitcher;
     VehicleDebuger& _vehicleDebuger;
 
 public:
@@ -21,6 +23,7 @@ public:
             resolver.resolve<PlayerInputManager>(),
             resolver.resolve<VehicleUpdater>(),
             resolver.resolve<GameObjectVisibilityUpdater>(),
+            resolver.resolve<CameraSwitcher>(),
             resolver.resolve<VehicleDebuger>());
     }
 
@@ -28,6 +31,7 @@ public:
         PlayerInputManager& playerInputManager,
         VehicleUpdater& vehicleUpdater,
         GameObjectVisibilityUpdater& gameObjectVisibilityUpdater,
+        CameraSwitcher& cameraSwitcher,
         VehicleDebuger& vehicleDebuger);
 
     void update(GameWorld& gameWorld);

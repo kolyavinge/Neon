@@ -5,7 +5,6 @@
 Gearbox::Gearbox() {
     _gearRatios = _data.gearRatios;
     _kind = GearboxKind::automatic;
-    //_kind = GearboxKind::manual;
     init();
 }
 

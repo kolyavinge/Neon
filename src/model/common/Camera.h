@@ -15,7 +15,7 @@ enum class FrustumPlanePosition {
     _count
 };
 
-enum class CameraSwitchMode {
+enum class CameraSwitchModes {
     smooth,
     immediately
 };
@@ -42,7 +42,8 @@ public:
     TransformMatrix4& getProjectionMatrix();
     Plane& getFrustumPlane(FrustumPlanePosition position);
     bool inFrustum(Vector3 point);
-    void switchToView(CameraView& view, CameraSwitchMode mode);
+    bool isSwitching();
+    void switchToView(CameraView& view, CameraSwitchModes mode);
     void update(Vehicle& vehicle);
 
 private:
