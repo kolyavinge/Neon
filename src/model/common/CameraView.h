@@ -42,6 +42,21 @@ protected:
     void update(Vehicle& vehicle) override;
 };
 
+class MainCloseCameraView : public CameraView {
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
+class RearMainCloseCameraView : public CameraView {
+
+public:
+    RearMainCloseCameraView();
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
 class BonnetCameraView : public CameraView {
 
 protected:
@@ -52,6 +67,21 @@ class RearBonnetCameraView : public CameraView {
 
 public:
     RearBonnetCameraView();
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
+class GroundCameraView : public CameraView {
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
+class RearGroundCameraView : public CameraView {
+
+public:
+    RearGroundCameraView();
 
 protected:
     void update(Vehicle& vehicle) override;

@@ -10,10 +10,6 @@ Camera::Camera() {
     _horizontalViewAngle = 0.0f;
 }
 
-void Camera::init(CameraView& view) {
-    _sourceView = &view;
-}
-
 float Camera::getVerticalViewAngle() {
     return _verticalViewAngle;
 }
@@ -47,9 +43,13 @@ bool Camera::inFrustum(Vector3 point) {
     return result;
 }
 
-void Camera::switchToView(CameraView& view) {
-    _destinationView = &view;
-    _switchTimeSec = 0.0f;
+void Camera::switchToView(CameraView& view, CameraSwitchMode mode) {
+    if (mode == CameraSwitchMode::smooth) {
+        _destinationView = &view;
+        _switchTimeSec = 0.0f;
+    } else if (mode == CameraSwitchMode::immediately) {
+        _sourceView = &view;
+    }
 }
 
 void Camera::update(Vehicle& vehicle) {

@@ -23,8 +23,7 @@ void GameWorldInitializer::init(GameWorld& gameWorld) {
     _barrierCollisionLogic.init(gameWorld.getSegmentCollection());
     gameWorld.getObjectVisibility().init(
         gameWorld.getSegmentCollection(), gameWorld.getAllVehicles(), gameWorld.getSegmentTree().getCountOfAllNodes());
-    _cameraSwitcher.init(gameWorld.getCamera());
-    _cameraSwitcher.switchTo(CameraViews::main);
+    _cameraSwitcher.init(gameWorld.getCamera(), CameraViews::main);
     // init player position for debug
     if (!track.getPlayerCenter().isZero()) {
         gameWorld.getPlayerVehicle().setCenter(track.getPlayerCenter());

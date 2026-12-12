@@ -6,7 +6,9 @@
 
 enum class CameraViews {
     main,
+    mainClose,
     bonnet,
+    ground,
     _count
 };
 
@@ -18,11 +20,12 @@ class CameraSwitcher : public Object {
     int _selectedViewIndex;
     Array<CameraView*, CameraViews::_count> _frontViews;
     Array<CameraView*, CameraViews::_count> _rearViews;
+    Array<CameraSwitchMode, CameraViews::_count> _rearSwitchModes;
 
 public:
     CameraSwitcher();
-    void init(Camera& camera);
-    void switchTo(CameraViews view);
+    void init(Camera& camera, CameraViews initView);
+    void switchTo(CameraViews view, CameraSwitchMode mode = CameraSwitchMode::smooth);
     void switchToNextView();
     void enableRearView();
     void disableRearView();

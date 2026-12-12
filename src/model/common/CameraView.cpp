@@ -40,6 +40,8 @@ CameraViewData CameraView::getInterpolatedTo(CameraView& destination, float fact
     return result;
 }
 
+// все игровые камеры. реализации CameraView.
+
 void MainCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     _position.subMultiplied(vehicle.getChassisFrontNormal(), 5.5f);
@@ -57,6 +59,29 @@ void RearMainCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     _position.addMultiplied(vehicle.getChassisFrontNormal(), 6.0f);
     _position.addMultiplied(CommonConstants::upAxis, 2.5f);
+    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
+    _lookDirection = vehicle.getChassisFrontNormal();
+    _lookDirection.mul(-1.0f);
+    _lookDirection = Math::rotatePoint(_lookDirection, 0.25f, cameraRightNormal, CommonConstants::axisOrigin);
+}
+
+void MainCloseCameraView::update(Vehicle& vehicle) {
+    _position = vehicle.getCenter();
+    _position.subMultiplied(vehicle.getChassisFrontNormal(), 4.0f);
+    _position.addMultiplied(CommonConstants::upAxis, 1.5f);
+    Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
+    _lookDirection = vehicle.getChassisFrontNormal();
+    _lookDirection = Math::rotatePoint(_lookDirection, -0.25f, cameraRightNormal, CommonConstants::axisOrigin);
+}
+
+RearMainCloseCameraView::RearMainCloseCameraView() {
+    _isFrontView = false;
+}
+
+void RearMainCloseCameraView::update(Vehicle& vehicle) {
+    _position = vehicle.getCenter();
+    _position.addMultiplied(vehicle.getChassisFrontNormal(), 4.5f);
+    _position.addMultiplied(CommonConstants::upAxis, 1.5f);
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), CommonConstants::upAxis);
     _lookDirection = vehicle.getChassisFrontNormal();
     _lookDirection.mul(-1.0f);
@@ -82,6 +107,23 @@ void RearBonnetCameraView::update(Vehicle& vehicle) {
     _lookDirection = vehicle.getChassisFrontNormal();
     _lookDirection.mul(-1.0f);
     _lookDirection = Math::rotatePoint(_lookDirection, 0.1f, vehicle.getChassisRightNormal(), CommonConstants::axisOrigin);
+}
+
+void GroundCameraView::update(Vehicle& vehicle) {
+    Collection<Vector3>& bodyPoints = vehicle.getBody().getPoints();
+    _position = bodyPoints[Box3dPoint::bottomUpLeft].getMiddleTo(bodyPoints[Box3dPoint::topUpRight]);
+    _lookDirection = vehicle.getChassisFrontNormal();
+}
+
+RearGroundCameraView::RearGroundCameraView() {
+    _isFrontView = false;
+}
+
+void RearGroundCameraView::update(Vehicle& vehicle) {
+    Collection<Vector3>& bodyPoints = vehicle.getBody().getPoints();
+    _position = bodyPoints[Box3dPoint::bottomDownLeft].getMiddleTo(bodyPoints[Box3dPoint::topDownRight]);
+    _lookDirection = vehicle.getChassisFrontNormal();
+    _lookDirection.mul(-1.0f);
 }
 
 void LeftSideCameraView::update(Vehicle& vehicle) {
