@@ -63,15 +63,37 @@ float Math::normalizeRadians(float radians) {
     return radians;
 }
 
-float Math::lerp(float start, float end, float t) {
-    return start + t * (end - start);
+float Math::lerp(float start, float end, float factor) {
+    return start + factor * (end - start);
 }
 
-Vector3 Math::lerp(Vector3 start, Vector3 end, float t) {
+Vector3 Math::lerp(Vector3 start, Vector3 end, float factor) {
     Vector3 result;
-    result.x = lerp(start.x, end.x, t);
-    result.y = lerp(start.y, end.y, t);
-    result.z = lerp(start.z, end.z, t);
+    result.x = lerp(start.x, end.x, factor);
+    result.y = lerp(start.y, end.y, factor);
+    result.z = lerp(start.z, end.z, factor);
+
+    return result;
+}
+
+float Math::smoothstep(float start, float end, float x) {
+    if (x <= start) return 0.0f;
+    if (x >= end) return 1.0f;
+    float t = Numeric::clamp((x - start) / (end - start), 0.0f, 1.0f);
+    float result = t * t * (3.0f - 2.0f * t);
+
+    return result;
+}
+
+float Math::smoothstep2(float start, float end, float factor) {
+    return start + end * (factor * factor * (3.0f - 2.0f * factor));
+}
+
+Vector3 Math::smoothstep2(Vector3 start, Vector3 end, float factor) {
+    Vector3 result;
+    result.x = smoothstep2(start.x, end.x, factor);
+    result.y = smoothstep2(start.y, end.y, factor);
+    result.z = smoothstep2(start.z, end.z, factor);
 
     return result;
 }

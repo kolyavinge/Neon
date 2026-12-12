@@ -65,5 +65,5 @@ public:
 protected:
     Array<bool, Keys::_count> _pressedKeys;
 
-    void virtual updatePressedKeys() = 0;
+    virtual void updatePressedKeys() = 0;
 };

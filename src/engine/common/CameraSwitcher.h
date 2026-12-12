@@ -15,7 +15,7 @@ class CameraSwitcher : public Object {
     Camera* _camera;
     CameraView* _cameraView;
     CameraView* _rearCameraView;
-    CameraViews _selectedView;
+    int _selectedViewIndex;
     Array<CameraView*, CameraViews::_count> _frontViews;
     Array<CameraView*, CameraViews::_count> _rearViews;
 
@@ -23,6 +23,7 @@ public:
     CameraSwitcher();
     void init(Camera& camera);
     void switchTo(CameraViews view);
+    void switchToNextView();
     void enableRearView();
     void disableRearView();
 };

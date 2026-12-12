@@ -5,5 +5,5 @@
 class ScreenRenderer : public Object {
 
 public:
-    void virtual render() = 0;
+    virtual void render() = 0;
 };

@@ -11,5 +11,5 @@ protected:
 public:
     Screen();
     void setScreenSwitcher(IScreenSwitcher& screenSwitcher);
-    void virtual update() = 0;
+    virtual void update() = 0;
 };

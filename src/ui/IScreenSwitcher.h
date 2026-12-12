@@ -6,5 +6,5 @@ class IScreenSwitcher {
 
 public:
     virtual ~IScreenSwitcher() {}
-    void virtual switchTo(Screens screen) = 0;
+    virtual void switchTo(Screens screen) = 0;
 };

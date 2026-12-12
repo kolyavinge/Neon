@@ -27,18 +27,6 @@ public:
     CameraViewData getInterpolatedTo(CameraView& destination, float factor);
 };
 
-class LeftSideCameraView : public CameraView {
-
-protected:
-    void update(Vehicle& vehicle) override;
-};
-
-class RightSideCameraView : public CameraView {
-
-protected:
-    void update(Vehicle& vehicle) override;
-};
-
 class MainCameraView : public CameraView {
 
 protected:
@@ -64,6 +52,18 @@ class RearBonnetCameraView : public CameraView {
 
 public:
     RearBonnetCameraView();
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
+class LeftSideCameraView : public CameraView {
+
+protected:
+    void update(Vehicle& vehicle) override;
+};
+
+class RightSideCameraView : public CameraView {
 
 protected:
     void update(Vehicle& vehicle) override;

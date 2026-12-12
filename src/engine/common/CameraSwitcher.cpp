@@ -4,7 +4,7 @@ CameraSwitcher::CameraSwitcher() {
     _camera = nullptr;
     _cameraView = nullptr;
     _rearCameraView = nullptr;
-    _selectedView = (CameraViews)-1;
+    _selectedViewIndex = -1;
     _frontViews[(int)CameraViews::main] = new MainCameraView();
     _frontViews[(int)CameraViews::bonnet] = new BonnetCameraView();
     _rearViews[(int)CameraViews::main] = new RearMainCameraView();
@@ -16,14 +16,22 @@ void CameraSwitcher::init(Camera& camera) {
 }
 
 void CameraSwitcher::switchTo(CameraViews view) {
-    _selectedView = view;
+    _selectedViewIndex = (int)view;
     _cameraView = _frontViews[(int)view];
     _rearCameraView = nullptr;
     _camera->switchToView(*_cameraView);
 }
 
+void CameraSwitcher::switchToNextView() {
+    _selectedViewIndex++;
+    if (_selectedViewIndex == (int)CameraViews::_count) {
+        _selectedViewIndex = 0;
+    }
+    switchTo((CameraViews)_selectedViewIndex);
+}
+
 void CameraSwitcher::enableRearView() {
-    _rearCameraView = _rearViews[(int)_selectedView];
+    _rearCameraView = _rearViews[_selectedViewIndex];
     _camera->switchToView(*_rearCameraView);
 }
 
