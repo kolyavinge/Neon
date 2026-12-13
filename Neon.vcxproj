@@ -151,6 +151,7 @@
     <ClInclude Include="src\engine\world\VisibilityStateLogic.h" />
     <ClInclude Include="src\lib\collections\Span.h" />
     <ClInclude Include="src\lib\DateTime.h" />
+    <ClInclude Include="src\lib\DecrementCounter.h" />
     <ClInclude Include="src\lib\Stopwatch.h" />
     <ClInclude Include="src\lib\TimeSpan.h" />
     <ClInclude Include="src\model\common\CameraView.h" />

@@ -7,9 +7,10 @@ CameraSwitcher::CameraSwitcher() {
     _cameraView = nullptr;
     _rearCameraView = nullptr;
     _selectedViewIndex = -1;
-    _rearViewDelaySec = 0.0f;
-    _rearViewActiveMode = RearViewActiveModes::notActive;
-    _deactivateRearViewRequest = false;
+    _rearViewDelaySec.set(GameConstants::cameraRearViewMinDelaySec);
+    _isRearViewActive = false;
+    _isRearViewRequestedByPlayer = false;
+    _isRearViewRequestedByReverseGear = false;
     _frontViews[(int)CameraViews::main] = new MainCameraView();
     _frontViews[(int)CameraViews::mainClose] = new MainCloseCameraView();
     _frontViews[(int)CameraViews::bonnet] = new BonnetCameraView();
@@ -30,7 +31,7 @@ void CameraSwitcher::init(Camera& camera, CameraViews initView) {
 }
 
 void CameraSwitcher::switchTo(CameraViews view, CameraSwitchModes mode) {
-    if (_rearViewActiveMode == RearViewActiveModes::notActive) {
+    if (!_isRearViewActive) {
         _selectedViewIndex = (int)view;
         _cameraView = _frontViews[(int)view];
         _rearCameraView = nullptr;
@@ -39,7 +40,7 @@ void CameraSwitcher::switchTo(CameraViews view, CameraSwitchModes mode) {
 }
 
 void CameraSwitcher::switchToNextView() {
-    if (_rearViewActiveMode == RearViewActiveModes::notActive) {
+    if (!_isRearViewActive) {
         _selectedViewIndex++;
         if (_selectedViewIndex == (int)CameraViews::_count) {
             _selectedViewIndex = 0;
@@ -49,46 +50,37 @@ void CameraSwitcher::switchToNextView() {
 }
 
 void CameraSwitcher::update(float dt) {
-    _rearViewDelaySec -= dt;
-    if (_rearViewDelaySec < 0.0f) _rearViewDelaySec = 0.0f;
-    if (_deactivateRearViewRequest && _rearViewDelaySec == 0.0f) {
-        _rearCameraView = nullptr;
-        _camera->switchToView(*_cameraView, _rearSwitchModes[_selectedViewIndex]);
-        _deactivateRearViewRequest = false;
-        _rearViewActiveMode = RearViewActiveModes::notActive;
+    _rearViewDelaySec.decreaseBy(dt);
+    if (_isRearViewActive) {
+        if (!_isRearViewRequestedByPlayer && !_isRearViewRequestedByReverseGear && _rearViewDelaySec.isExceeded()) {
+            _rearCameraView = nullptr;
+            _camera->switchToView(*_cameraView, _rearSwitchModes[_selectedViewIndex]);
+            _isRearViewActive = false;
+        }
+    } else {
+        if (_isRearViewRequestedByPlayer || _isRearViewRequestedByReverseGear) {
+            _rearCameraView = _rearViews[_selectedViewIndex];
+            _camera->switchToView(*_rearCameraView, _rearSwitchModes[_selectedViewIndex]);
+            _rearViewDelaySec.reset();
+            _isRearViewActive = true;
+        }
     }
 }
 
 void CameraSwitcher::changeViewForReverseGear(Vehicle& vehicle) {
-    if (_rearViewActiveMode == RearViewActiveModes::byReverseGear) {
-        if (vehicle.getGearbox().getCurrentGear() > Gear::neutral &&
-            vehicle.getLinearVelocity().getLengthSquared() > GameConstants::cameraRearViewChangeMinVelocitySquared) {
-            _deactivateRearViewRequest = true;
-        }
-    } else {
-        if (vehicle.getGearbox().getCurrentGear() == Gear::reverse &&
-            vehicle.getLinearVelocity().getLengthSquared() > GameConstants::cameraRearViewChangeMinVelocitySquared) {
-            activateRearView();
-            // даже если вид назад включен игроком, все равно присвоем byReverseGear
-            // чтобы игрок не мог его отключить пока едет назад
-            _rearViewActiveMode = RearViewActiveModes::byReverseGear;
-        }
+    if (vehicle.getGearbox().getCurrentGear() == Gear::reverse &&
+        vehicle.getLinearVelocity().getLengthSquared() > GameConstants::cameraRearViewChangeMinVelocitySquared) {
+        _isRearViewRequestedByReverseGear = true;
+    } else if (vehicle.getGearbox().getCurrentGear() >= Gear::first &&
+        vehicle.getLinearVelocity().getLengthSquared() > GameConstants::cameraRearViewChangeMinVelocitySquared) {
+        _isRearViewRequestedByReverseGear = false;
     }
 }
 
 void CameraSwitcher::activateRearView() {
-    // включить вид назад по запросу игрока
-    if (_rearViewActiveMode == RearViewActiveModes::notActive) {
-        _rearCameraView = _rearViews[_selectedViewIndex];
-        _camera->switchToView(*_rearCameraView, _rearSwitchModes[_selectedViewIndex]);
-        _rearViewDelaySec = GameConstants::cameraRearViewMinDelaySec;
-        _rearViewActiveMode = RearViewActiveModes::byPlayer;
-    }
+    _isRearViewRequestedByPlayer = true;
 }
 
 void CameraSwitcher::deactivateRearView() {
-    // отключить вид назад по запросу игрока
-    if (_rearViewActiveMode == RearViewActiveModes::byPlayer) {
-        _deactivateRearViewRequest = true;
-    }
+    _isRearViewRequestedByPlayer = false;
 }

@@ -806,6 +806,9 @@
     <ClInclude Include="src\engine\common\CameraSwitcher.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\lib\DecrementCounter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\common\Resource.rc">
