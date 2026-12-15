@@ -210,7 +210,7 @@ Vector3 WheelLogic::calculateAntiSpinTorque(Vector3 vehicleAngularVelocity) {
 }
 
 void WheelLogic::normalizeLongitudinalAndLateralForces(
-    output Vector3& longitudinalForce, output Vector3& lateralForce, float springForce, WheelPosition position) {
+    inoutput Vector3& longitudinalForce, inoutput Vector3& lateralForce, float springForce, WheelPosition position) {
     // friction circle (Kamm's circle) круг сцепления (диаграмма Камма)
     // на самом деле это эллипс, тк максимальные значения продольной (longitudinal) и поперечной (lateral) сил не равны друг другу
     float curLater = lateralForce.getLength();

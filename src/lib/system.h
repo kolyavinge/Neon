@@ -13,7 +13,11 @@
 #include <lib/collections/comparators.h>
 #include <lib/exceptions.h>
 
+// аргумент ф-ции будет использован для записи
 #define output
+
+// аргумент ф-ции будет использован для чтения и записи
+#define inoutput
 
 #define DENY_COPYING(className) \
     className(const className&) = delete; \

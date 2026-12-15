@@ -21,7 +21,7 @@ public:
     Vector3 calculateLateralForce(Wheel& wheel, Vector3 vehicleLinearVelocity, float springForce);
     Vector3 calculateRollingResistanceForce(Wheel& wheel, float vehicleFrontLinearVelocity);
     Vector3 calculateAntiSpinTorque(Vector3 vehicleAngularVelocity);
-    void normalizeLongitudinalAndLateralForces(output Vector3& longitudinalForce, output Vector3& lateralForce, float springForce, WheelPosition position);
+    void normalizeLongitudinalAndLateralForces(inoutput Vector3& longitudinalForce, inoutput Vector3& lateralForce, float springForce, WheelPosition position);
     void updateFrontAndOutsideNormals(Vehicle& vehicle);
     void calculateNormalsBySteeringAngle(
         float steeringAngle,
