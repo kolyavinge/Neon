@@ -16,6 +16,7 @@
 #include <engine/vehicle/SteeringLogic.h>
 #include <engine/vehicle/VehicleUpdater.h>
 #include <engine/vehicle/WheelLogic.h>
+#include <engine/vehicle/WheelSmokeUpdater.h>
 #include <engine/world/BarrierCollisionLogic.h>
 #include <engine/world/GameObjectVisibilityUpdater.h>
 #include <engine/world/GameWorldInitializer.h>
@@ -64,6 +65,7 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<SteeringLogic>(SteeringLogic::resolve);
     binder.bindSingleton<VehicleUpdater>(VehicleUpdater::resolve);
     binder.bindSingleton<WheelLogic>();
+    binder.bindSingleton<WheelSmokeUpdater>();
     binder.bindSingleton<BarrierCollisionLogic>();
     binder.bindSingleton<GameObjectVisibilityUpdater>(GameObjectVisibilityUpdater::resolve);
     binder.bindSingleton<GameWorldInitializer>(GameWorldInitializer::resolve);

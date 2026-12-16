@@ -1,3 +1,4 @@
+#include <common/constants.h>
 #include <model/common/CameraView.h>
 #include <model/world/GameWorld.h>
 
@@ -17,6 +18,7 @@ void GameWorld::init() {
     for (int i = 0; i < _allVehicles.getCount(); i++) {
         _allVehicles[i].init();
     }
+    _wheelSmokeParticles.init(GameConstants::maxWheelSmokeParticlesCount, GameConstants::wheelSmokeParticleLifetime);
 }
 
 Track& GameWorld::getTrack() {
@@ -42,6 +44,10 @@ Vehicle& GameWorld::getPlayerVehicle() {
 
 Collection<Vehicle>& GameWorld::getEnemyVehicles() {
     return _enemyVehicles;
+}
+
+Particles& GameWorld::getWheelSmokeParticles() {
+    return _wheelSmokeParticles;
 }
 
 BSPTree<WorldSegment>& GameWorld::getSegmentTree() {

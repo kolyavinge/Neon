@@ -6,6 +6,7 @@
 #include <model/common/Camera.h>
 #include <model/vehicle/Vehicle.h>
 #include <model/world/GameObjectVisibility.h>
+#include <model/world/Particles.h>
 #include <model/world/Track.h>
 #include <model/world/WorldSegment.h>
 
@@ -15,6 +16,7 @@ class GameWorld : public Object {
     Array<Vehicle, GameConstants::maxVehiclesCount> _allVehicles;
     Vehicle& _playerVehicle;
     Span<Vehicle> _enemyVehicles;
+    Particles _wheelSmokeParticles;
     BSPTree<WorldSegment> _segmentTree;
     WorldSegmentCollection _segmentCollection;
     // TODO видимость обьектов должна быть привязана к камере
@@ -31,6 +33,7 @@ public:
     Collection<Vehicle>& getAllVehicles();
     Vehicle& getPlayerVehicle();
     Collection<Vehicle>& getEnemyVehicles();
+    Particles& getWheelSmokeParticles();
     BSPTree<WorldSegment>& getSegmentTree();
     WorldSegmentCollection& getSegmentCollection();
     GameObjectVisibility& getObjectVisibility();

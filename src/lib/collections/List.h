@@ -57,6 +57,11 @@ public:
         Memory::zero<T>(_items, _count);
     }
 
+    void populateCapacityByZero() requires std::is_scalar_v<T> {
+        Memory::zero<T>(_items, _capacity);
+        _count = _capacity;
+    }
+
     // для простых типов - передача по значению
     void add(T value) requires std::is_scalar_v<T> {
         addInternal(value);
