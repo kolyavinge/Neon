@@ -100,21 +100,21 @@ WorldObjectBuilder& WorldObjectBuilder::build() {
     for (int i = 0; i < _count; i++) {
         _position.z = getGroundZ(_position);
         boundaryPoints[0] = _position;
-        Vector3 frontNormal = Math::rotatePoint(CommonConstants::frontAxis, _angle, CommonConstants::upAxis, CommonConstants::axisOrigin);
+        Vector3 frontNormal = Math::rotatePoint(Constants::frontAxis, _angle, Constants::upAxis, Constants::axisOrigin);
         if (_isRandomRotationEnable) {
-            frontNormal = Math::rotatePoint(frontNormal, _rand.getFloat(-Math::piDouble, Math::piDouble), CommonConstants::upAxis, CommonConstants::axisOrigin);
+            frontNormal = Math::rotatePoint(frontNormal, _rand.getFloat(-Math::piDouble, Math::piDouble), Constants::upAxis, Constants::axisOrigin);
         }
         float scale = 1.0f;
         if (_isRandomScaleEnable) {
             scale = _rand.getFloat(_randomScaleFrom, _randomScaleTo);
         }
-        WorldObject object(_kind, _position, boundaryPoints, frontNormal, CommonConstants::upAxis, scale);
+        WorldObject object(_kind, _position, boundaryPoints, frontNormal, Constants::upAxis, scale);
         makeLightIfNeed(object);
         _resultObjects->add(object);
         if (_isCollisionEnable) {
             Vector3 from = _position;
             Vector3 to = _position;
-            to.addMultiplied(CommonConstants::upAxis, WorldObjectData::getHightFor(_kind));
+            to.addMultiplied(Constants::upAxis, WorldObjectData::getHightFor(_kind));
             _outerCorners->add(Line(from, to));
         }
         _position.add(_offset);
@@ -148,7 +148,7 @@ void WorldObjectBuilder::makeLightIfNeed(WorldObject& object) {
     if (object.getKind() == WorldObjectKind::streetLight1) {
         TransformMatrix4 translate, rotate, translateAndRotate;
         translate.translate(_position.x, _position.y, _position.z);
-        rotate.rotate(_angle, CommonConstants::upAxis);
+        rotate.rotate(_angle, Constants::upAxis);
         translateAndRotate = translate;
         translateAndRotate.mul(rotate);
         Vector3 lightPosition = translateAndRotate.mulPoint(WorldObjectData::getLightPositionFor(_kind));

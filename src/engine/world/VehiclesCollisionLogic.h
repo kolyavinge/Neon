@@ -17,11 +17,11 @@ class VehiclesCollisionLogic : public Object {
         List<int> anotherVehicleId;
     };
 
-    Array<CollisionInfo, CommonConstants::maxVehiclesCount> _collisionInfo;
-    Array<bool, CommonConstants::maxVehiclesCount> _calculatedBodyPlanesCache;
+    Array<CollisionInfo, Constants::maxVehiclesCount> _collisionInfo;
+    Array<bool, Constants::maxVehiclesCount> _calculatedBodyPlanesCache;
 
 public:
-    Array<bool, CommonConstants::maxVehiclesCount> resolveVehiclesCollision(Collection<Vehicle>& vehicles);
+    Array<bool, Constants::maxVehiclesCount> resolveVehiclesCollision(Collection<Vehicle>& vehicles);
 
 private:
     bool findVehiclesCollision(Collection<Vehicle>& vehicles);

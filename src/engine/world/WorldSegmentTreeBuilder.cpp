@@ -152,7 +152,7 @@ void WorldSegmentTreeBuilder::joinLightsForSegments(BSPTree<WorldSegment>& segme
         Vector3 lightPlaneVector = lightPlane.getAnyVector();
         lightPlaneVector.setLength(light.getMaxDistance());
         for (int piHalfNum = 0; piHalfNum < 4; piHalfNum++) {
-            Vector3 checkVector = Math::rotatePoint(lightPlaneVector, (float)piHalfNum * Math::piHalf, light.getDirection(), CommonConstants::axisOrigin);
+            Vector3 checkVector = Math::rotatePoint(lightPlaneVector, (float)piHalfNum * Math::piHalf, light.getDirection(), Constants::axisOrigin);
             for (int div = 1; div <= 3; div++) {
                 Vector3 checkPoint = checkVector;
                 checkPoint.div((float)div);

@@ -42,7 +42,7 @@ public:
     Vector3 cameraLookDirection;
     List<WorldSegment*> visibleSegments;
     List<VisibilityState> visibleSegmentStates;
-    Array<VisibilityState, CommonConstants::maxVehiclesCount> vehicleVisibilityStates;
+    Array<VisibilityState, Constants::maxVehiclesCount> vehicleVisibilityStates;
 
     GameObjectVisibility();
     void init(WorldSegmentCollection& segmentCollection, Collection<Vehicle>& vehicles, int allSegmentsCount);

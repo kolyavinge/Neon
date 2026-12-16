@@ -21,7 +21,7 @@ VehicleUpdater::VehicleUpdater(
 }
 
 void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
-    Array<bool, CommonConstants::maxVehiclesCount> anyBarrierCollisions;
+    Array<bool, Constants::maxVehiclesCount> anyBarrierCollisions;
 
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
@@ -59,7 +59,7 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
         anyBarrierCollisions[vehicle.getId()] = hasCollisions;
     }
 
-    Array<bool, CommonConstants::maxVehiclesCount> anyVehicleCollisions = _vehiclesCollisionLogic.resolveVehiclesCollision(vehicles);
+    Array<bool, Constants::maxVehiclesCount> anyVehicleCollisions = _vehiclesCollisionLogic.resolveVehiclesCollision(vehicles);
     // после поиска соударений габаритные точки кузова будут скорректированы
 
     for (int i = 0; i < vehicles.getCount(); i++) {

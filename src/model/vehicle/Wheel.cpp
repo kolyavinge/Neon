@@ -54,11 +54,11 @@ void Wheel::init(WheelPosition position) {
     _gotGroundContactThisFrame = false;
     _groundContactPoint.setZero();
     _groundPrimitive = nullptr;
-    _frontNormal = CommonConstants::frontAxis;
+    _frontNormal = Constants::frontAxis;
     if (position == WheelPosition::frontLeft || position == WheelPosition::rearLeft) {
-        _outsideNormal = CommonConstants::leftAxis;
+        _outsideNormal = Constants::leftAxis;
     } else {
-        _outsideNormal = CommonConstants::rightAxis;
+        _outsideNormal = Constants::rightAxis;
     }
     _center.setZero();
     _centerVelocity.setZero();
@@ -246,7 +246,7 @@ void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
         const float min = _data.minSmokeRateSlipRatio;
         const float max = _data.maxSmokeRateSlipRatio;
         _smokeRate = Numeric::clamp((_slipRatio.value - min) / (max - min), 0.0f, 1.0f);
-    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, CommonConstants::linearVelocityEps)) {
+    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, Constants::linearVelocityEps)) {
         _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
     }
 }
@@ -280,12 +280,12 @@ void Wheel::setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPri
 bool Wheel::isFrozen() {
     return
         _hasGroundContact &&
-        Numeric::floatEquals(_angularVelocity, 0.0f, CommonConstants::angularVelocityEps) &&
-        Numeric::floatEquals(_centerVelocity.getLength(), 0.0f, CommonConstants::linearVelocityEps);
+        Numeric::floatEquals(_angularVelocity, 0.0f, Constants::angularVelocityEps) &&
+        Numeric::floatEquals(_centerVelocity.getLength(), 0.0f, Constants::linearVelocityEps);
 }
 
 bool Wheel::isSpinning() {
-    return !Numeric::floatEquals(_angularVelocity, 0.0f, CommonConstants::angularVelocityEps);
+    return !Numeric::floatEquals(_angularVelocity, 0.0f, Constants::angularVelocityEps);
 }
 
 void Wheel::clearAllVelocitiesAndForces() {
@@ -305,14 +305,14 @@ void Wheel::calculateModelMatrix(float chassisRotateAngle, Vector3 chassisRotate
     TransformMatrix4 chassisRotation;
     chassisRotation.rotate(chassisRotateAngle, chassisRotateAxis);
     bool isLeftWheel = _position == WheelPosition::frontLeft || _position == WheelPosition::rearLeft;
-    Vector3& localOutsideNormal = isLeftWheel ? CommonConstants::leftAxis : CommonConstants::rightAxis;
+    Vector3& localOutsideNormal = isLeftWheel ? Constants::leftAxis : Constants::rightAxis;
     TransformMatrix4 angularRotate;
     angularRotate.rotate(_rotateAngle, localOutsideNormal);
     _modelMatrix.translate(_center);
     _modelMatrix.mul(chassisRotation);
     if (_steeringAngle != 0.0f) {
         TransformMatrix4 steeringRotate;
-        steeringRotate.rotate(_steeringAngle, CommonConstants::upAxis);
+        steeringRotate.rotate(_steeringAngle, Constants::upAxis);
         _modelMatrix.mul(steeringRotate);
     }
     _modelMatrix.mul(angularRotate);

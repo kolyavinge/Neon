@@ -59,7 +59,7 @@ RoadBarrierBuilder& RoadBarrierBuilder::setDirection(Vector3 direction) {
 
 RoadBarrierBuilder& RoadBarrierBuilder::rotateDirection(float angle) {
     _prevDirection = _direction;
-    _direction = Math::rotatePoint(_direction, angle, _upNormal, CommonConstants::axisOrigin);
+    _direction = Math::rotatePoint(_direction, angle, _upNormal, Constants::axisOrigin);
 
     return *this;
 }
@@ -125,8 +125,8 @@ void RoadBarrierBuilder::recalculateUpNormalIfNeed(Vector3 startPoint) {
     Vector3 rayTo = startPoint;
     rayFrom.addMultiplied(_direction, 0.1f);
     rayTo.addMultiplied(_direction, 0.1f);
-    rayFrom.addMultiplied(CommonConstants::upAxis, WorldObjectData::getFenceLengthFor(_kind));
-    rayTo.subMultiplied(CommonConstants::upAxis, WorldObjectData::getFenceLengthFor(_kind));
+    rayFrom.addMultiplied(Constants::upAxis, WorldObjectData::getFenceLengthFor(_kind));
+    rayTo.subMultiplied(Constants::upAxis, WorldObjectData::getFenceLengthFor(_kind));
     for (int i = 0; i < _groundPrimitives->getCount(); i++) {
         WorldPrimitive& pr = (*_groundPrimitives)[i];
         Vector3 _;

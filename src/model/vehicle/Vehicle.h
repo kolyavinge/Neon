@@ -22,8 +22,8 @@ private:
     DrivingInputData _drivingInputData;
     Engine _engine;
     Gearbox _gearbox;
-    Array<Wheel, CommonConstants::wheelsCount> _wheels;
-    Array<Spring, CommonConstants::wheelsCount> _springs;
+    Array<Wheel, Constants::wheelsCount> _wheels;
+    Array<Spring, Constants::wheelsCount> _springs;
     Body _body;
     VehicleLights _lights;
     RigidBody _rigidBody;

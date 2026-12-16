@@ -108,7 +108,7 @@ float PlayerInputManager::getOptimalThrottleRatio(Vehicle& vehicle) {
     float throttleRatio = vehicle.getDrivingInputData().getThrottleRatio();
     VehicleData& data = vehicle.getData();
     float averageSlipRatio =
-        (vehicle.getDriveWheel(0).getSlipRatio().value + vehicle.getDriveWheel(1).getSlipRatio().value) / (float)CommonConstants::oneAxleWheelsCount;
+        (vehicle.getDriveWheel(0).getSlipRatio().value + vehicle.getDriveWheel(1).getSlipRatio().value) / (float)Constants::oneAxleWheelsCount;
     if (averageSlipRatio < data.optimalSlipRatioFrom) {
         throttleRatio += 0.1f;
     } else if (averageSlipRatio > data.optimalSlipRatioTo) {
@@ -123,10 +123,10 @@ float PlayerInputManager::getOptimalBrakeRatio(Vehicle& vehicle) {
     float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
     VehicleData& data = vehicle.getData();
     float averageSlipRatio = 0.0f;
-    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
+    for (int i = 0; i < Constants::wheelsCount; i++) {
         averageSlipRatio += Math::abs(vehicle.getWheel(i).getSlipRatio().value);
     }
-    averageSlipRatio /= (float)CommonConstants::wheelsCount;
+    averageSlipRatio /= (float)Constants::wheelsCount;
     if (averageSlipRatio < data.optimalSlipRatioFrom) {
         brakeRatio += 0.01f;
     } else if (averageSlipRatio > data.optimalSlipRatioTo) {

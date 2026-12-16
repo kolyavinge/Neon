@@ -97,7 +97,7 @@ void Body::calculateAirDragTorque(Vector3 vehicleLinearVelocity, Vector3 vehicle
 void Body::calculateRearWingDownForce(Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal) {
     float vehicleFrontLinearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
     float force = _data.rearWingDownForceCoeff * (vehicleFrontLinearVelocity * vehicleFrontLinearVelocity);
-    _rearWingDownForce = CommonConstants::upAxis;
+    _rearWingDownForce = Constants::upAxis;
     _rearWingDownForce.mul(-force);
 }
 

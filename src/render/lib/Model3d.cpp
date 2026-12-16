@@ -197,7 +197,7 @@ void Model3d::scaleNonUniform(Vector3 value) {
 
 void Model3d::rotateByUpAxis180() {
     TransformMatrix4 rotation;
-    rotation.rotate(Math::pi, CommonConstants::upAxis);
+    rotation.rotate(Math::pi, Constants::upAxis);
     applyTransformMatrix4(rotation);
 }
 

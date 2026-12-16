@@ -26,7 +26,7 @@ void MoonlightRide::makeGround() {
     GroundBuilder builder;
     builder
         .setWorldPrimitiveResultList(_groundPrimitives)
-        .setDirections(CommonConstants::rightAxis, CommonConstants::frontAxis)
+        .setDirections(Constants::rightAxis, Constants::frontAxis)
         .setTextureScale(5.0f);
 
     builder

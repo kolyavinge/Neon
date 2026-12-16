@@ -19,7 +19,7 @@ class RenderModel3dCollection : public Object {
     RenderModel3dLoader& _renderModel3dLoader;
     FileSystem& _fileSystem;
     RenderModel3d _vehicleBody;
-    Array<RenderModel3d, CommonConstants::wheelsCount> _vehicleWheels;
+    Array<RenderModel3d, Constants::wheelsCount> _vehicleWheels;
     Array2d<RenderModel3d, WorldObjectKind::_count, VisibilityState::_count> _worldObjects;
 
 public:

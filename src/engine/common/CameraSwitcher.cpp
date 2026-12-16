@@ -7,7 +7,7 @@ CameraSwitcher::CameraSwitcher() {
     _cameraView = nullptr;
     _rearCameraView = nullptr;
     _selectedViewIndex = -1;
-    _rearViewDelaySec.set(CommonConstants::cameraRearViewMinDelaySec);
+    _rearViewDelaySec.set(Constants::cameraRearViewMinDelaySec);
     _isRearViewActive = false;
     _isRearViewRequestedByPlayer = false;
     _isRearViewRequestedByReverseGear = false;
@@ -69,10 +69,10 @@ void CameraSwitcher::update(float dt) {
 
 void CameraSwitcher::changeViewForReverseGear(Vehicle& vehicle) {
     if (vehicle.getGearbox().getCurrentGear() == Gear::reverse &&
-        vehicle.getLinearVelocity().getLengthSquared() > CommonConstants::cameraRearViewChangeMinVelocitySquared) {
+        vehicle.getLinearVelocity().getLengthSquared() > Constants::cameraRearViewChangeMinVelocitySquared) {
         _isRearViewRequestedByReverseGear = true;
     } else if (vehicle.getGearbox().getCurrentGear() >= Gear::first &&
-        vehicle.getLinearVelocity().getLengthSquared() > CommonConstants::cameraRearViewChangeMinVelocitySquared) {
+        vehicle.getLinearVelocity().getLengthSquared() > Constants::cameraRearViewChangeMinVelocitySquared) {
         _isRearViewRequestedByReverseGear = false;
     }
 }

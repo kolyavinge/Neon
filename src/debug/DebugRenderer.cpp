@@ -23,12 +23,12 @@ void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objec
     glLoadIdentity();
     gluPerspective(
         UnitConverter::radiansToDegrees(camera.getVerticalViewAngle()),
-        CommonConstants::screenAspect,
-        CommonConstants::minPerspectiveDepth,
-        CommonConstants::maxPerspectiveDepth);
+        Constants::screenAspect,
+        Constants::minPerspectiveDepth,
+        Constants::maxPerspectiveDepth);
     Vector3 lookAtPosition = camera.getPosition();
     lookAtPosition.add(camera.getLookDirection());
-    gluLookAt(camera.getPosition(), lookAtPosition, CommonConstants::upAxis);
+    gluLookAt(camera.getPosition(), lookAtPosition, Constants::upAxis);
     for (int segmentIndex = 0; segmentIndex < objectVisibility.getVisibleSegments().getCount(); segmentIndex++) {
         WorldSegment& visibleSegment = *objectVisibility.getVisibleSegments()[segmentIndex];
         //renderGround(visibleSegment.getGroundPrimitives());
@@ -45,7 +45,7 @@ void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objec
 }
 
 void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
-    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
+    for (int i = 0; i < Constants::wheelsCount; i++) {
         Wheel& wheel = vehicle.getWheel(i);
         glColor3f(0.8f, 0.8f, 0.8f);
         // wheel circle
@@ -322,7 +322,7 @@ void DebugRenderer::renderOuterCorners(Collection<Line*>& outerCorders) {
 
 void DebugRenderer::renderGrid() {
     glEnable(GL_DEPTH_TEST);
-    const float length = 10.0f * CommonConstants::maxPerspectiveDepth;
+    const float length = 10.0f * Constants::maxPerspectiveDepth;
     glColor3f(0.05f, 0.05f, 0.05f);
     glBegin(GL_LINES);
     for (float step = -length; step < length; step += 1.0f) {

@@ -17,7 +17,7 @@ GameWorldUpdater::GameWorldUpdater(
 }
 
 void GameWorldUpdater::update(GameWorld& gameWorld) {
-    const float dt = CommonConstants::modelDeltaTimeSec;
+    const float dt = Constants::modelDeltaTimeSec;
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
     _vehicleUpdater.updateVehicles(gameWorld.getAllVehicles(), dt);
     _wheelSmokeUpdater.update(gameWorld.getWheelSmokeParticles(), gameWorld.getAllVehicles());

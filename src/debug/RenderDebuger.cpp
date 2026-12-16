@@ -22,9 +22,9 @@ void RenderDebuger::print(GameWorld& gameWorld) {
 
     printf("render: %i ms (*%i: %i)",
         renderTimeMsc,
-        (int)CommonConstants::renderFrameRate,
-        (int)((float)renderTimeMsc * CommonConstants::renderFrameRate));
-    if ((float)renderTimeMsc * CommonConstants::renderFrameRate >= 900.0) {
+        (int)Constants::renderFrameRate,
+        (int)((float)renderTimeMsc * Constants::renderFrameRate));
+    if ((float)renderTimeMsc * Constants::renderFrameRate >= 900.0) {
         printf("\033[1;31m slow");
     }
     printf("\033[0m\n");

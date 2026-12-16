@@ -28,14 +28,14 @@ void App::setFullScreenMode(GLFWwindow* window) {
 void App::setWindowedMode(GLFWwindow* window) {
     const GLFWvidmode* mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
     glfwSetWindowMonitor(window, NULL,
-        (mode->width - CommonConstants::screenWidth) / 2 + 350, (mode->height - CommonConstants::screenHeight) / 2,
-        CommonConstants::screenWidth, CommonConstants::screenHeight,
+        (mode->width - Constants::screenWidth) / 2 + 350, (mode->height - Constants::screenHeight) / 2,
+        Constants::screenWidth, Constants::screenHeight,
         GLFW_DONT_CARE);
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 }
 
 void App::onResize(GLFWwindow*, int width, int) noexcept {
-    int scaledHeight = (int)((float)width / CommonConstants::screenAspect);
+    int scaledHeight = (int)((float)width / Constants::screenAspect);
     glViewport(0, 0, width, scaledHeight);
     ResizeScreenEventArgs args(width, scaledHeight);
     _game->raiseEvent(Events::onResizeScreen, args);
@@ -58,7 +58,7 @@ GLFWwindow* App::initMainWindow() {
     if (glfwInit() == GLFW_FALSE) throw AppException();
     glfwWindowHint(GLFW_SAMPLES, 4);
     glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GL_TRUE);
-    GLFWwindow* window = glfwCreateWindow(CommonConstants::screenWidth, CommonConstants::screenHeight, CommonConstants::title, nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(Constants::screenWidth, Constants::screenHeight, Constants::title, nullptr, nullptr);
     if (window == nullptr) { glfwTerminate(); throw AppException(); }
     setWindowedMode(window);
     glfwSetKeyCallback(window, onKeyInput);
@@ -90,13 +90,13 @@ void App::run() {
         modelAccumulator += currentTime - lastTime;
         renderAccumulator += currentTime - lastTime;
         lastTime = currentTime;
-        if (modelAccumulator >= CommonConstants::modelDeltaTimeSec) {
+        if (modelAccumulator >= Constants::modelDeltaTimeSec) {
             _game->update();
-            modelAccumulator -= CommonConstants::modelDeltaTimeSec;
+            modelAccumulator -= Constants::modelDeltaTimeSec;
         }
-        if (renderAccumulator >= CommonConstants::renderDeltaTimeSec) {
+        if (renderAccumulator >= Constants::renderDeltaTimeSec) {
             _game->render();
-            renderAccumulator -= CommonConstants::renderDeltaTimeSec;
+            renderAccumulator -= Constants::renderDeltaTimeSec;
             glfwSwapBuffers(window);
         }
         glfwPollEvents();

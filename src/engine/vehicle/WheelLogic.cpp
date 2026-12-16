@@ -7,7 +7,7 @@
 
 void WheelLogic::calculateDriveWheelAngularVelocity(
     Wheel& wheel, float vehicleLinearVelocity, float engineTorque, float gearRatio, float springForce, float dt) {
-    float driveTorque = engineTorque * gearRatio * _data.gearboxEfficiency / (float)CommonConstants::oneAxleWheelsCount;
+    float driveTorque = engineTorque * gearRatio * _data.gearboxEfficiency / (float)Constants::oneAxleWheelsCount;
     float roadTorque = wheel.getLongitudinalForce().dotProduct(wheel.getFrontNormal()) * wheel.getRadius();
     float wheelTorque = driveTorque - roadTorque;
     float angularAcceleration = wheelTorque / _data.wheelInertia;
@@ -22,8 +22,8 @@ void WheelLogic::calculateDriveWheelAngularVelocity(
             wheel.setAccumulatedDeflection(0.0f);
         }
     }
-    if (Numeric::floatEquals(angularVelocity, 0.0f, CommonConstants::angularVelocityEps) &&
-        Numeric::floatEquals(vehicleLinearVelocity, 0.0f, CommonConstants::linearVelocityEps)) {
+    if (Numeric::floatEquals(angularVelocity, 0.0f, Constants::angularVelocityEps) &&
+        Numeric::floatEquals(vehicleLinearVelocity, 0.0f, Constants::linearVelocityEps)) {
         // момент от двигателя слишком слаб, чтобы сорвать пружину зацепа
         float maxForceTorque = springForce * _data.getLongitudinalForceMaxCoeff((int)wheel.getPosition()) * wheel.getRadius();
         if (Math::abs(driveTorque) < Math::abs(maxForceTorque)) {
@@ -37,7 +37,7 @@ void WheelLogic::calculateDriveWheelAngularVelocity(
 void WheelLogic::brakeByWheels(Vehicle& vehicle, float dt) {
     float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
     if (brakeRatio > 0.0f) {
-        for (int i = 0; i < CommonConstants::wheelsCount; i++) {
+        for (int i = 0; i < Constants::wheelsCount; i++) {
             Wheel& wheel = vehicle.getWheel(i);
             brake(wheel, brakeRatio, dt);
         }
@@ -49,7 +49,7 @@ void WheelLogic::brake(Wheel& wheel, float brakeRatio, float dt) {
     if (lockedByBrakes) return;
     float angularVelocity = wheel.getAngularVelocity();
     float sign = Numeric::getSign(angularVelocity);
-    float brakingTorque = -sign * brakeRatio * wheel.getBrakeBias() * _data.wheelTotalBrakingTorqueOneAxle / CommonConstants::oneAxleWheelsCount;
+    float brakingTorque = -sign * brakeRatio * wheel.getBrakeBias() * _data.wheelTotalBrakingTorqueOneAxle / Constants::oneAxleWheelsCount;
     float angularAcceleration = brakingTorque / _data.wheelInertia;
     angularVelocity += angularAcceleration * dt;
     float newSign = Numeric::getSign(angularVelocity);
@@ -65,7 +65,7 @@ void WheelLogic::calculateWheelAngularVelocityByLinear(Vehicle& vehicle, float d
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
     float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
-    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
+    for (int i = 0; i < Constants::wheelsCount; i++) {
         Wheel& wheel = vehicle.getWheel(i);
         if (wheel.isDrive()) {
             if (!gearbox.isEngineAndWheelsConnected() || wheel.gotGroundContactThisFrame()) {
@@ -80,7 +80,7 @@ void WheelLogic::calculateWheelAngularVelocityByLinear(Vehicle& vehicle, float d
 
 void WheelLogic::calculateWheelAngularVelocityWithoutGroundContact(Vehicle& vehicle, float dt) {
     float throttleRatio = vehicle.getDrivingInputData().getThrottleRatio();
-    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
+    for (int i = 0; i < Constants::wheelsCount; i++) {
         Wheel& wheel = vehicle.getWheel(i);
         if (wheel.hasGroundContact()) continue;
         if (wheel.isDrive() && throttleRatio == 0.0f || !wheel.isDrive()) {
@@ -94,8 +94,8 @@ SlipRatio WheelLogic::calculateSlipRatio(Wheel& wheel, Vector3 vehicleLinearVelo
     // slip ratio (коэффициент скольжения) - соотношение угловой скорости колеса к линейной
     float drivenVelocity = wheel.getDrivenVelocity();
     float linearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
-    if (Numeric::floatEquals(drivenVelocity, 0.0f, CommonConstants::linearVelocityEps) &&
-        Numeric::floatEquals(linearVelocity, 0.0f, CommonConstants::linearVelocityEps)) {
+    if (Numeric::floatEquals(drivenVelocity, 0.0f, Constants::linearVelocityEps) &&
+        Numeric::floatEquals(linearVelocity, 0.0f, Constants::linearVelocityEps)) {
         return SlipRatio(drivenVelocity, linearVelocity, 0.0f);
     }
     if (Numeric::floatEquals(linearVelocity, 0.0f)) linearVelocity = 1e-2f;
@@ -111,7 +111,7 @@ float WheelLogic::calculateSlipAngle(Wheel& wheel, Vector3 vehicleLinearVelocity
     float lateralVelocity = wheel.getOutsideNormal().dotProduct(vehicleLinearVelocity);
     float longitudinalVelocity = Math::abs(wheel.getFrontNormal().dotProduct(vehicleLinearVelocity));
     float slipAngle = -Math::arctan2(lateralVelocity, longitudinalVelocity);
-    if (Numeric::floatEquals(slipAngle, 0.0f, CommonConstants::slipAngleEps)) return 0.0f;
+    if (Numeric::floatEquals(slipAngle, 0.0f, Constants::slipAngleEps)) return 0.0f;
 
     return slipAngle;
 }
@@ -134,8 +134,8 @@ Vector3 WheelLogic::calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLine
     float drivenVelocity = wheel.getDrivenVelocity();
     float linearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
     float deltaV, accumulatedDeflection;
-    if (Numeric::floatEquals(drivenVelocity, 0.0f, CommonConstants::linearVelocityEps) &&
-        Numeric::floatEquals(linearVelocity, 0.0f, CommonConstants::linearVelocityEps)) {
+    if (Numeric::floatEquals(drivenVelocity, 0.0f, Constants::linearVelocityEps) &&
+        Numeric::floatEquals(linearVelocity, 0.0f, Constants::linearVelocityEps)) {
         deltaV = 0.0f;
         accumulatedDeflection = 0.0f;
     } else {
@@ -189,11 +189,11 @@ Vector3 WheelLogic::calculateLateralForce(Wheel& wheel, Vector3 vehicleLinearVel
 
 Vector3 WheelLogic::calculateRollingResistanceForce(Wheel& wheel, float vehicleFrontLinearVelocity) {
     Vector3 rollingResistanceForce;
-    if (Numeric::floatEquals(vehicleFrontLinearVelocity, 0.0f, CommonConstants::linearVelocityEps)) return rollingResistanceForce;
+    if (Numeric::floatEquals(vehicleFrontLinearVelocity, 0.0f, Constants::linearVelocityEps)) return rollingResistanceForce;
     rollingResistanceForce = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
     if (rollingResistanceForce.isZero()) return rollingResistanceForce;
     rollingResistanceForce.normalize();
-    float force = -1.0f * _data.minRollingResistanceCoeff * _data.vehicleMass * CommonConstants::gravityAccel;
+    float force = -1.0f * _data.minRollingResistanceCoeff * _data.vehicleMass * Constants::gravityAccel;
     rollingResistanceForce.mul(force);
 
     return rollingResistanceForce;
@@ -270,10 +270,10 @@ void WheelLogic::calculateNormalsBySteeringAngle(
     output Vector3& newWheelFrontNormal,
     output Vector3& newLeftWheelOutsideNormal,
     output Vector3& newRightWheelOutsideNormal) {
-    newWheelFrontNormal = Math::rotatePoint(chassisFrontNormal, steeringAngle, chassisUpNormal, CommonConstants::axisOrigin);
+    newWheelFrontNormal = Math::rotatePoint(chassisFrontNormal, steeringAngle, chassisUpNormal, Constants::axisOrigin);
     newWheelFrontNormal.normalize();
 
-    newLeftWheelOutsideNormal = Math::rotatePoint(chassisFrontNormal, steeringAngle + Math::piHalf, chassisUpNormal, CommonConstants::axisOrigin);
+    newLeftWheelOutsideNormal = Math::rotatePoint(chassisFrontNormal, steeringAngle + Math::piHalf, chassisUpNormal, Constants::axisOrigin);
     newLeftWheelOutsideNormal.normalize();
 
     newRightWheelOutsideNormal = newLeftWheelOutsideNormal;

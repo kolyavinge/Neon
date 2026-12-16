@@ -12,10 +12,10 @@ void WheelGroundContactLogic::init(WorldSegmentCollection& segmentCollection) {
 bool WheelGroundContactLogic::resolveWheelGroundContacts(Vehicle& vehicle) {
     int wheelsWithSameGroundContact = 0;
     float vehicleLinearVelocity = vehicle.getLinearVelocity().getLength();
-    bool isVehicleStopped = Numeric::floatEquals(vehicleLinearVelocity, 0.0f, CommonConstants::linearVelocityEps);
+    bool isVehicleStopped = Numeric::floatEquals(vehicleLinearVelocity, 0.0f, Constants::linearVelocityEps);
     Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
     float collisionEps = vehicleLinearVelocity > 15.0f ? 0.001f : 0.0001f;
-    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         Spring& spring = vehicle.getSpring(wheelIndex);
         Vector3 rayFromPosition = spring.getPosition();
@@ -43,7 +43,7 @@ bool WheelGroundContactLogic::resolveWheelGroundContacts(Vehicle& vehicle) {
         }
     }
 
-    bool wheelsHaveNewGroundContacts = wheelsWithSameGroundContact != CommonConstants::wheelsCount;
+    bool wheelsHaveNewGroundContacts = wheelsWithSameGroundContact != Constants::wheelsCount;
 
     return wheelsHaveNewGroundContacts;
 }
@@ -54,7 +54,7 @@ bool WheelGroundContactLogic::wheelHasSameGroundContact(
         isVehicleStopped &&
         hasNewGroundContact &&
         wheel.hasGroundContact() &&
-        Numeric::floatEquals(wheel.getAngularVelocity(), 0.0f, CommonConstants::angularVelocityEps) &&
+        Numeric::floatEquals(wheel.getAngularVelocity(), 0.0f, Constants::angularVelocityEps) &&
         Object::referenceEquals(*wheel.getGroundPrimitive(), groundPrimitive) &&
         wheel.getGroundContactPoint().getLengthTo(newGroundContactPoint) < 0.0001f;
 }

@@ -5,11 +5,11 @@
 void WheelSmokeUpdater::update(Particles& wheelSmokeParticles, Collection<Vehicle>& vehicles) {
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
-        for (int j = 0; j < CommonConstants::wheelsCount; j++) {
+        for (int j = 0; j < Constants::wheelsCount; j++) {
             Wheel& wheel = vehicle.getWheel(j);
             float smokeRate = wheel.getSmokeRate();
             if (smokeRate == 0.0f) continue;
-            int particlesCount = (int)(smokeRate * CommonConstants::wheelSmokeRateParticlesCount);
+            int particlesCount = (int)(smokeRate * Constants::wheelSmokeRateParticlesCount);
             int generatedParticlesCount = generateNewParticles(wheelSmokeParticles, wheel, particlesCount);
             if (generatedParticlesCount == 0) return; // no free space for new particles
         }

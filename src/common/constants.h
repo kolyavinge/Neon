@@ -3,7 +3,7 @@
 #include <lib/calc/UnitConverter.h>
 #include <lib/calc/Vector3.h>
 
-class CommonConstants {
+class Constants {
 
 public:
     inline static const char* title = "Neon";

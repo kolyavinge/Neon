@@ -53,13 +53,13 @@ void VehicleLights::calculatePosition(
     // front
     position = vehicleFrontCenterPoint;
     position.subMultiplied(rightNormal, 0.4f);
-    direction = Math::rotatePoint(frontNormal, 0.2f, upNormal, CommonConstants::axisOrigin);
+    direction = Math::rotatePoint(frontNormal, 0.2f, upNormal, Constants::axisOrigin);
     _frontLeftLight.setPosition(position);
     _frontLeftLight.setDirection(direction);
 
     position = vehicleFrontCenterPoint;
     position.addMultiplied(rightNormal, 0.4f);
-    direction = Math::rotatePoint(frontNormal, -0.2f, upNormal, CommonConstants::axisOrigin);
+    direction = Math::rotatePoint(frontNormal, -0.2f, upNormal, Constants::axisOrigin);
     _frontRightLight.setPosition(position);
     _frontRightLight.setDirection(direction);
 
@@ -79,7 +79,7 @@ void VehicleLights::calculatePosition(
     position.subMultiplied(upNormal, 0.5f);
     direction = frontNormal;
     direction.mul(-1.0f);
-    direction = Math::rotatePoint(direction, -Math::piQuarter - 0.35f, upNormal, CommonConstants::axisOrigin);
+    direction = Math::rotatePoint(direction, -Math::piQuarter - 0.35f, upNormal, Constants::axisOrigin);
     _rearLeftSideLight.setPosition(position);
     _rearLeftSideLight.setDirection(direction);
 
@@ -89,7 +89,7 @@ void VehicleLights::calculatePosition(
     position.subMultiplied(upNormal, 0.5f);
     direction = frontNormal;
     direction.mul(-1.0f);
-    direction = Math::rotatePoint(direction, Math::piQuarter + 0.35f, upNormal, CommonConstants::axisOrigin);
+    direction = Math::rotatePoint(direction, Math::piQuarter + 0.35f, upNormal, Constants::axisOrigin);
     _rearRightSideLight.setPosition(position);
     _rearRightSideLight.setDirection(direction);
 
