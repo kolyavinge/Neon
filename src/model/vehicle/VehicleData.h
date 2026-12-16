@@ -10,8 +10,8 @@
 
 class VehicleData : public Object {
 
-    Array<PacejkaFormula, VehicleConstants::wheelsCount> _longitudinalForceCurve;
-    Array<PacejkaFormula, VehicleConstants::wheelsCount> _lateralForceCurve;
+    Array<PacejkaFormula, CommonConstants::wheelsCount> _longitudinalForceCurve;
+    Array<PacejkaFormula, CommonConstants::wheelsCount> _lateralForceCurve;
 
 public:
     float vehicleMass;

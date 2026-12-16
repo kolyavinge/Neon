@@ -28,7 +28,7 @@ void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
     Body& body = vehicle.getBody();
     Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
     // силы от колес
-    for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         if (!wheel.hasGroundContact()) continue;
         Vector3 applyPoint = wheel.getGroundContactPoint();
@@ -39,7 +39,7 @@ void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
         vehicle.applyTorque(wheel.getAntiSpinTorque());
     }
     // силы от подвески
-    for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         if (!wheel.hasGroundContact()) continue;
         Spring& spring = vehicle.getSpring(wheelIndex);
@@ -71,7 +71,7 @@ void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
 }
 
 void ForceLogic::calculateSpringForces(Vehicle& vehicle, float dt) {
-    for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
         Spring& spring = vehicle.getSpring(wheelIndex);
         spring.calculateSpringForce(dt);
     }
@@ -110,7 +110,7 @@ void ForceLogic::calculateWheelForces(Vehicle& vehicle, float dt) {
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
-    for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         wheel.clearAllForces();
         if (!wheel.hasGroundContact()) continue;
@@ -139,7 +139,7 @@ void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle, float dt) {
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = Math::abs(vehicleLinearVelocity.dotProduct(chassisFrontNormal));
     Vector3 longitudinalForceSum;
-    for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+    for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
         longitudinalForceSum.add(vehicle.getWheel(wheelIndex).getLongitudinalForce());
     }
     if (longitudinalForceSum.isZero()) return;
@@ -148,8 +148,8 @@ void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle, float dt) {
     longitudinalVelocity.mul(dt);
     float longitudinalVelocityLength = longitudinalVelocity.getLength();
     if (longitudinalVelocityLength > vehicleFrontLinearVelocity) {
-        float adjCoeff = vehicleFrontLinearVelocity / longitudinalVelocityLength / VehicleConstants::wheelsCount;
-        for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
+        float adjCoeff = vehicleFrontLinearVelocity / longitudinalVelocityLength / CommonConstants::wheelsCount;
+        for (int wheelIndex = 0; wheelIndex < CommonConstants::wheelsCount; wheelIndex++) {
             vehicle.getWheel(wheelIndex).mulLongitudinalForceBy(adjCoeff);
         }
     }
@@ -198,8 +198,8 @@ void ForceLogic::calculateBodyCollisionForces(Vehicle& vehicle) {
     Body& body = vehicle.getBody();
     bool hasAnyForces = body.calculateCollisionForces();
     if (hasAnyForces &&
-        Numeric::floatEquals(vehicle.getLinearVelocity().getLength(), 0.0f, VehicleConstants::linearVelocityEps) &&
-        Numeric::floatEquals(vehicle.getAngularVelocity().getLength(), 0.0f, VehicleConstants::angularVelocityEps)) {
+        Numeric::floatEquals(vehicle.getLinearVelocity().getLength(), 0.0f, CommonConstants::linearVelocityEps) &&
+        Numeric::floatEquals(vehicle.getAngularVelocity().getLength(), 0.0f, CommonConstants::angularVelocityEps)) {
         vehicle.clearAllVelocitiesAndForces();
     }
 }

@@ -3,8 +3,6 @@
 #include <lib/calc/UnitConverter.h>
 #include <lib/calc/Vector3.h>
 
-// TODO соединить все константы в один класс Constants
-
 class CommonConstants {
 
 public:
@@ -28,11 +26,6 @@ public:
     inline static const float verticalFieldOfView = UnitConverter::degreesToRadians(verticalFieldOfViewDegrees);
     inline static const float minPerspectiveDepth = 0.1f; // при меньшем значении возможен z-fighting
     inline static const float maxPerspectiveDepth = 1000.0f;
-};
-
-class GameConstants {
-
-public:
     inline static const int maxVehiclesCount = 2;
     inline static const int maxWorldObjectsCountInSegment = 1000;
     inline static const float cameraViewSwitchTimeSec = 0.2f; // это значение должно быть меньше cameraRearViewMinDelaySec
@@ -41,11 +34,6 @@ public:
     inline static const int maxWheelSmokeParticlesCount = 1000;
     inline static const int wheelSmokeRateParticlesCount = 100;
     inline static const float wheelSmokeParticleLifetime = 2.0f;
-};
-
-class VehicleConstants {
-
-public:
     inline static const int wheelsCount = 4;
     inline static const int oneAxleWheelsCount = 2;
     inline static const float lockedWheelSlipRatio = 1.0f;

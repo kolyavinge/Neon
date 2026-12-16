@@ -41,8 +41,8 @@ void Vehicle::init() {
         CommonConstants::frontAxis,
         _data.vehicleMass,
         _data.bodyMeasures,
-        VehicleConstants::linearVelocityEps,
-        VehicleConstants::angularVelocityEps);
+        CommonConstants::linearVelocityEps,
+        CommonConstants::angularVelocityEps);
     _rigidBody.setElastic(0.05f);
 }
 
@@ -78,12 +78,12 @@ Wheel& Vehicle::getWheel(WheelPosition p) {
 }
 
 Wheel& Vehicle::getDriveWheel(int i) {
-    if (!Numeric::between(i, 0, VehicleConstants::oneAxleWheelsCount - 1)) throw ArgumentException();
+    if (!Numeric::between(i, 0, CommonConstants::oneAxleWheelsCount - 1)) throw ArgumentException();
     return _wheels[i + 2];
 }
 
 Wheel& Vehicle::getNonDriveWheel(int i) {
-    if (!Numeric::between(i, 0, VehicleConstants::oneAxleWheelsCount - 1)) throw ArgumentException();
+    if (!Numeric::between(i, 0, CommonConstants::oneAxleWheelsCount - 1)) throw ArgumentException();
     return _wheels[i];
 }
 
@@ -186,14 +186,14 @@ Vector3 Vehicle::getAngularVelocity() {
 
 void Vehicle::calculatePositionForAllSprings() {
     TransformMatrix4& vehicleModelMatrix = getModelMatrix();
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         Spring& spring = _springs[i];
         spring.calculatePosition(vehicleModelMatrix);
     }
 }
 
 void Vehicle::calculateLengthForAllSprings() {
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         Wheel& wheel = _wheels[i];
         Spring& spring = _springs[i];
         spring.calculateLength(wheel.getCenter());
@@ -201,7 +201,7 @@ void Vehicle::calculateLengthForAllSprings() {
 }
 
 void Vehicle::calculateCenterVelocityForAllWheels() {
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         Wheel& wheel = _wheels[i];
         Vector3 centerVelocity = _rigidBody.getVelocityAtPoint(wheel.getCenter());
         wheel.setCenterVelocity(centerVelocity);
@@ -211,7 +211,7 @@ void Vehicle::calculateCenterVelocityForAllWheels() {
 void Vehicle::calculateModelMatrixForAllWheels() {
     float chassisRotateAngle = getChassisRotateAngle();
     Vector3 chassisRotateAxis = getChassisRotateAxis();
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         getWheel(i).calculateModelMatrix(chassisRotateAngle, chassisRotateAxis);
     }
 }
@@ -231,11 +231,11 @@ void Vehicle::updateLights(float dt) {
 
 float Vehicle::getAverageDriveWheelsRpm() {
     float wheelsAngularVelocity = 0.0f;
-    for (int i = 0; i < VehicleConstants::oneAxleWheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::oneAxleWheelsCount; i++) {
         Wheel& wheel = getDriveWheel(i);
         wheelsAngularVelocity += wheel.getAngularVelocity();
     }
-    float averageWheelsRpm = UnitConverter::angularVelocityToRpm(wheelsAngularVelocity) / VehicleConstants::oneAxleWheelsCount;
+    float averageWheelsRpm = UnitConverter::angularVelocityToRpm(wheelsAngularVelocity) / CommonConstants::oneAxleWheelsCount;
     // итоговая скорость может быть отрицательной если машинка едет назад
 
     return averageWheelsRpm;
@@ -243,7 +243,7 @@ float Vehicle::getAverageDriveWheelsRpm() {
 
 bool Vehicle::allWheelsHaveGroundContact() {
     bool result = true;
-    for (int i = 0; result && i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; result && i < CommonConstants::wheelsCount; i++) {
         result = _wheels[i].hasGroundContact();
     }
 
@@ -253,8 +253,8 @@ bool Vehicle::allWheelsHaveGroundContact() {
 bool Vehicle::isFrozen() {
     return
         !_drivingInputData.anyInput() &&
-        Numeric::floatEquals(_rigidBody.getLinearVelocity().getLength(), 0.0f, VehicleConstants::linearVelocityEps) &&
-        Numeric::floatEquals(_rigidBody.getAngularVelocity().getLength(), 0.0f, VehicleConstants::angularVelocityEps) &&
+        Numeric::floatEquals(_rigidBody.getLinearVelocity().getLength(), 0.0f, CommonConstants::linearVelocityEps) &&
+        Numeric::floatEquals(_rigidBody.getAngularVelocity().getLength(), 0.0f, CommonConstants::angularVelocityEps) &&
         _wheels[(int)WheelPosition::frontLeft].isFrozen() &&
         _wheels[(int)WheelPosition::frontRight].isFrozen() &&
         _wheels[(int)WheelPosition::rearLeft].isFrozen() &&
@@ -268,7 +268,7 @@ bool Vehicle::isFrozen() {
 void Vehicle::clearAllVelocitiesAndForces() {
     _rigidBody.setLinearVelocity(Vector3());
     _rigidBody.setAngularVelocity(Vector3());
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         Wheel& wheel = getWheel(i);
         wheel.clearAllVelocitiesAndForces();
     }
@@ -293,7 +293,7 @@ void Vehicle::calculateVelocitiesAfterCollisionToAnotherVehicle(Vector3 collisio
 void Vehicle::calculateWheelSmokeRate() {
     float linearVelocity = getLinearVelocity().getLength();
     float brakeRatio = _drivingInputData.getBrakeRatio();
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         getWheel(i).calculateSmokeRate(linearVelocity, brakeRatio);
     }
 }

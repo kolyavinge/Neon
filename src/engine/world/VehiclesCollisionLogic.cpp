@@ -3,10 +3,10 @@
 #include <lib/calc/TruncatedPlane.h>
 #include <model/common/common.h>
 
-Array<bool, GameConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
+Array<bool, CommonConstants::maxVehiclesCount> VehiclesCollisionLogic::resolveVehiclesCollision(Collection<Vehicle>& vehicles) {
     // ищим коллизии
 
-    Array<bool, GameConstants::maxVehiclesCount> anyVehicleCollisions;
+    Array<bool, CommonConstants::maxVehiclesCount> anyVehicleCollisions;
 
     for (int i = 0; i < _collisionInfo.getCount(); i++) {
         _collisionInfo[i].collisionPoints.clear();

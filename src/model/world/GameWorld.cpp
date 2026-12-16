@@ -18,7 +18,7 @@ void GameWorld::init() {
     for (int i = 0; i < _allVehicles.getCount(); i++) {
         _allVehicles[i].init();
     }
-    _wheelSmokeParticles.init(GameConstants::maxWheelSmokeParticlesCount, GameConstants::wheelSmokeParticleLifetime);
+    _wheelSmokeParticles.init(CommonConstants::maxWheelSmokeParticlesCount, CommonConstants::wheelSmokeParticleLifetime);
 }
 
 Track& GameWorld::getTrack() {

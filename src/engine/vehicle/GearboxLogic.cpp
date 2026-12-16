@@ -18,7 +18,7 @@ bool GearboxLogic::shiftAutomatic(Vehicle& vehicle) {
     Gearbox& gearbox = vehicle.getGearbox();
     DrivingInputData& drivingInputData = vehicle.getDrivingInputData();
     float sumSlipRatio = vehicle.getDriveWheel(0).getSlipRatio().value + vehicle.getDriveWheel(1).getSlipRatio().value;
-    float averageSlipRatio = sumSlipRatio / (float)VehicleConstants::oneAxleWheelsCount;
+    float averageSlipRatio = sumSlipRatio / (float)CommonConstants::oneAxleWheelsCount;
     bool bothDriveWheelsHaveGroundContact = vehicle.getDriveWheel(0).hasGroundContact() && vehicle.getDriveWheel(1).hasGroundContact();
     float throttleRatio = drivingInputData.getThrottleRatio();
     bool isAccelerating = throttleRatio > 0.0f;

@@ -13,7 +13,7 @@
 class GameWorld : public Object {
 
     Track* _track;
-    Array<Vehicle, GameConstants::maxVehiclesCount> _allVehicles;
+    Array<Vehicle, CommonConstants::maxVehiclesCount> _allVehicles;
     Vehicle& _playerVehicle;
     Span<Vehicle> _enemyVehicles;
     Particles _wheelSmokeParticles;

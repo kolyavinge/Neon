@@ -5,7 +5,7 @@
 Camera::Camera() {
     _sourceView = nullptr;
     _destinationView = nullptr;
-    _switchTimeSec = GameConstants::cameraViewSwitchTimeSec;
+    _switchTimeSec = CommonConstants::cameraViewSwitchTimeSec;
     _verticalViewAngle = 0.0f;
     _horizontalViewAngle = 0.0f;
 }
@@ -44,7 +44,7 @@ bool Camera::inFrustum(Vector3 point) {
 }
 
 bool Camera::isSwitching() {
-    return _switchTimeSec < GameConstants::cameraViewSwitchTimeSec;
+    return _switchTimeSec < CommonConstants::cameraViewSwitchTimeSec;
 }
 
 void Camera::switchToView(CameraView& view, CameraSwitchModes mode) {
@@ -61,12 +61,12 @@ void Camera::update(Vehicle& vehicle, float dt) {
     if (isSwitching()) {
         _sourceView->update(vehicle);
         _destinationView->update(vehicle);
-        float factor = Numeric::clamp(_switchTimeSec / GameConstants::cameraViewSwitchTimeSec, 0.0f, 1.0f);
+        float factor = Numeric::clamp(_switchTimeSec / CommonConstants::cameraViewSwitchTimeSec, 0.0f, 1.0f);
         CameraViewData interpolated = _sourceView->getInterpolatedTo(*_destinationView, factor);
         _position = interpolated.position;
         _lookDirection = interpolated.lookDirection;
         _switchTimeSec += dt;
-        if (_switchTimeSec >= GameConstants::cameraViewSwitchTimeSec) {
+        if (_switchTimeSec >= CommonConstants::cameraViewSwitchTimeSec) {
             // last interpolation step
             _sourceView = _destinationView;
             _destinationView = nullptr;

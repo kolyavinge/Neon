@@ -45,7 +45,7 @@ void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objec
 }
 
 void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
-    for (int i = 0; i < VehicleConstants::wheelsCount; i++) {
+    for (int i = 0; i < CommonConstants::wheelsCount; i++) {
         Wheel& wheel = vehicle.getWheel(i);
         glColor3f(0.8f, 0.8f, 0.8f);
         // wheel circle

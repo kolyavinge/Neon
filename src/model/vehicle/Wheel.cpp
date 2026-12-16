@@ -246,7 +246,7 @@ void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
         const float min = _data.minSmokeRateSlipRatio;
         const float max = _data.maxSmokeRateSlipRatio;
         _smokeRate = Numeric::clamp((_slipRatio.value - min) / (max - min), 0.0f, 1.0f);
-    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, VehicleConstants::linearVelocityEps)) {
+    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, CommonConstants::linearVelocityEps)) {
         _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
     }
 }
@@ -280,12 +280,12 @@ void Wheel::setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPri
 bool Wheel::isFrozen() {
     return
         _hasGroundContact &&
-        Numeric::floatEquals(_angularVelocity, 0.0f, VehicleConstants::angularVelocityEps) &&
-        Numeric::floatEquals(_centerVelocity.getLength(), 0.0f, VehicleConstants::linearVelocityEps);
+        Numeric::floatEquals(_angularVelocity, 0.0f, CommonConstants::angularVelocityEps) &&
+        Numeric::floatEquals(_centerVelocity.getLength(), 0.0f, CommonConstants::linearVelocityEps);
 }
 
 bool Wheel::isSpinning() {
-    return !Numeric::floatEquals(_angularVelocity, 0.0f, VehicleConstants::angularVelocityEps);
+    return !Numeric::floatEquals(_angularVelocity, 0.0f, CommonConstants::angularVelocityEps);
 }
 
 void Wheel::clearAllVelocitiesAndForces() {
