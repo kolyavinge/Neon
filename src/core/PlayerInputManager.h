@@ -21,7 +21,7 @@ public:
         InputManager& inputManager,
         CameraSwitcher& cameraSwitcher);
 
-    void update(Vehicle& vehicle);
+    void update(Vehicle& vehicle, float dt);
 
 private:
     float getOptimalThrottleRatio(Vehicle& vehicle);

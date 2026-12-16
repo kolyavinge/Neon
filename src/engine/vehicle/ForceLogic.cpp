@@ -12,20 +12,19 @@ ForceLogic::ForceLogic(
     _wheelLogic(wheelLogic) {
 }
 
-void ForceLogic::calculateAndApplyForces(Vehicle& vehicle, Collection<Vehicle>& vehicles) {
-    calculateSpringForces(vehicle);
+void ForceLogic::calculateAndApplyForces(Vehicle& vehicle, Collection<Vehicle>& vehicles, float dt) {
+    calculateSpringForces(vehicle, dt);
     calculateAntiRollForces(vehicle);
-    calculateWheelForces(vehicle);
-    adjustLongitudinalForces(vehicle);
+    calculateWheelForces(vehicle, dt);
+    adjustLongitudinalForces(vehicle, dt);
     calculateAirDragForces(vehicle, vehicles);
     calculateRearWingForces(vehicle);
     calculateBodyCollisionForces(vehicle);
-    applyForces(vehicle);
+    applyForces(vehicle, dt);
 }
 
-void ForceLogic::applyForces(Vehicle& vehicle) {
+void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
     // применяем силы которые действуют на машинку при движении
-    const float dt = CommonConstants::modelDeltaTimeSec;
     Body& body = vehicle.getBody();
     Vector3 chassisUpNormal = vehicle.getChassisUpNormal();
     // силы от колес
@@ -71,8 +70,7 @@ void ForceLogic::applyForces(Vehicle& vehicle) {
     vehicle.updatePosition(dt);
 }
 
-void ForceLogic::calculateSpringForces(Vehicle& vehicle) {
-    const float dt = CommonConstants::modelDeltaTimeSec;
+void ForceLogic::calculateSpringForces(Vehicle& vehicle, float dt) {
     for (int wheelIndex = 0; wheelIndex < VehicleConstants::wheelsCount; wheelIndex++) {
         Spring& spring = vehicle.getSpring(wheelIndex);
         spring.calculateSpringForce(dt);
@@ -108,8 +106,7 @@ void ForceLogic::calculateAntiRollForces(Wheel& leftWheel, Wheel& rightWheel, Sp
     }
 }
 
-void ForceLogic::calculateWheelForces(Vehicle& vehicle) {
-    const float dt = CommonConstants::modelDeltaTimeSec;
+void ForceLogic::calculateWheelForces(Vehicle& vehicle, float dt) {
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
@@ -134,11 +131,10 @@ void ForceLogic::calculateWheelForces(Vehicle& vehicle) {
     }
 }
 
-void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle) {
+void ForceLogic::adjustLongitudinalForces(Vehicle& vehicle, float dt) {
     // при торможении суммарная продольная сила может превысеть линейную скорость и развернуть ее в обратном направлении
     // чтобы этого избежать, пропорционально уменьшаем продольную силу каждого колеса
     if (!vehicle.isBrakingByWheelsOrEngine()) return;
-    const float dt = CommonConstants::modelDeltaTimeSec;
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = Math::abs(vehicleLinearVelocity.dotProduct(chassisFrontNormal));

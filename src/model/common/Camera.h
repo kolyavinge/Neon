@@ -44,7 +44,7 @@ public:
     bool inFrustum(Vector3 point);
     bool isSwitching();
     void switchToView(CameraView& view, CameraSwitchModes mode);
-    void update(Vehicle& vehicle);
+    void update(Vehicle& vehicle, float dt);
 
 private:
     void setVerticalViewAngle(float verticalViewAngle);

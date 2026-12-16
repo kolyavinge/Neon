@@ -19,5 +19,5 @@ public:
         WheelLogic& wheelLogic);
 
     void synchEngineAndWheels(Vehicle& vehicle);
-    void applyEngineTorqueToWheels(Vehicle& vehicle);
+    void applyEngineTorqueToWheels(Vehicle& vehicle, float dt);
 };

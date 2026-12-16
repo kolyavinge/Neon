@@ -18,13 +18,13 @@ GameWorldUpdater::GameWorldUpdater(
 
 void GameWorldUpdater::update(GameWorld& gameWorld) {
     const float dt = CommonConstants::modelDeltaTimeSec;
-    _playerInputManager.update(gameWorld.getPlayerVehicle());
-    _vehicleUpdater.updateVehicles(gameWorld.getAllVehicles());
+    _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
+    _vehicleUpdater.updateVehicles(gameWorld.getAllVehicles(), dt);
     _wheelSmokeUpdater.update(gameWorld.getWheelSmokeParticles(), gameWorld.getAllVehicles());
     gameWorld.getWheelSmokeParticles().updateParticles(dt);
     // TODO в будущем сделать цикл по всем камерам
     Camera& camera = gameWorld.getCamera();
-    camera.update(gameWorld.getPlayerVehicle());
+    camera.update(gameWorld.getPlayerVehicle(), dt);
     _gameObjectVisibilityUpdater.updateVisibility(
         gameWorld.getSegmentTree().getRoot(), gameWorld.getAllVehicles(), camera, output gameWorld.getObjectVisibility());
     _cameraSwitcher.changeViewForReverseGear(gameWorld.getPlayerVehicle());

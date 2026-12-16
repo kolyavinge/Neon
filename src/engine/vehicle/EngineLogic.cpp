@@ -30,8 +30,7 @@ void EngineLogic::synchEngineAndWheels(Vehicle& vehicle) {
     }
 }
 
-void EngineLogic::applyEngineTorqueToWheels(Vehicle& vehicle) {
-    const float dt = CommonConstants::modelDeltaTimeSec;
+void EngineLogic::applyEngineTorqueToWheels(Vehicle& vehicle, float dt) {
     float throttleRatio = vehicle.getDrivingInputData().getThrottleRatio();
     Engine& engine = vehicle.getEngine();
     Gearbox& gearbox = vehicle.getGearbox();

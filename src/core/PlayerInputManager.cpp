@@ -12,7 +12,7 @@ PlayerInputManager::PlayerInputManager(
     _cameraSwitcher(cameraSwitcher) {
 }
 
-void PlayerInputManager::update(Vehicle& vehicle) {
+void PlayerInputManager::update(Vehicle& vehicle, float dt) {
     DrivingInputData& inputData = vehicle.getDrivingInputData();
 
     // steering
@@ -101,7 +101,6 @@ void PlayerInputManager::update(Vehicle& vehicle) {
     }
     // debug only
 
-    const float dt = CommonConstants::modelDeltaTimeSec;
     inputData.update(dt);
 }
 

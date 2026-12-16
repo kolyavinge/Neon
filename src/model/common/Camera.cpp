@@ -56,10 +56,9 @@ void Camera::switchToView(CameraView& view, CameraSwitchModes mode) {
     }
 }
 
-void Camera::update(Vehicle& vehicle) {
+void Camera::update(Vehicle& vehicle, float dt) {
     setVerticalViewAngle(CommonConstants::verticalFieldOfView);
     if (isSwitching()) {
-        const float dt = CommonConstants::modelDeltaTimeSec;
         _sourceView->update(vehicle);
         _destinationView->update(vehicle);
         float factor = Numeric::clamp(_switchTimeSec / GameConstants::cameraViewSwitchTimeSec, 0.0f, 1.0f);

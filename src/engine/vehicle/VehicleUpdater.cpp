@@ -20,8 +20,7 @@ VehicleUpdater::VehicleUpdater(
     _vehiclesCollisionLogic(vehiclesCollisionLogic) {
 }
 
-void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
-    const float dt = CommonConstants::modelDeltaTimeSec;
+void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
     Array<bool, GameConstants::maxVehiclesCount> anyBarrierCollisions;
 
     for (int i = 0; i < vehicles.getCount(); i++) {
@@ -32,11 +31,11 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles) {
         if (isShifted) {
             _engineLogic.synchEngineAndWheels(vehicle);
         }
-        _engineLogic.applyEngineTorqueToWheels(vehicle);
-        _wheelLogic.brakeByWheels(vehicle);
-        _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle);
-        _wheelLogic.calculateWheelAngularVelocityWithoutGroundContact(vehicle);
-        _forceLogic.calculateAndApplyForces(vehicle, vehicles);
+        _engineLogic.applyEngineTorqueToWheels(vehicle, dt);
+        _wheelLogic.brakeByWheels(vehicle, dt);
+        _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle, dt);
+        _wheelLogic.calculateWheelAngularVelocityWithoutGroundContact(vehicle, dt);
+        _forceLogic.calculateAndApplyForces(vehicle, vehicles, dt);
         vehicle.calculateWheelSmokeRate();
         vehicle.calculateBodyPosition();
         vehicle.calculatePositionForAllSprings();
