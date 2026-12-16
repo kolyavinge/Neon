@@ -1,4 +1,4 @@
-#include <common/constants.h>
+#include <common/Constants.h>
 #include <lib/calc/Math.h>
 #include <lib/calc/TransformMatrix4.h>
 #include <model/common/Light.h>

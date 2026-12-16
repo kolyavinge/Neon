@@ -241,7 +241,7 @@
     <ClInclude Include="src\ui\Screens.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\common\constants.h" />
+    <ClInclude Include="src\common\Constants.h" />
     <ClInclude Include="src\core\MainInjectModule.h" />
     <ClInclude Include="src\common\InputManager.h" />
     <ClInclude Include="src\engine\vehicle\ForceLogic.h" />

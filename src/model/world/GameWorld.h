@@ -1,6 +1,6 @@
 #pragma once
 
-#include <common/constants.h>
+#include <common/Constants.h>
 #include <lib/collections/BSPTree.h>
 #include <lib/system.h>
 #include <model/common/Camera.h>

@@ -1,4 +1,4 @@
-#include <common/constants.h>
+#include <common/Constants.h>
 #include <render/lib/UniformArray.h>
 #include <render/shaderprograms/MainSceneShaderProgram.h>
 

@@ -485,7 +485,7 @@
     <ClInclude Include="src\engine\vehicle\VehicleUpdater.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\common\constants.h">
+    <ClInclude Include="src\common\Constants.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\engine\vehicle\ForceLogic.h">
