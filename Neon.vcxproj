@@ -31,7 +31,7 @@
     <ClCompile Include="src\debug\DebugRenderer.cpp" />
     <ClCompile Include="src\debug\VehicleDebuger.cpp" />
     <ClCompile Include="src\engine\common\CameraSwitcher.cpp" />
-    <ClCompile Include="src\engine\vehicle\WheelSmokeUpdater.cpp" />
+    <ClCompile Include="src\engine\world\WheelSmokeUpdater.cpp" />
     <ClCompile Include="src\engine\world\VisibilityStateLogic.cpp" />
     <ClCompile Include="src\lib\DateTime.cpp" />
     <ClCompile Include="src\lib\Stopwatch.cpp" />
@@ -43,7 +43,7 @@
     <ClCompile Include="src\engine\world\WheelGroundContactLogic.cpp" />
     <ClCompile Include="src\model\vehicle\BodyCollisionData.cpp" />
     <ClCompile Include="src\model\world\MinMaxPointFinder.cpp" />
-    <ClCompile Include="src\model\world\Particles.cpp" />
+    <ClCompile Include="src\model\common\Particles.cpp" />
     <ClCompile Include="src\model\world\WorldObjectBuilder.cpp" />
     <ClCompile Include="src\model\world\WorldSegmentCollection.cpp" />
     <ClCompile Include="src\engine\world\GameObjectVisibilityUpdater.cpp" />
@@ -150,7 +150,7 @@
     <ClInclude Include="src\debug\DebugRenderer.h" />
     <ClInclude Include="src\debug\VehicleDebuger.h" />
     <ClInclude Include="src\engine\common\CameraSwitcher.h" />
-    <ClInclude Include="src\engine\vehicle\WheelSmokeUpdater.h" />
+    <ClInclude Include="src\engine\world\WheelSmokeUpdater.h" />
     <ClInclude Include="src\engine\world\VisibilityStateLogic.h" />
     <ClInclude Include="src\lib\collections\Span.h" />
     <ClInclude Include="src\lib\DateTime.h" />
@@ -164,7 +164,7 @@
     <ClInclude Include="src\engine\world\WheelGroundContactLogic.h" />
     <ClInclude Include="src\model\vehicle\BodyCollisionData.h" />
     <ClInclude Include="src\model\world\MinMaxPointFinder.h" />
-    <ClInclude Include="src\model\world\Particles.h" />
+    <ClInclude Include="src\model\common\Particles.h" />
     <ClInclude Include="src\model\world\WorldObjectBuilder.h" />
     <ClInclude Include="src\model\world\WorldSegmentCollection.h" />
     <ClInclude Include="src\engine\world\GameObjectVisibilityUpdater.h" />

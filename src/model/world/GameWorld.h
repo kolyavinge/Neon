@@ -4,9 +4,9 @@
 #include <lib/collections/BSPTree.h>
 #include <lib/system.h>
 #include <model/common/Camera.h>
+#include <model/common/Particles.h>
 #include <model/vehicle/Vehicle.h>
 #include <model/world/GameObjectVisibility.h>
-#include <model/world/Particles.h>
 #include <model/world/Track.h>
 #include <model/world/WorldSegment.h>
 

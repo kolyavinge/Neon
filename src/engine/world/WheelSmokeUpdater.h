@@ -2,9 +2,9 @@
 
 #include <lib/Random.h>
 #include <lib/system.h>
+#include <model/common/Particles.h>
 #include <model/vehicle/Vehicle.h>
 #include <model/vehicle/Wheel.h>
-#include <model/world/Particles.h>
 
 class WheelSmokeUpdater : public Object {
 

@@ -4,8 +4,8 @@
 #include <debug/VehicleDebuger.h>
 #include <engine/common/CameraSwitcher.h>
 #include <engine/vehicle/VehicleUpdater.h>
-#include <engine/vehicle/WheelSmokeUpdater.h>
 #include <engine/world/GameObjectVisibilityUpdater.h>
+#include <engine/world/WheelSmokeUpdater.h>
 #include <lib/di/Resolver.h>
 #include <lib/system.h>
 #include <model/world/GameWorld.h>

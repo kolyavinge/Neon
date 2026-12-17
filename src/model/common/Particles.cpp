@@ -1,4 +1,4 @@
-#include <model/world/Particles.h>
+#include <model/common/Particles.h>
 
 Particles::Particles() {
     _maxParticleLifetime = 0;

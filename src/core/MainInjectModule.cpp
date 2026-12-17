@@ -16,7 +16,6 @@
 #include <engine/vehicle/SteeringLogic.h>
 #include <engine/vehicle/VehicleUpdater.h>
 #include <engine/vehicle/WheelLogic.h>
-#include <engine/vehicle/WheelSmokeUpdater.h>
 #include <engine/world/BarrierCollisionLogic.h>
 #include <engine/world/GameObjectVisibilityUpdater.h>
 #include <engine/world/GameWorldInitializer.h>
@@ -25,6 +24,7 @@
 #include <engine/world/VehiclesCollisionLogic.h>
 #include <engine/world/VisibilityStateLogic.h>
 #include <engine/world/WheelGroundContactLogic.h>
+#include <engine/world/WheelSmokeUpdater.h>
 #include <engine/world/WorldSegmentTreeBuilder.h>
 #include <lib/Environment.h>
 #include <lib/FileSystem.h>
@@ -65,7 +65,6 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<SteeringLogic>(SteeringLogic::resolve);
     binder.bindSingleton<VehicleUpdater>(VehicleUpdater::resolve);
     binder.bindSingleton<WheelLogic>();
-    binder.bindSingleton<WheelSmokeUpdater>();
     binder.bindSingleton<BarrierCollisionLogic>();
     binder.bindSingleton<GameObjectVisibilityUpdater>(GameObjectVisibilityUpdater::resolve);
     binder.bindSingleton<GameWorldInitializer>(GameWorldInitializer::resolve);
@@ -74,6 +73,7 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<VehiclesCollisionLogic>();
     binder.bindSingleton<VisibilityStateLogic>();
     binder.bindSingleton<WheelGroundContactLogic>();
+    binder.bindSingleton<WheelSmokeUpdater>();
     binder.bindSingleton<WorldSegmentTreeBuilder>();
     binder.bindSingleton<Environment>();
     binder.bindSingleton<FileSystem>();

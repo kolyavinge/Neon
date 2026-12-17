@@ -369,10 +369,10 @@
     <ClCompile Include="src\engine\common\CameraSwitcher.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\engine\vehicle\WheelSmokeUpdater.cpp">
+    <ClCompile Include="src\engine\world\WheelSmokeUpdater.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\model\world\Particles.cpp">
+    <ClCompile Include="src\model\common\Particles.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -815,10 +815,10 @@
     <ClInclude Include="src\lib\DecrementCounter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\engine\vehicle\WheelSmokeUpdater.h">
+    <ClInclude Include="src\engine\world\WheelSmokeUpdater.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\model\world\Particles.h">
+    <ClInclude Include="src\model\common\Particles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

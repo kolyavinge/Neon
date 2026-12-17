@@ -1,5 +1,5 @@
 #include <common/Constants.h>
-#include <engine/vehicle/WheelSmokeUpdater.h>
+#include <engine/world/WheelSmokeUpdater.h>
 #include <lib/calc/Vector3.h>
 
 void WheelSmokeUpdater::update(Collection<Vehicle>& vehicles, output Particles& wheelSmokeParticles) {
