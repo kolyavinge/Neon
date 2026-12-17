@@ -1,3 +1,4 @@
+#include <common/Constants.h>
 #include <lib/calc/TransformMatrix4.h>
 #include <lib/calc/Vector3.h>
 #include <model/world/MinMaxPointFinder.h>
@@ -16,6 +17,13 @@ WorldObjectKindInfo::WorldObjectKindInfo(WorldObjectKind k, int cnt) {
 WorldSegment::WorldSegment() {
     _id = 0;
     _hasChildren = false;
+    _wheelSmokeParticles = nullptr;
+}
+
+WorldSegment::~WorldSegment() {
+    // TODO проверить что вызывается после обновления дерева сегментов
+    delete _wheelSmokeParticles;
+    _wheelSmokeParticles = nullptr;
 }
 
 int WorldSegment::getId() {
@@ -32,6 +40,13 @@ bool WorldSegment::hasChildren() {
 
 void WorldSegment::setHasChildren(bool value) {
     _hasChildren = value;
+}
+
+void WorldSegment::initParticles() {
+    Assert::isFalse(_hasChildren);
+    Assert::isTrue(_wheelSmokeParticles == nullptr);
+    _wheelSmokeParticles = new Particles();
+    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetime);
 }
 
 Collection<WorldPrimitive*>& WorldSegment::getGroundPrimitives() {
@@ -66,12 +81,20 @@ Collection<Light*>& WorldSegment::getLights() {
     return _lights;
 }
 
+Particles& WorldSegment::getWheelSmokeParticles() {
+    return *_wheelSmokeParticles;
+}
+
 Rect2d& WorldSegment::getBoundaryBox() {
     return _boundaryBox;
 }
 
 Vector3 WorldSegment::getCenter() {
     return _center;
+}
+
+Collection<WorldSegment*>& WorldSegment::getChildSegmentsWithParticles() {
+    return _childSegmentsWithParticles;
 }
 
 void WorldSegment::setGroundPrimitives(Collection<WorldPrimitive>& primitives) {
@@ -134,6 +157,14 @@ void WorldSegment::addOuterCorner(Line& outerCorner) {
 
 void WorldSegment::addLight(Light& light) {
     _lights.add(&light);
+}
+
+void WorldSegment::addChildSegmentWithParticles(WorldSegment& segment) {
+    _childSegmentsWithParticles.add(&segment);
+}
+
+void WorldSegment::addChildSegmentsWithParticles(Collection<WorldSegment*>& segments) {
+    _childSegmentsWithParticles.addRange(segments);
 }
 
 void WorldSegment::calculateBoundaryBox() {

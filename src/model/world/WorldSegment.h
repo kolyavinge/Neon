@@ -3,6 +3,7 @@
 #include <lib/calc/Vector3.h>
 #include <lib/system.h>
 #include <model/common/Light.h>
+#include <model/common/Particles.h>
 #include <model/common/common.h>
 #include <model/world/WorldObject.h>
 #include <model/world/WorldPrimitive.h>
@@ -29,15 +30,19 @@ class WorldSegment : public Object {
     Array<List<float>, WorldObjectKind::_count> _worldObjectModelMatrices;
     List<Line*> _outerCorners;
     List<Light*> _lights;
+    Particles* _wheelSmokeParticles;
+    List<WorldSegment*> _childSegmentsWithParticles;
     Rect2d _boundaryBox;
     Vector3 _center;
 
 public:
     WorldSegment();
+    ~WorldSegment();
     int getId();
     void setId(int id);
     bool hasChildren();
     void setHasChildren(bool value);
+    void initParticles();
     Collection<WorldPrimitive*>& getGroundPrimitives();
     Collection<WorldPrimitive*>& getBarrierPrimitives();
     Collection<WorldPrimitive*>& getGroundAndBarrierPrimitives();
@@ -46,8 +51,10 @@ public:
     List<float>& getWorldObjectModelMatricesFor(WorldObjectKind kind);
     Collection<Line*>& getOuterCorners();
     Collection<Light*>& getLights();
+    Particles& getWheelSmokeParticles();
     Rect2d& getBoundaryBox();
     Vector3 getCenter();
+    Collection<WorldSegment*>& getChildSegmentsWithParticles();
     void setGroundPrimitives(Collection<WorldPrimitive>& primitives);
     void setBarrierPrimitives(Collection<WorldPrimitive>& primitives);
     void setWorldObjects(Collection<WorldObject>& objects);
@@ -58,5 +65,7 @@ public:
     void addWorldObject(WorldObject& object);
     void addOuterCorner(Line& outerCorner);
     void addLight(Light& light);
+    void addChildSegmentWithParticles(WorldSegment& segment);
+    void addChildSegmentsWithParticles(Collection<WorldSegment*>& segments);
     void calculateBoundaryBox();
 };

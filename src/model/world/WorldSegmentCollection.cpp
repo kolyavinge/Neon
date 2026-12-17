@@ -13,3 +13,7 @@ WorldSegment& WorldSegmentCollection::getWorldSegmentForPoint(Vector3 point) {
 Collection<WorldPrimitive*>& WorldSegmentCollection::getGroundPrimitivesForSpring(Spring& spring) {
     return _segmentTree.findNodeDataByPoint(spring.getPosition()).getGroundPrimitives();
 }
+
+Collection<WorldSegment*>& WorldSegmentCollection::getSegmentsWithParticles() {
+    return _segmentTree.getRoot().data.getChildSegmentsWithParticles();
+}

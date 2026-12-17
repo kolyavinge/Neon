@@ -1,5 +1,6 @@
 #include <common/Constants.h>
 #include <engine/world/GameWorldUpdater.h>
+#include <model/world/WorldSegment.h>
 
 GameWorldUpdater::GameWorldUpdater(
     PlayerInputManager& playerInputManager,
@@ -19,10 +20,13 @@ GameWorldUpdater::GameWorldUpdater(
 void GameWorldUpdater::update(GameWorld& gameWorld) {
     const float dt = Constants::modelDeltaTimeSec;
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
-    _vehicleUpdater.updateVehicles(gameWorld.getAllVehicles(), dt);
-    _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), output gameWorld.getWheelSmokeParticles());
-    gameWorld.getWheelSmokeParticles().updateParticles(dt);
-    // TODO в будущем сделать цикл по всем камерам
+    _vehicleUpdater.update(gameWorld.getAllVehicles(), dt);
+    _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection());
+    Collection<WorldSegment*>& segmentsWithParticles = gameWorld.getSegmentCollection().getSegmentsWithParticles();
+    for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
+        segmentsWithParticles[i]->getWheelSmokeParticles().update(dt);
+    }
+    // TODO сделать цикл по камерам обоих игроков
     Camera& camera = gameWorld.getCamera();
     camera.update(gameWorld.getPlayerVehicle(), dt);
     _gameObjectVisibilityUpdater.updateVisibility(

@@ -15,4 +15,5 @@ public:
     WorldSegmentCollection(BSPTree<WorldSegment>& segmentTree);
     WorldSegment& getWorldSegmentForPoint(Vector3 point);
     Collection<WorldPrimitive*>& getGroundPrimitivesForSpring(Spring& spring);
+    Collection<WorldSegment*>& getSegmentsWithParticles();
 };

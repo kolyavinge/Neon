@@ -20,7 +20,7 @@ VehicleUpdater::VehicleUpdater(
     _vehiclesCollisionLogic(vehiclesCollisionLogic) {
 }
 
-void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
+void VehicleUpdater::update(Collection<Vehicle>& vehicles, float dt) {
     Array<bool, Constants::maxVehiclesCount> anyBarrierCollisions;
 
     for (int i = 0; i < vehicles.getCount(); i++) {

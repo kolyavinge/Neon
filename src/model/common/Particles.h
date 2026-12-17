@@ -15,10 +15,11 @@ class Particles : public Object {
 public:
     Particles();
     void init(int particlesCount, float maxParticleLifetime);
+    bool anyActiveParticles();
     int getFreeParticleIndex();
     void addOneActiveParticle();
-    void setLifetime(int particleIndex, float lifetime);
-    void setPosition(int particleIndex, Vector3 position);
-    void setVelocity(int particleIndex, Vector3 velocity);
-    void updateParticles(float dt);
+    void setParticleLifetime(int particleIndex, float lifetime);
+    void setParticlePosition(int particleIndex, Vector3 position);
+    void setParticleVelocity(int particleIndex, Vector3 velocity);
+    void update(float dt);
 };

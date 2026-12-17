@@ -15,6 +15,7 @@ void WorldSegmentTreeBuilder::build(Track& track, BSPTree<WorldSegment>& segment
     removeEmptySegments(segmentTree);
     setIdForAllSegments(segmentTree);
     joinLightsForSegments(segmentTree);
+    initParticlesForSegments(segmentTree);
 }
 
 void WorldSegmentTreeBuilder::initRoot(WorldSegment& rootSegment) {
@@ -160,11 +161,26 @@ void WorldSegmentTreeBuilder::joinLightsForSegments(BSPTree<WorldSegment>& segme
                 segmentTree.traverseFromRootToPoint(checkPoint, [&](WorldSegment& checkSegment) {
                     bool lightNotExists = !checkSegment.getLights().any([&](Light*& x) { return x->equals(light); });
                     if (lightNotExists) {
-                        // TODO может свет из другого сегмента класть в отдельный список, checkSegment.addJoinedLight(light) ?
                         checkSegment.addLight(light);
                     }
                 });
             }
         }
     }
+}
+
+void WorldSegmentTreeBuilder::initParticlesForSegments(BSPTree<WorldSegment>& segmentTree) {
+    auto searchRec = [&](BSPTreeNode<WorldSegment>* parent, BSPTreeNode<WorldSegment>& child, auto&& self) -> void {
+        if (child.isLeaf) {
+            child.data.initParticles();
+            parent->data.addChildSegmentWithParticles(child.data);
+        } else {
+            self(&child, *child.frontNode, self);
+            self(&child, *child.backNode, self);
+            if (parent != nullptr) {
+                parent->data.addChildSegmentsWithParticles(child.data.getChildSegmentsWithParticles());
+            }
+        }
+    };
+    searchRec(nullptr, segmentTree.getRoot(), searchRec);
 }

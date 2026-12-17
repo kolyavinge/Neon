@@ -46,5 +46,5 @@ public:
         BarrierCollisionLogic& barrierCollisionLogic,
         VehiclesCollisionLogic& vehiclesCollisionLogic);
 
-    void updateVehicles(Collection<Vehicle>& vehicles, float dt);
+    void update(Collection<Vehicle>& vehicles, float dt);
 };
