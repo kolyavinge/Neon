@@ -290,7 +290,7 @@ void Vehicle::calculateVelocitiesAfterCollisionToAnotherVehicle(Vector3 collisio
     _rigidBody.calculateVelocitiesAfterCollisionToAnotherBody(collisionPoint, collisionNormalToVehicle, anotherVehicle._rigidBody);
 }
 
-void Vehicle::calculateWheelSmokeRate() {
+void Vehicle::calculateWheelsSmokeRate() {
     float linearVelocity = getLinearVelocity().getLength();
     float brakeRatio = _drivingInputData.getBrakeRatio();
     for (int i = 0; i < Constants::wheelsCount; i++) {

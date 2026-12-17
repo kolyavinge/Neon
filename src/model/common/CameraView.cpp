@@ -67,7 +67,7 @@ void RearMainCameraView::update(Vehicle& vehicle) {
 
 void MainCloseCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
-    _position.subMultiplied(vehicle.getChassisFrontNormal(), 4.0f);
+    _position.subMultiplied(vehicle.getChassisFrontNormal(), 4.1f);
     _position.addMultiplied(Constants::upAxis, 1.5f);
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), Constants::upAxis);
     _lookDirection = vehicle.getChassisFrontNormal();

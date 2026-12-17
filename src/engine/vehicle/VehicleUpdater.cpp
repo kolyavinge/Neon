@@ -36,7 +36,6 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
         _wheelLogic.calculateWheelAngularVelocityByLinear(vehicle, dt);
         _wheelLogic.calculateWheelAngularVelocityWithoutGroundContact(vehicle, dt);
         _forceLogic.calculateAndApplyForces(vehicle, vehicles, dt);
-        vehicle.calculateWheelSmokeRate();
         vehicle.calculateBodyPosition();
         vehicle.calculatePositionForAllSprings();
         bool wheelsHaveNewGroundContacts = _wheelGroundContactLogic.resolveWheelGroundContacts(vehicle);
@@ -73,8 +72,7 @@ void VehicleUpdater::updateVehicles(Collection<Vehicle>& vehicles, float dt) {
             _wheelLogic.updateFrontAndOutsideNormals(vehicle);
             vehicle.calculateModelMatrixForAllWheels();
         }
-
-        // дополнительные штуки
+        vehicle.calculateWheelsSmokeRate();
         vehicle.updateLights(dt);
     }
 }

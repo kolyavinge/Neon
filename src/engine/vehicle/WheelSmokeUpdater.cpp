@@ -2,7 +2,7 @@
 #include <engine/vehicle/WheelSmokeUpdater.h>
 #include <lib/calc/Vector3.h>
 
-void WheelSmokeUpdater::update(Particles& wheelSmokeParticles, Collection<Vehicle>& vehicles) {
+void WheelSmokeUpdater::update(Collection<Vehicle>& vehicles, output Particles& wheelSmokeParticles) {
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
         for (int j = 0; j < Constants::wheelsCount; j++) {
@@ -10,13 +10,13 @@ void WheelSmokeUpdater::update(Particles& wheelSmokeParticles, Collection<Vehicl
             float smokeRate = wheel.getSmokeRate();
             if (smokeRate == 0.0f) continue;
             int particlesCount = (int)(smokeRate * Constants::wheelSmokeRateParticlesCount);
-            int generatedParticlesCount = generateNewParticles(wheelSmokeParticles, wheel, particlesCount);
+            int generatedParticlesCount = generateNewParticles(wheel, particlesCount, output wheelSmokeParticles);
             if (generatedParticlesCount == 0) return; // no free space for new particles
         }
     }
 }
 
-int WheelSmokeUpdater::generateNewParticles(Particles& wheelSmokeParticles, Wheel& wheel, int particlesCount) {
+int WheelSmokeUpdater::generateNewParticles(Wheel& wheel, int particlesCount, output Particles& wheelSmokeParticles) {
     int generatedParticlesCount = 0;
     while (generatedParticlesCount < particlesCount) {
         int particleIndex = wheelSmokeParticles.getFreeParticleIndex();

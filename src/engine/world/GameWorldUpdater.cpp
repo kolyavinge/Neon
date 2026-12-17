@@ -20,7 +20,7 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
     const float dt = Constants::modelDeltaTimeSec;
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
     _vehicleUpdater.updateVehicles(gameWorld.getAllVehicles(), dt);
-    _wheelSmokeUpdater.update(gameWorld.getWheelSmokeParticles(), gameWorld.getAllVehicles());
+    _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), output gameWorld.getWheelSmokeParticles());
     gameWorld.getWheelSmokeParticles().updateParticles(dt);
     // TODO в будущем сделать цикл по всем камерам
     Camera& camera = gameWorld.getCamera();

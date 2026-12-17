@@ -11,8 +11,8 @@ class WheelSmokeUpdater : public Object {
     Random _rand;
 
 public:
-    void update(Particles& wheelSmokeParticles, Collection<Vehicle>& vehicles);
+    void update(Collection<Vehicle>& vehicles, output Particles& wheelSmokeParticles);
 
 private:
-    int generateNewParticles(Particles& wheelSmokeParticles, Wheel& wheel, int particlesCount);
+    int generateNewParticles(Wheel& wheel, int particlesCount, output Particles& wheelSmokeParticles);
 };
