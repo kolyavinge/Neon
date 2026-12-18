@@ -5,25 +5,30 @@
 
 class Particles : public Object {
 
-    List<float> _particleLifetimes;
-    List<float> _particlePositions;
-    List<float> _particleVelocities;
-    float _maxParticleLifetime;
+    int _particlesCount;
+    // основные данные по каждой частице: [время жизни, позиция x, y, z], [...], [...]
+    // время жизни - нормализованное значение [0;1]
+    List<float> _particleData;
+    List<Vector3> _particleVelocities;
+    float _particleLifetimeSec;
     int _activeParticlesCount;
     int _firstActiveParticleIndex;
     int _lastActiveParticleIndex;
     int _nextFreeParticleIndex;
 
 public:
+    // кол-во элементов для каждой частицы в _particleData
+    inline static const int dataElementsCount = 4;
+
     Particles();
-    void init(int particlesCount, float maxParticleLifetime);
+    void init(int particlesCount, float maxParticleLifetimeSec);
     bool anyActiveParticles();
     int getFreeParticleIndex();
     void addOneActiveParticle();
-    float* getActiveLifetimesRangeFrom();
-    float* getActivePositionsRangeFrom();
+    float* getActiveParticlesDataRangeFrom();
     int getActiveParticlesRangeLength();
-    void setParticleLifetime(int particleIndex, float lifetime);
+    int getActiveParticlesDataRangeLength();
+    void setParticleAsAlive(int particleIndex);
     void setParticlePosition(int particleIndex, Vector3 position);
     void setParticleVelocity(int particleIndex, Vector3 velocity);
     void update(float dt);

@@ -31,9 +31,9 @@ public:
     inline static const float cameraViewSwitchTimeSec = 0.2f; // это значение должно быть меньше cameraRearViewMinDelaySec
     inline static const float cameraRearViewMinDelaySec = 0.5f;
     inline static const float cameraRearViewChangeMinVelocitySquared = 0.1f;
-    inline static const int maxWheelSmokeParticlesCount = 1000;
-    inline static const int wheelSmokeRateParticlesCount = 100;
-    inline static const float wheelSmokeParticleLifetime = 2.0f;
+    inline static const int maxWheelSmokeParticlesCount = 100000;
+    inline static const int wheelSmokeRateParticlesCount = 1000;
+    inline static const float wheelSmokeParticleLifetimeSec = 2.0f;
     inline static const int wheelsCount = 4;
     inline static const int oneAxleWheelsCount = 2;
     inline static const float lockedWheelSlipRatio = 1.0f;

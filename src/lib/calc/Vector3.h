@@ -7,6 +7,8 @@ class InvalidVectorLengthException : public Exception {};
 class Vector3 : public Object {
 
 public:
+    inline static const int verticesDimension = 3;
+
     float x, y, z;
 
     Vector3();

@@ -1,7 +1,8 @@
+#include <common/Constants.h>
 #include <lib/calc/Vector3.h>
+#include <model/common/Particles.h>
 #include <render/lib/UniformArray.h>
 #include <render/shaderprograms/ParticleShaderProgram.h>
-#include <common/Constants.h>
 
 ParticleShaderProgram::ParticleShaderProgram() {
     _viewMatrix = nullptr;
@@ -25,8 +26,8 @@ void ParticleShaderProgram::initAfterLink() {
     //}
     //_locations.lightsCount = getUniformLocation("lightsCount");
     _locations.isLightEnabled = getUniformLocation("isLightEnabled");
-    _locations.lifetimes = createStorageBuffer(1, Constants::maxWheelSmokeParticlesCount * sizeof(float));
-    _locations.positions = createStorageBuffer(2, Constants::maxWheelSmokeParticlesCount * sizeof(float) * 3);
+    _locations.particleSize = getUniformLocation("particleSize");
+    _locations.particlesData = createStorageBuffer(1, Constants::maxWheelSmokeParticlesCount * sizeof(float) * Particles::dataElementsCount);
 }
 
 void ParticleShaderProgram::setViewMatrix(TransformMatrix4& viewMatrix) {
@@ -48,10 +49,10 @@ void ParticleShaderProgram::enableLight(bool enable) {
     setBoolean(_locations.isLightEnabled, enable);
 }
 
-void ParticleShaderProgram::setParticleLifetimes(float* range, int itemsCount) {
-    setStorageBuffer(_locations.lifetimes, itemsCount * sizeof(float), range);
+void ParticleShaderProgram::setParticleSize(float particleSize) {
+    setFloat32(_locations.particleSize, particleSize);
 }
 
-void ParticleShaderProgram::setParticlePositions(float* range, int itemsCount) {
-    setStorageBuffer(_locations.positions, itemsCount * sizeof(float), range);
+void ParticleShaderProgram::setParticlesData(float* range, int itemsCount) {
+    setStorageBuffer(_locations.particlesData, (int)(itemsCount * sizeof(float)), range);
 }

@@ -93,6 +93,7 @@ VehicleData::VehicleData() {
     minSmokeRateSlipRatio = 2.0f;
     maxSmokeRateSlipRatio = 10.0f;
     smokeRateBlockedWheel = 0.8f;
+    minLinearVelocityForSmokeBlockedWheel = UnitConverter::kmhToMs(5.0f);
 
     /* spring */
     const float stiffnessMul = 1000.0f;

@@ -1,3 +1,4 @@
+#include <lib/calc/Vector3.h>
 #include <model/common/Particles.h>
 #include <render/lib/opengl.h>
 #include <render/main/ParticleRenderer.h>
@@ -39,17 +40,19 @@ void ParticleRenderer::renderSegmentParticles(
 
 void ParticleRenderer::renderParticles(
     ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility, WorldSegment& worldSegment, bool withDetails) {
-    Particles& wheelSmoke = worldSegment.getWheelSmokeParticles();
+    Particles& wheelSmokeParticles = worldSegment.getWheelSmokeParticles();
     //Particles& sparks = worldSegment.getSparksParticles();
-    if (!wheelSmoke.anyActiveParticles() /* && !sparks.anyActiveParticles() */) return;
+    if (!wheelSmokeParticles.anyActiveParticles() /* && !sparks.anyActiveParticles() */) return;
     if (withDetails) {
         //shader.addLights(objectVisibility.getLightsForSegment(worldSegment));
     }
-    if (wheelSmoke.anyActiveParticles()) {
-        int rangeLength = wheelSmoke.getActiveParticlesRangeLength();
-        shader.setParticleLifetimes(wheelSmoke.getActiveLifetimesRangeFrom(), rangeLength);
-        shader.setParticlePositions(wheelSmoke.getActivePositionsRangeFrom(), 3 * rangeLength);
-        _vaoRenderer.renderScreenQuadInstances(rangeLength);
+    if (wheelSmokeParticles.anyActiveParticles()) {
+        shader.setParticleSize(0.01f);
+        int dataRangeLength = wheelSmokeParticles.getActiveParticlesDataRangeLength();
+        shader.setParticlesData(wheelSmokeParticles.getActiveParticlesDataRangeFrom(), dataRangeLength);
+        int rangeLength = wheelSmokeParticles.getActiveParticlesRangeLength();
+        // 24 - кол-во вершин circleVertices в particle.vert
+        _vaoRenderer.renderTrianglesInstances(24, rangeLength);
     }
     //if (sparks.anyActiveParticles() && withDetails) {
     //}

@@ -15,7 +15,7 @@ uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
 
 uniform bool enableInstances;
-layout (std430, binding = 0) readonly buffer InstanceBuffer {
+layout (std430, binding = 0) readonly buffer modelMatricesBuffer {
     mat4 modelMatrices[];
 };
 

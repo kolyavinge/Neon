@@ -20,3 +20,7 @@ float UnitConverter::angularVelocityToRpm(float angularVelocity) {
 float UnitConverter::msToKmh(float ms) {
     return ms * 3.6f;
 }
+
+float UnitConverter::kmhToMs(float kmh) {
+    return kmh / 3.6f;
+}

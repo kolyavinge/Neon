@@ -18,8 +18,8 @@ class ParticleShaderProgram : public ShaderProgram {
         //GLint lightsMaxDistance[maxLightsCount];
         //GLint lightsCount;
         GLint isLightEnabled;
-        GLuint lifetimes;
-        GLuint positions;
+        GLint particleSize;
+        GLuint particlesData;
     } _locations = {};
 
     TransformMatrix4* _viewMatrix;
@@ -30,8 +30,8 @@ public:
     void setProjectionMatrix(TransformMatrix4& projectionMatrix);
     void setGlobalLight(Light& globalLight);
     void enableLight(bool enable);
-    void setParticleLifetimes(float* range, int itemsCount);
-    void setParticlePositions(float* range, int itemsCount);
+    void setParticleSize(float particleSize);
+    void setParticlesData(float* range, int itemsCount);
 
 protected:
     void initAfterLink() override;

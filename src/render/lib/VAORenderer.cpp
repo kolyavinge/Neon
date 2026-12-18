@@ -1,11 +1,17 @@
 #include <render/lib/VAORenderer.h>
 #include <render/lib/opengl.h>
 
+VAORenderer::VAORenderer() {
+    _emptyVAOId = 0;
+}
+
 void VAORenderer::init() {
     initScreenQuad();
 }
 
 void VAORenderer::initScreenQuad() {
+    glGenVertexArrays(1, &_emptyVAOId);
+
     GLuint vaoId;
     glGenVertexArrays(1, &vaoId);
     glBindVertexArray(vaoId);
@@ -56,6 +62,8 @@ void VAORenderer::renderScreenQuad() {
     render(_screenQuad);
 }
 
-void VAORenderer::renderScreenQuadInstances(int instancesCount) {
-    renderInstances(_screenQuad, instancesCount);
+void VAORenderer::renderTrianglesInstances(int elementsCount, int instancesCount) {
+    glBindVertexArray(_emptyVAOId);
+    glDrawArraysInstanced(GL_TRIANGLES, 0, elementsCount, instancesCount);
+    glBindVertexArray(0);
 }

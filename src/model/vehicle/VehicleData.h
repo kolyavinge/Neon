@@ -86,6 +86,7 @@ public:
     float minSmokeRateSlipRatio;
     float maxSmokeRateSlipRatio;
     float smokeRateBlockedWheel;
+    float minLinearVelocityForSmokeBlockedWheel;
 
     /* spring */
     float frontSpringStiffness;

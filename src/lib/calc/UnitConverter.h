@@ -13,4 +13,5 @@ public:
     static float rpmToAngularVelocity(float rpm);
     static float angularVelocityToRpm(float angularVelocity);
     static float msToKmh(float ms);
+    static float kmhToMs(float kmh);
 };

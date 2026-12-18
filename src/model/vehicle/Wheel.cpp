@@ -242,11 +242,11 @@ void Wheel::calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, f
 void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
     _smokeRate = 0.0f;
     if (!_hasGroundContact) return;
-    if (isSpinning()) {
+    if (isSpinning() && _angularVelocity > 2.0f * Math::pi) {
         const float min = _data.minSmokeRateSlipRatio;
         const float max = _data.maxSmokeRateSlipRatio;
         _smokeRate = Numeric::clamp((_slipRatio.value - min) / (max - min), 0.0f, 1.0f);
-    } else if (brakeRatio > 0.0f && !Numeric::floatEquals(vehicleLinearVelocity, 0.0f, Constants::linearVelocityEps)) {
+    } else if (brakeRatio > 0.0f && Math::abs(vehicleLinearVelocity) > _data.minLinearVelocityForSmokeBlockedWheel) {
         _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
     }
 }

@@ -124,7 +124,7 @@ float RenderModel3dCollection::getWheelRadius(Model3d& wheelModel) {
     float wheelRadius = 0.0f;
     for (int meshIndex = 0; meshIndex < wheelModel.getMeshesCount(); meshIndex++) {
         Mesh& mesh = wheelModel.getMesh(meshIndex);
-        for (int vertexIndex = 2; vertexIndex < mesh.vertices.getCount(); vertexIndex += 3) {
+        for (int vertexIndex = 2; vertexIndex < mesh.vertices.getCount(); vertexIndex += Mesh::verticesDimension) {
             float z = mesh.vertices[vertexIndex];
             if (wheelRadius < z) wheelRadius = z;
         }

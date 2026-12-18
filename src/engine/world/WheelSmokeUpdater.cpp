@@ -27,13 +27,13 @@ int WheelSmokeUpdater::generateNewParticles(Wheel& wheel, int particlesCount, Wo
         if (particleIndex == -1) return generatedParticlesCount;
         Vector3 position = wheel.getGroundContactPoint();
         position.subMultiplied(wheel.getFrontNormal(), _rand.getFloat(0.0f, 0.1f));
-        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.3f, 0.3f));
+        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.1f, 0.1f));
         position.addMultiplied(wheel.getGroundPrimitive()->getFrontNormal(), _rand.getFloat(0.0f, 0.1f));
         Vector3 velocity = wheel.getGroundPrimitive()->getFrontNormal();
         velocity.sub(wheel.getFrontNormal());
         velocity.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.05f, 0.05f));
-        velocity.setLength(0.1f);
-        particles.setParticleLifetime(particleIndex, 1.0f);
+        velocity.setLength(_rand.getFloat(1.0f, 2.0f));
+        particles.setParticleAsAlive(particleIndex);
         particles.setParticlePosition(particleIndex, position);
         particles.setParticleVelocity(particleIndex, velocity);
         particles.addOneActiveParticle();

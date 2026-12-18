@@ -1,39 +1,40 @@
 #version 460 core
 
-layout (location = 0) in vec3 in_Position;
-
-out vec3 PositionView;
-out vec3 NormalView;
 out float Lifetime;
 
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
+uniform float particleSize;
 
-layout (std430, binding = 1) readonly buffer lifetimesBuffer {
-    float lifetimes[];
+const int dataElementsCount = 4;
+layout (std430, binding = 1) readonly buffer particlesDataBuffer {
+    float particlesData[];
 };
 
-layout (std430, binding = 2) readonly buffer positionsBuffer {
-    vec3 positions[];
-};
+const float cos45 = 0.70710678118;
+const vec3 circleVertices[] = vec3[24]
+(
+    vec3(0.0, 0.0, 0.0), vec3(   0.0,    1.0, 0.0), vec3(-cos45,  cos45, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3(-cos45,  cos45, 0.0), vec3(  -1.0,    0.0, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3(  -1.0,    0.0, 0.0), vec3(-cos45, -cos45, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3(-cos45, -cos45, 0.0), vec3(   0.0,   -1.0, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3(   0.0,   -1.0, 0.0), vec3( cos45, -cos45, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3( cos45, -cos45, 0.0), vec3(   1.0,    0.0, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3(   1.0,    0.0, 0.0), vec3( cos45,  cos45, 0.0),
+    vec3(0.0, 0.0, 0.0), vec3( cos45,  cos45, 0.0), vec3(   0.0,    1.0, 0.0)
+);
 
 void main() {
-    vec3 p = positions[gl_InstanceID];
-    mat4 translate = mat4(1.0, 0.0, 0.0, 0.0,
-                          0.0, 1.0, 0.0, 0.0,
-                          0.0, 0.0, 1.0, 0.0,
-                          p.x, p.y, p.z, 1.0);
-    float s = 0.02;
-    mat4 scale = mat4(  s, 0.0, 0.0, 0.0,
-                      0.0,   s, 0.0, 0.0,
-                      0.0, 0.0,   s, 0.0,
-                      0.0, 0.0, 0.0, 1.0);
-    mat4 model = translate * scale;
-    mat4 modelViewMatrix = viewMatrix * model;
-    mat4 modelViewProjectionMatrix = projectionMatrix * viewMatrix * model;
-    mat3 normalMatrix = mat3(modelViewMatrix);
-    PositionView = vec3(modelViewMatrix * vec4(in_Position, 1.0));
-    NormalView = normalize(normalMatrix * vec3(0.0, 0.0, -1.0));
-    Lifetime = lifetimes[gl_InstanceID];
-    gl_Position = modelViewProjectionMatrix * vec4(in_Position, 1.0);
+    Lifetime = particlesData[gl_InstanceID * dataElementsCount];
+    if (Lifetime == 0.0) return;
+    mat3 normalMatrix = mat3(viewMatrix);
+    vec4 position = vec4(
+        particlesData[gl_InstanceID * dataElementsCount + 1],
+        particlesData[gl_InstanceID * dataElementsCount + 2],
+        particlesData[gl_InstanceID * dataElementsCount + 3],
+        1.0);
+    vec3 positionView = (viewMatrix * position).xyz + circleVertices[gl_VertexID] * particleSize;
+    vec3 normalView = normalize(normalMatrix * vec3(0.0, 0.0, -1.0));
+    // свет применяем тут
+    gl_Position = projectionMatrix * vec4(positionView, 1.0);
 }

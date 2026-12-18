@@ -38,8 +38,8 @@ void Model3dLoader::loadMeshes(const aiScene& aiScene, output Model3d& model3d) 
         aiColor4D diffuseColor;
         Mesh& mesh = model3d.createNewMesh();
         mesh.name = String(aiMesh.mName.C_Str());
-        mesh.vertices.prepareEnoughCapacity(3 * (int)aiMesh.mNumVertices);
-        mesh.normals.prepareEnoughCapacity(3 * (int)aiMesh.mNumVertices);
+        mesh.vertices.prepareEnoughCapacity(Mesh::verticesDimension * (int)aiMesh.mNumVertices);
+        mesh.normals.prepareEnoughCapacity(Mesh::verticesDimension * (int)aiMesh.mNumVertices);
         bool loadTexture = false, loadColor = false;
         // текстура приоритетнее чем цвет
         if (model3d.getTexturesCount() > 0) {
@@ -67,7 +67,7 @@ void Model3dLoader::loadMeshes(const aiScene& aiScene, output Model3d& model3d) 
                 mesh.colors.add(diffuseColor.a);
             }
         }
-        mesh.faces.prepareEnoughCapacity(3 * (int)aiMesh.mNumFaces);
+        mesh.faces.prepareEnoughCapacity(Mesh::verticesDimension * (int)aiMesh.mNumFaces);
         for (int aiFaceIndex = 0; aiFaceIndex < (int)aiMesh.mNumFaces; aiFaceIndex++) {
             aiFace& face = aiMesh.mFaces[aiFaceIndex];
             if (face.mNumIndices == 3) {

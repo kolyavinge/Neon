@@ -46,7 +46,7 @@ void WorldSegment::initParticles() {
     Assert::isFalse(_hasChildren);
     Assert::isTrue(_wheelSmokeParticles == nullptr);
     _wheelSmokeParticles = new Particles();
-    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetime);
+    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetimeSec);
 }
 
 Collection<WorldPrimitive*>& WorldSegment::getGroundPrimitives() {
