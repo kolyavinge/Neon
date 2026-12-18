@@ -55,3 +55,7 @@ void VAORenderer::renderInstances(VAO& vao, int instancesCount) {
 void VAORenderer::renderScreenQuad() {
     render(_screenQuad);
 }
+
+void VAORenderer::renderScreenQuadInstances(int instancesCount) {
+    renderInstances(_screenQuad, instancesCount);
+}

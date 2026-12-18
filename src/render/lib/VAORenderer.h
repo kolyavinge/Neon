@@ -12,6 +12,7 @@ public:
     void render(VAO& vao);
     void renderInstances(VAO& vao, int instancesCount);
     void renderScreenQuad();
+    void renderScreenQuadInstances(int instancesCount);
 
 private:
     void initScreenQuad();
