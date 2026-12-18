@@ -42,6 +42,7 @@
 #include <render/lib/VAORenderer.h>
 #include <render/main/BackgroundRenderer.h>
 #include <render/main/MainSceneRenderer.h>
+#include <render/main/ParticleRenderer.h>
 #include <render/main/VehicleRenderer.h>
 #include <render/main/WorldSegmentRenderer.h>
 #include <render/ui/RaceScreenRenderer.h>
@@ -91,6 +92,7 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<VAORenderer>();
     binder.bindSingleton<BackgroundRenderer>(BackgroundRenderer::resolve);
     binder.bindSingleton<MainSceneRenderer>(MainSceneRenderer::resolve);
+    binder.bindSingleton<ParticleRenderer>(ParticleRenderer::resolve);
     binder.bindSingleton<VehicleRenderer>(VehicleRenderer::resolve);
     binder.bindSingleton<WorldSegmentRenderer>(WorldSegmentRenderer::resolve);
     binder.bindSingleton<RaceScreenRenderer>(RaceScreenRenderer::resolve);

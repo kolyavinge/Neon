@@ -11,17 +11,21 @@
 #include <render/common/ShaderProgramCollection.h>
 #include <render/lib/FrameStopwatch.h>
 #include <render/main/BackgroundRenderer.h>
+#include <render/main/ParticleRenderer.h>
 #include <render/main/VehicleRenderer.h>
 #include <render/main/WorldSegmentRenderer.h>
 #include <render/shaderprograms/MainSceneShaderProgram.h>
+#include <render/shaderprograms/ParticleShaderProgram.h>
 
 class MainSceneRenderer : public Object {
 
     WorldSegmentRenderer& _worldSegmentRenderer;
     VehicleRenderer& _vehicleRenderer;
+    ParticleRenderer& _particleRenderer;
     BackgroundRenderer& _backgroundRenderer;
     DebugRenderer& _debugRenderer;
     MainSceneShaderProgram& _mainSceneShader;
+    ParticleShaderProgram& _particleShader;
     RenderDebuger& _renderDebuger;
     FrameStopwatch _frameStopwatch;
 
@@ -30,6 +34,7 @@ public:
         return new MainSceneRenderer(
             resolver.resolve<WorldSegmentRenderer>(),
             resolver.resolve<VehicleRenderer>(),
+            resolver.resolve<ParticleRenderer>(),
             resolver.resolve<BackgroundRenderer>(),
             resolver.resolve<DebugRenderer>(),
             resolver.resolve<ShaderProgramCollection>(),
@@ -39,6 +44,7 @@ public:
     MainSceneRenderer(
         WorldSegmentRenderer& worldSegmentRenderer,
         VehicleRenderer& vehicleRenderer,
+        ParticleRenderer& particleRenderer,
         BackgroundRenderer& backgroundRenderer,
         DebugRenderer& debugRenderer,
         ShaderProgramCollection& shaderProgramCollection,

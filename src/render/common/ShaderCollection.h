@@ -17,6 +17,8 @@ public:
     Shader mainSceneVertex;
     Shader mainSceneFragment;
     Shader mainSceneBackgroundFragment;
+    Shader particleVertex;
+    Shader particleFragment;
 
     static ShaderCollection* resolve(Resolver& resolver) {
         return new ShaderCollection(

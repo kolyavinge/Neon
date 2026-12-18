@@ -11,6 +11,7 @@
 #include <render/lib/VAORenderer.h>
 #include <render/shaderprograms/MainSceneShaderProgram.h>
 
+// TODO переименовать в WorldObjectsRenderer ?
 class WorldSegmentRenderer : public Object {
 
     Model3dConverter& _model3dConverter;

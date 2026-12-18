@@ -5,6 +5,7 @@
 #include <render/common/ShaderCollection.h>
 #include <render/shaderprograms/MainSceneBackgroundShaderProgram.h>
 #include <render/shaderprograms/MainSceneShaderProgram.h>
+#include <render/shaderprograms/ParticleShaderProgram.h>
 
 class ShaderProgramCollection : public Object {
 
@@ -13,6 +14,7 @@ class ShaderProgramCollection : public Object {
 public:
     MainSceneShaderProgram mainScene;
     MainSceneBackgroundShaderProgram mainSceneBackground;
+    ParticleShaderProgram particle;
 
     static ShaderProgramCollection* resolve(Resolver& resolver) {
         return new ShaderProgramCollection(

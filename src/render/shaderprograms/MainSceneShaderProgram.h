@@ -37,7 +37,6 @@ class MainSceneShaderProgram : public ShaderProgram {
     } _locations = {};
 
     TransformMatrix4* _viewMatrix;
-    int _lightIndex;
 
 public:
     MainSceneShaderProgram();
@@ -50,9 +49,6 @@ public:
     void useTexture(bool useTexture);
     void setMaterial(Material& material);
     void setGlobalLight(Light& globalLight);
-    void beginAddLights();
-    void addLight(Light& light);
-    void endAddLights();
     void addLights(Collection<Light*>& lights);
     void enableLight(bool enable);
     void enableSpecular(bool enable);

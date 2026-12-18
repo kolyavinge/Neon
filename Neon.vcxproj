@@ -132,8 +132,10 @@
     <ClCompile Include="src\render\lib\VAORenderer.cpp" />
     <ClCompile Include="src\render\main\BackgroundRenderer.cpp" />
     <ClCompile Include="src\render\main\MainSceneRenderer.cpp" />
+    <ClCompile Include="src\render\main\ParticleRenderer.cpp" />
     <ClCompile Include="src\render\shaderprograms\MainSceneBackgroundShaderProgram.cpp" />
     <ClCompile Include="src\render\shaderprograms\MainSceneShaderProgram.cpp" />
+    <ClCompile Include="src\render\shaderprograms\ParticleShaderProgram.cpp" />
     <ClCompile Include="src\render\ui\RaceScreenRenderer.cpp" />
     <ClCompile Include="src\render\main\VehicleRenderer.cpp" />
     <ClCompile Include="src\render\main\WorldSegmentRenderer.cpp" />
@@ -230,8 +232,10 @@
     <ClInclude Include="src\render\lib\TextureLoader.h" />
     <ClInclude Include="src\render\main\BackgroundRenderer.h" />
     <ClInclude Include="src\render\main\MainSceneRenderer.h" />
+    <ClInclude Include="src\render\main\ParticleRenderer.h" />
     <ClInclude Include="src\render\shaderprograms\MainSceneBackgroundShaderProgram.h" />
     <ClInclude Include="src\render\shaderprograms\MainSceneShaderProgram.h" />
+    <ClInclude Include="src\render\shaderprograms\ParticleShaderProgram.h" />
     <ClInclude Include="src\render\ui\RaceScreenRenderer.h" />
     <ClInclude Include="src\render\ui\ScreenRenderer.h" />
     <ClInclude Include="src\render\main\VehicleRenderer.h" />
@@ -297,6 +301,8 @@
     <None Include="src\render\shaders\mainScene.frag" />
     <None Include="src\render\shaders\mainScene.vert" />
     <None Include="src\render\shaders\mainSceneBackground.frag" />
+    <None Include="src\render\shaders\particle.frag" />
+    <None Include="src\render\shaders\particle.vert" />
     <None Include="src\render\shaders\simple.vert" />
   </ItemGroup>
   <ItemGroup>

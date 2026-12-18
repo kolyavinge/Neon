@@ -4,7 +4,6 @@
 
 MainSceneShaderProgram::MainSceneShaderProgram() {
     _viewMatrix = nullptr;
-    _lightIndex = 0;
 }
 
 void MainSceneShaderProgram::initAfterLink() {
@@ -82,32 +81,19 @@ void MainSceneShaderProgram::setGlobalLight(Light& globalLight) {
     setVector3(_locations.globalLightColor, globalLight.getColor());
 }
 
-void MainSceneShaderProgram::beginAddLights() {
-    _lightIndex = 0;
-}
-
-void MainSceneShaderProgram::addLight(Light& light) {
-    Vector3 lightPositionView = _viewMatrix->mulPoint(light.getPosition());
-    Vector3 lightDirectionView = _viewMatrix->mulVector(light.getDirection());
-    setVector3(_locations.lightsPositionView[_lightIndex], lightPositionView);
-    setVector3(_locations.lightsDirectionView[_lightIndex], lightDirectionView);
-    setVector3(_locations.lightsColor[_lightIndex], light.getColor());
-    setFloat32(_locations.lightsMaxDistance[_lightIndex], light.getMaxDistance());
-    setFloat32(_locations.lightsIsSpecularEnabled[_lightIndex], light.isSpecularEnabled());
-    _lightIndex++;
-}
-
-void MainSceneShaderProgram::endAddLights() {
-    Assert::isTrue(_lightIndex < maxLightsCount);
-    setInt32(_locations.lightsCount, _lightIndex);
-}
-
 void MainSceneShaderProgram::addLights(Collection<Light*>& lights) {
-    beginAddLights();
+    Assert::isTrue(lights.getCount() < maxLightsCount);
     for (int i = 0; i < lights.getCount(); i++) {
-        addLight(*lights[i]);
+        Light& light = *lights[i];
+        Vector3 lightPositionView = _viewMatrix->mulPoint(light.getPosition());
+        Vector3 lightDirectionView = _viewMatrix->mulVector(light.getDirection());
+        setVector3(_locations.lightsPositionView[i], lightPositionView);
+        setVector3(_locations.lightsDirectionView[i], lightDirectionView);
+        setVector3(_locations.lightsColor[i], light.getColor());
+        setFloat32(_locations.lightsMaxDistance[i], light.getMaxDistance());
+        setFloat32(_locations.lightsIsSpecularEnabled[i], light.isSpecularEnabled());
     }
-    endAddLights();
+    setInt32(_locations.lightsCount, lights.getCount());
 }
 
 void MainSceneShaderProgram::enableLight(bool enable) {

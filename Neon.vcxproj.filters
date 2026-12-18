@@ -375,6 +375,12 @@
     <ClCompile Include="src\model\common\Particles.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\main\ParticleRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\shaderprograms\ParticleShaderProgram.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\lib\Object.h">
@@ -821,6 +827,12 @@
     <ClInclude Include="src\model\common\Particles.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\render\main\ParticleRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\shaderprograms\ParticleShaderProgram.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\common\Resource.rc">
@@ -833,5 +845,7 @@
     <None Include="src\render\shaders\mainScene.vert" />
     <None Include="src\render\shaders\mainSceneBackground.frag" />
     <None Include="src\render\shaders\simple.vert" />
+    <None Include="src\render\shaders\particle.frag" />
+    <None Include="src\render\shaders\particle.vert" />
   </ItemGroup>
 </Project>

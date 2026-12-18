@@ -19,4 +19,9 @@ void ShaderProgramCollection::initAllPrograms() {
     shaders.add(&_shaderCollection.simpleVertex);
     shaders.add(&_shaderCollection.mainSceneBackgroundFragment);
     mainSceneBackground.init(shaders);
+
+    shaders.clear();
+    shaders.add(&_shaderCollection.particleVertex);
+    shaders.add(&_shaderCollection.particleFragment);
+    particle.init(shaders);
 }
