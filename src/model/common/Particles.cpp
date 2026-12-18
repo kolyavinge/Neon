@@ -3,6 +3,8 @@
 Particles::Particles() {
     _maxParticleLifetime = 0;
     _activeParticlesCount = 0;
+    _firstActiveParticleIndex = -1;
+    _lastActiveParticleIndex = -1;
     _nextFreeParticleIndex = 0;
 }
 
@@ -53,6 +55,18 @@ void Particles::addOneActiveParticle() {
     _activeParticlesCount++;
 }
 
+float* Particles::getActiveLifetimesRangeFrom() {
+    return &_particleLifetimes[_firstActiveParticleIndex];
+}
+
+float* Particles::getActivePositionsRangeFrom() {
+    return &_particlePositions[3 * _firstActiveParticleIndex];
+}
+
+int Particles::getActiveParticlesRangeLength() {
+    return _lastActiveParticleIndex - _firstActiveParticleIndex + 1;
+}
+
 void Particles::setParticleLifetime(int particleIndex, float lifetime) {
     _particleLifetimes[particleIndex] = lifetime;
 }
@@ -73,6 +87,7 @@ void Particles::setParticleVelocity(int particleIndex, Vector3 velocity) {
 
 void Particles::update(float dt) {
     if (_activeParticlesCount == 0) return;
+
     for (int particleIndex = 0; particleIndex < _particleLifetimes.getCount(); particleIndex++) {
         if (_particleLifetimes[particleIndex] == 0.0f) continue;
         _particleLifetimes[particleIndex] -= dt / _maxParticleLifetime;
@@ -85,5 +100,21 @@ void Particles::update(float dt) {
         _particlePositions[positionIndex + 0] += _particleVelocities[positionIndex + 0]; // x
         _particlePositions[positionIndex + 1] += _particleVelocities[positionIndex + 1]; // y
         _particlePositions[positionIndex + 2] += _particleVelocities[positionIndex + 2]; // z
+    }
+
+    _firstActiveParticleIndex = -1;
+    for (int particleIndex = 0; particleIndex < _particleLifetimes.getCount(); particleIndex++) {
+        if (_particleLifetimes[particleIndex] > 0.0f) {
+            _firstActiveParticleIndex = particleIndex;
+            break;
+        }
+    }
+
+    _lastActiveParticleIndex = -1;
+    for (int particleIndex = _particleLifetimes.getCount() - 1; particleIndex >= 0; particleIndex--) {
+        if (_particleLifetimes[particleIndex] > 0.0f) {
+            _lastActiveParticleIndex = particleIndex;
+            break;
+        }
     }
 }
