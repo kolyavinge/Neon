@@ -16,8 +16,10 @@ BackgroundRenderer::BackgroundRenderer(
 }
 
 void BackgroundRenderer::render() {
+    glDepthMask(GL_FALSE);
     _shader.use();
     _shader.setBackgroundColor(_backgroundColor);
     _vaoRenderer.renderScreenQuad();
     _shader.unuse();
+    glDepthMask(GL_TRUE);
 }

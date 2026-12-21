@@ -12,6 +12,7 @@ CameraSwitcher::CameraSwitcher() {
     _isRearViewRequestedByPlayer = false;
     _isRearViewRequestedByReverseGear = false;
     _frontViews[(int)CameraViews::main] = new MainCameraView();
+    //_frontViews[(int)CameraViews::main] = new RightSideCameraView();
     _frontViews[(int)CameraViews::mainClose] = new MainCloseCameraView();
     _frontViews[(int)CameraViews::bonnet] = new BonnetCameraView();
     _frontViews[(int)CameraViews::ground] = new GroundCameraView();

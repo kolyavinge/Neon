@@ -29,8 +29,9 @@ public:
     inline static const int dataElementsCount = 4;
 
     Particles();
-    void init(int particlesCount, float maxParticleLifetimeSec);
+    void init(int particlesCount, float particleLifetimeSec);
     int getTotalCount();
+    float getParticlesLifetimeSec();
     bool anyActiveParticles();
     int findFreeParticleIndex();
     void addOneActiveParticle();

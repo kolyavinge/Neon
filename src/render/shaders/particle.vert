@@ -1,6 +1,8 @@
 #version 460 core
 
 out float Lifetime;
+out vec3 CenterPositionView;
+out vec3 PositionView;
 
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
@@ -33,8 +35,9 @@ void main() {
         particlesData[gl_InstanceID * dataElementsCount + 2],
         particlesData[gl_InstanceID * dataElementsCount + 3],
         1.0);
-    vec3 positionView = (viewMatrix * position).xyz + circleVertices[gl_VertexID] * particleSize;
-    vec3 normalView = normalize(normalMatrix * vec3(0.0, 0.0, -1.0));
+    CenterPositionView = (viewMatrix * position).xyz;
+    PositionView = CenterPositionView + circleVertices[gl_VertexID] * particleSize;
+    //vec3 normalView = normalize(normalMatrix * vec3(0.0, 0.0, -1.0));
     // свет применяем тут
-    gl_Position = projectionMatrix * vec4(positionView, 1.0);
+    gl_Position = projectionMatrix * vec4(PositionView, 1.0);
 }

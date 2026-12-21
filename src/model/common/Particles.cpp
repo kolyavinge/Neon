@@ -26,6 +26,10 @@ int Particles::getTotalCount() {
     return _particlesCount;
 }
 
+float Particles::getParticlesLifetimeSec() {
+    return _particleLifetimeSec;
+}
+
 bool Particles::anyActiveParticles() {
     return _activeParticlesCount > 0;
 }

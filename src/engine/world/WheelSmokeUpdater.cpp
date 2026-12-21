@@ -31,13 +31,14 @@ int WheelSmokeUpdater::generateNewParticlesForWheel(Wheel& wheel, int particlesC
         int particleIndex = particles.findFreeParticleIndex();
         if (particleIndex == -1) return generatedParticlesCount;
         Vector3 position = wheel.getGroundContactPoint();
+        position.addMultiplied(wheel.getOutsideNormal(), 0.1f); // TODO убрать после правок в WheelGroundContactLogic
         position.subMultiplied(wheel.getFrontNormal(), _rand.getFloat(0.0f, 0.1f));
-        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.05f, 0.05f));
+        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.1f, 0.1f));
         position.addMultiplied(wheel.getGroundPrimitive()->getFrontNormal(), _rand.getFloat(0.0f, 0.05f));
         Vector3 velocity = wheel.getGroundPrimitive()->getFrontNormal();
         velocity.sub(wheel.getFrontNormal());
         velocity.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.05f, 0.05f));
-        velocity.setLength(5.0f + _rand.getFloat(0.0f, 1.0f));
+        velocity.setLength(1.0f);
         particles.setParticleAsAlive(particleIndex);
         particles.setParticlePosition(particleIndex, position);
         particles.setParticleVelocity(particleIndex, velocity);
@@ -60,10 +61,11 @@ void WheelSmokeUpdater::updateParticleVelocities(WorldSegmentCollection& segment
     for (int segmentIndex = 0; segmentIndex < segmentsWithParticles.getCount(); segmentIndex++) {
         Particles& particles = segmentsWithParticles[segmentIndex]->getWheelSmokeParticles();
         particles.forEachActiveParticle([&](int particleIndex) {
+            float lifetime = particles.getParticleLifetime(particleIndex);
             ParticleAdditionalData& data = particles.getParticleAdditionalData(particleIndex);
             Vector3 velocity = particles.getParticleVelocity(particleIndex);
-            velocity = Math::rotatePoint(velocity, 1.0f * dt, data.pivotAxis, Constants::axisOrigin);
-            velocity.mul(0.9f);
+            velocity = Math::rotatePoint(velocity, 10.0f * dt, data.pivotAxis, Constants::axisOrigin);
+            velocity = Math::lerp(velocity, Vector3(0.0f, 0.0f, 0.5f), lifetime);
             particles.setParticleVelocity(particleIndex, velocity);
         });
     }
