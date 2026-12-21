@@ -2,6 +2,7 @@
 
 #include <lib/Random.h>
 #include <lib/system.h>
+#include <model/common/Particles.h>
 #include <model/vehicle/Vehicle.h>
 #include <model/vehicle/Wheel.h>
 #include <model/world/WorldSegmentCollection.h>
@@ -11,8 +12,11 @@ class WheelSmokeUpdater : public Object {
     Random _rand;
 
 public:
-    void update(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection);
+    void update(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection, float dt);
 
 private:
-    int generateNewParticles(Wheel& wheel, int particlesCount, WorldSegmentCollection& segmentCollection);
+    void generateNewParticles(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection);
+    int generateNewParticlesForWheel(Wheel& wheel, int particlesCount, WorldSegmentCollection& segmentCollection);
+    void setParticleAdditionalData(Wheel& wheel, Particles& particles, int particleIndex);
+    void updateParticleVelocities(WorldSegmentCollection& segmentCollection, float dt);
 };

@@ -86,6 +86,18 @@ float Wheel::getRotateAngle() {
     return _rotateAngle;
 }
 
+Vector3 Wheel::getPivotAxis() {
+    Vector3 pivotAxis = getOutsideNormal();
+    if (getPosition() == WheelPosition::frontRight || getPosition() == WheelPosition::rearRight) {
+        pivotAxis.mul(-1.0f);
+    }
+    if (getAngularVelocity() < 0.0f) {
+        pivotAxis.mul(-1.0f);
+    }
+
+    return pivotAxis;
+}
+
 float Wheel::getSteeringAngle() {
     return _steeringAngle;
 }

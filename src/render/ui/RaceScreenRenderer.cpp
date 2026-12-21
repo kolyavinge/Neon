@@ -24,7 +24,7 @@ void RaceScreenRenderer::render() {
     // dash board renderer
     // vignette renderer
 
-    //_renderDebuger.print(gameWorld);
+    _renderDebuger.print(gameWorld);
 }
 
 // split screen render

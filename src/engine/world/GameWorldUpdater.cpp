@@ -21,7 +21,7 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
     const float dt = Constants::modelDeltaTimeSec;
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
     _vehicleUpdater.update(gameWorld.getAllVehicles(), dt);
-    _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection());
+    _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection(), dt);
     Collection<WorldSegment*>& segmentsWithParticles = gameWorld.getSegmentCollection().getSegmentsWithParticles();
     for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
         segmentsWithParticles[i]->getWheelSmokeParticles().update(dt);
@@ -33,5 +33,5 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
         gameWorld.getSegmentTree().getRoot(), gameWorld.getAllVehicles(), camera, output gameWorld.getObjectVisibility());
     _cameraSwitcher.changeViewForReverseGear(gameWorld.getPlayerVehicle());
     _cameraSwitcher.update(dt);
-    _vehicleDebuger.printDebugInfo(gameWorld.getPlayerVehicle());
+    //_vehicleDebuger.printDebugInfo(gameWorld.getPlayerVehicle());
 }

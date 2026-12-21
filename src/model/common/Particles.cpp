@@ -13,18 +13,24 @@ void Particles::init(int particlesCount, float particleLifetimeSec) {
     _particlesCount = particlesCount;
     _particleData.prepareEnoughCapacity(Particles::dataElementsCount * _particlesCount);
     _particleVelocities.prepareEnoughCapacity(_particlesCount);
+    _particleAdditionalData.prepareEnoughCapacity(_particlesCount);
     _particleData.populateCapacity();
     _particleVelocities.populateCapacity();
+    _particleAdditionalData.populateCapacity();
     _particleLifetimeSec = particleLifetimeSec;
     _activeParticlesCount = 0;
     _nextFreeParticleIndex = 0;
+}
+
+int Particles::getTotalCount() {
+    return _particlesCount;
 }
 
 bool Particles::anyActiveParticles() {
     return _activeParticlesCount > 0;
 }
 
-int Particles::getFreeParticleIndex() {
+int Particles::findFreeParticleIndex() {
     int result = -1;
     for (int particleIndex = _nextFreeParticleIndex; particleIndex < _particlesCount; particleIndex++) {
         int lifetimeIndex = particleIndex * Particles::dataElementsCount;
@@ -69,6 +75,34 @@ int Particles::getActiveParticlesDataRangeLength() {
     return getActiveParticlesRangeLength() * Particles::dataElementsCount;
 }
 
+bool Particles::isParticleAlive(int particleIndex) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    return _particleData[lifetimeIndex] > 0.0f;
+}
+
+float Particles::getParticleLifetime(int particleIndex) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    return _particleData[lifetimeIndex];
+}
+
+Vector3 Particles::getParticlePosition(int particleIndex) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    Vector3 position(
+        _particleData[lifetimeIndex + 1],
+        _particleData[lifetimeIndex + 2],
+        _particleData[lifetimeIndex + 3]);
+
+    return position;
+}
+
+Vector3 Particles::getParticleVelocity(int particleIndex) {
+    return _particleVelocities[particleIndex];
+}
+
+ParticleAdditionalData& Particles::getParticleAdditionalData(int particleIndex) {
+    return _particleAdditionalData[particleIndex];
+}
+
 void Particles::setParticleAsAlive(int particleIndex) {
     int lifetimeIndex = particleIndex * Particles::dataElementsCount;
     _particleData[lifetimeIndex] = 1.0f;
@@ -85,6 +119,10 @@ void Particles::setParticleVelocity(int particleIndex, Vector3 velocity) {
     _particleVelocities[particleIndex] = velocity;
 }
 
+void Particles::setParticleAdditionalData(int particleIndex, ParticleAdditionalData& data) {
+    _particleAdditionalData[particleIndex] = data;
+}
+
 void Particles::update(float dt) {
     if (_activeParticlesCount == 0) return;
 
@@ -99,9 +137,9 @@ void Particles::update(float dt) {
             continue;
         }
         int positionIndex = lifetimeIndex + 1;
-        _particleData[positionIndex + 0] += dt * _particleVelocities[particleIndex].x;
-        _particleData[positionIndex + 1] += dt * _particleVelocities[particleIndex].y;
-        _particleData[positionIndex + 2] += dt * _particleVelocities[particleIndex].z;
+        _particleData[positionIndex + 0] += _particleVelocities[particleIndex].x * dt;
+        _particleData[positionIndex + 1] += _particleVelocities[particleIndex].y * dt;
+        _particleData[positionIndex + 2] += _particleVelocities[particleIndex].z * dt;
     }
 
     _firstActiveParticleIndex = -1;

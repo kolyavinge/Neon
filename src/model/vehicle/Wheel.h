@@ -61,6 +61,7 @@ public:
     float getRadius();
     float getBrakeBias();
     float getRotateAngle();
+    Vector3 getPivotAxis();
     float getSteeringAngle();
     void setSteeringAngle(float steeringAngle);
     Vector3 getFrontNormal();

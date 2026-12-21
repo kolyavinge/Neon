@@ -47,7 +47,7 @@ void ParticleRenderer::renderParticles(
         //shader.addLights(objectVisibility.getLightsForSegment(worldSegment));
     }
     if (wheelSmokeParticles.anyActiveParticles()) {
-        shader.setParticleSize(0.01f);
+        shader.setParticleSize(0.05f);
         int dataRangeLength = wheelSmokeParticles.getActiveParticlesDataRangeLength();
         shader.setParticlesData(wheelSmokeParticles.getActiveParticlesDataRangeFrom(), dataRangeLength);
         int rangeLength = wheelSmokeParticles.getActiveParticlesRangeLength();

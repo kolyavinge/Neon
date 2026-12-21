@@ -129,7 +129,7 @@ void RearGroundCameraView::update(Vehicle& vehicle) {
 void LeftSideCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), Constants::upAxis);
-    _position.addMultiplied(vehicle.getChassisFrontNormal(), 1.0f);
+    //_position.addMultiplied(vehicle.getChassisFrontNormal(), 0.0f);
     _position.subMultiplied(cameraRightNormal, 6.0f);
     _position.addMultiplied(Constants::upAxis, 2.0f);
     _lookDirection = cameraRightNormal;
@@ -139,7 +139,7 @@ void LeftSideCameraView::update(Vehicle& vehicle) {
 void RightSideCameraView::update(Vehicle& vehicle) {
     _position = vehicle.getCenter();
     Vector3 cameraRightNormal = Vector3::getRightNormal(vehicle.getChassisFrontNormal(), Constants::upAxis);
-    _position.addMultiplied(vehicle.getChassisFrontNormal(), 1.0f);
+    //_position.addMultiplied(vehicle.getChassisFrontNormal(), 0.0f);
     _position.addMultiplied(cameraRightNormal, 6.0f);
     _position.addMultiplied(Constants::upAxis, 2.0f);
     _lookDirection = cameraRightNormal;
