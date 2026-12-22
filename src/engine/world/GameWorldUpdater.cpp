@@ -22,6 +22,7 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
     _vehicleUpdater.update(gameWorld.getAllVehicles(), dt);
     _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection(), dt);
+    // TODO спрятать логику прохода по частицам в отдельный класс
     Collection<WorldSegment*>& segmentsWithParticles = gameWorld.getSegmentCollection().getSegmentsWithParticles();
     for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
         segmentsWithParticles[i]->getWheelSmokeParticles().update(dt);

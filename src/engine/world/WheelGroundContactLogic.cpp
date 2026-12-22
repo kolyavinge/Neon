@@ -23,7 +23,7 @@ bool WheelGroundContactLogic::resolveWheelGroundContacts(Vehicle& vehicle) {
         rayToPosition.subMultiplied(chassisUpNormal, spring.getMaxLength());
         rayToPosition.subMultiplied(chassisUpNormal, wheel.getRadius());
         // берем примитивы из сегмента в котором находится пружинка, а не колесо
-        // ибо к этому моменту пружинки находятся на своих новых позициях, а колеса нет
+        // ибо к этому моменту пружинки находятся на своих новых позициях, а колёса нет
         Collection<WorldPrimitive*>& groundPrimitives = _segmentCollection->getGroundPrimitivesForSpring(spring);
         Vector3 newGroundContactPoint;
         bool hasNewGroundContact = false;

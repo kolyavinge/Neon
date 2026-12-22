@@ -9,15 +9,16 @@ Particles::Particles() {
     _nextFreeParticleIndex = 0;
 }
 
-void Particles::init(int particlesCount, float particleLifetimeSec) {
+void Particles::init(int particlesCount, float particleLifetimeSec, Material material) {
     _particlesCount = particlesCount;
-    _particleData.prepareEnoughCapacity(Particles::dataElementsCount * _particlesCount);
+    _particleData.prepareEnoughCapacity(_particlesCount * Particles::dataElementsCount);
     _particleVelocities.prepareEnoughCapacity(_particlesCount);
     _particleAdditionalData.prepareEnoughCapacity(_particlesCount);
     _particleData.populateCapacity();
     _particleVelocities.populateCapacity();
     _particleAdditionalData.populateCapacity();
     _particleLifetimeSec = particleLifetimeSec;
+    _material = material;
     _activeParticlesCount = 0;
     _nextFreeParticleIndex = 0;
 }
@@ -103,6 +104,15 @@ Vector3 Particles::getParticleVelocity(int particleIndex) {
     return _particleVelocities[particleIndex];
 }
 
+float Particles::getParticleSize(int particleIndex) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    return _particleData[lifetimeIndex + 4];
+}
+
+Material& Particles::getMaterial() {
+    return _material;
+}
+
 ParticleAdditionalData& Particles::getParticleAdditionalData(int particleIndex) {
     return _particleAdditionalData[particleIndex];
 }
@@ -123,8 +133,22 @@ void Particles::setParticleVelocity(int particleIndex, Vector3 velocity) {
     _particleVelocities[particleIndex] = velocity;
 }
 
+void Particles::setParticleSize(int particleIndex, float size) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    _particleData[lifetimeIndex + 4] = size;
+}
+
+void Particles::mulParticleSizeBy(int particleIndex, float mul) {
+    int lifetimeIndex = particleIndex * Particles::dataElementsCount;
+    _particleData[lifetimeIndex + 4] *= mul;
+}
+
 void Particles::setParticleAdditionalData(int particleIndex, ParticleAdditionalData& data) {
     _particleAdditionalData[particleIndex] = data;
+}
+
+void Particles::setMaterial(Material material) {
+    _material = material;
 }
 
 void Particles::update(float dt) {

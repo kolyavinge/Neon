@@ -2,11 +2,11 @@
 #include <string>
 
 Exception::Exception() {
-    memset(message, 0, 256 * sizeof(wchar_t));
+    memset(message, 0, 2048 * sizeof(wchar_t));
 }
 
 Exception::Exception(const wchar_t* msg) {
-    wcscpy_s(message, 256, msg);
+    wcscpy_s(message, 2048, msg);
 }
 
 ArgumentException::ArgumentException() {}

@@ -86,7 +86,7 @@ float Math::smoothstep(float start, float end, float x) {
 }
 
 float Math::smoothstep2(float start, float end, float factor) {
-    return start + end * (factor * factor * (3.0f - 2.0f * factor));
+    return start + (end - start) * (factor * factor * (3.0f - 2.0f * factor));
 }
 
 Vector3 Math::smoothstep2(Vector3 start, Vector3 end, float factor) {

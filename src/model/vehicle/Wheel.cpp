@@ -37,9 +37,11 @@ void Wheel::init(WheelPosition position) {
     bool isFrontWheel = _position == WheelPosition::frontLeft || _position == WheelPosition::frontRight;
     if (isFrontWheel) {
         _radius = _data.frontWheelRadius;
+        _width = _data.frontWheelWidth;
         _brakeBias = _data.frontBrakeBias;
     } else {
         _radius = _data.rearWheelRadius;
+        _width = _data.rearWheelWidth;
         _brakeBias = _data.rearBrakeBias;
     }
     _rotateAngle = 0.0f;
@@ -278,6 +280,14 @@ bool Wheel::gotGroundContactThisFrame() {
 
 Vector3 Wheel::getGroundContactPoint() {
     return _groundContactPoint;
+}
+
+Vector3 Wheel::getGroundContactPointMiddleWidth() {
+    Vector3 result = _groundContactPoint;
+    result.addMultiplied(_outsideNormal, _width / 2.0f);
+    // TODO точка не попадает точно на середину покрышки
+
+    return result;
 }
 
 WorldPrimitive* Wheel::getGroundPrimitive() {

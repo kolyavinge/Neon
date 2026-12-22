@@ -13,8 +13,8 @@ void ParticleRenderer::render(ParticleShaderProgram& shader, IGameObjectVisibili
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
-    //glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    //glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     Collection<WorldSegment*>& visibleSegments = objectVisibility.getVisibleSegments();
     for (int segmentIndex = 0; segmentIndex < visibleSegments.getCount(); segmentIndex++) {
         WorldSegment& worldSegment = *visibleSegments[segmentIndex];
@@ -47,14 +47,15 @@ void ParticleRenderer::renderParticles(
     //Particles& sparks = worldSegment.getSparksParticles();
     if (!wheelSmokeParticles.anyActiveParticles() /* && !sparks.anyActiveParticles() */) return;
     if (withDetails) {
-        //shader.addLights(objectVisibility.getLightsForSegment(worldSegment));
+        shader.addLights(objectVisibility.getLightsForSegment(worldSegment));
     }
     if (wheelSmokeParticles.anyActiveParticles()) {
-        shader.setParticleSize(0.05f); // TODO увеличение со временем
+        float* dataRange = wheelSmokeParticles.getActiveParticlesDataRangeFrom();
         int dataRangeLength = wheelSmokeParticles.getActiveParticlesDataRangeLength();
-        shader.setParticlesData(wheelSmokeParticles.getActiveParticlesDataRangeFrom(), dataRangeLength);
         int rangeLength = wheelSmokeParticles.getActiveParticlesRangeLength();
-        _vaoRenderer.renderTrianglesInstances(24, rangeLength); // 24 - кол-во вершин circleVertices в particle.vert
+        shader.setMaterial(wheelSmokeParticles.getMaterial());
+        shader.setParticlesData(dataRange, dataRangeLength);
+        _vaoRenderer.renderTrianglesInstances(ParticleShaderProgram::circleVerticesCount, rangeLength);
     }
     //if (sparks.anyActiveParticles() && withDetails) {
     //}

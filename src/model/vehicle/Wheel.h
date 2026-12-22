@@ -29,6 +29,7 @@ class Wheel : public Object {
     VehicleData _data;
     WheelPosition _position;
     float _radius;
+    float _width;
     float _brakeBias;
     float _rotateAngle;
     float _steeringAngle;
@@ -105,6 +106,7 @@ public:
     void setGroundContact(bool value);
     bool gotGroundContactThisFrame();
     Vector3 getGroundContactPoint();
+    Vector3 getGroundContactPointMiddleWidth();
     WorldPrimitive* getGroundPrimitive();
     void setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPrimitive);
     bool isFrozen();

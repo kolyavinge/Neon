@@ -3,6 +3,7 @@
 #include <lib/calc/Vector3.h>
 #include <model/world/MinMaxPointFinder.h>
 #include <model/world/WorldSegment.h>
+#include <render/lib/Material.h>
 
 WorldObjectKindInfo::WorldObjectKindInfo() {
     kind = (WorldObjectKind)-1;
@@ -46,7 +47,7 @@ void WorldSegment::initParticles() {
     Assert::isFalse(_hasChildren);
     Assert::isTrue(_wheelSmokeParticles == nullptr);
     _wheelSmokeParticles = new Particles();
-    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetimeSec);
+    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetimeSec, Material(0.2f, 1.0f, 0.0f, 0.0f));
 }
 
 Collection<WorldPrimitive*>& WorldSegment::getGroundPrimitives() {

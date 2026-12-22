@@ -37,6 +37,8 @@ void RenderModel3dCollection::loadAllModels() {
     tmpModel.moveToCenter();
     float wheelRadius = getWheelRadius(tmpModel);
     tmpModel.scale(data.frontWheelRadius / wheelRadius);
+    Measures measures = tmpModel.getMeasures();
+    Assert::isTrue(Numeric::floatEquals(data.frontWheelWidth, measures.xLength, 0.001f));
     _renderModel3dLoader.load(tmpModel, output _vehicleWheels[(int)WheelPosition::frontLeft]);
     tmpModel.rotateByUpAxis180();
     _renderModel3dLoader.load(tmpModel, output _vehicleWheels[(int)WheelPosition::frontRight]);
@@ -50,6 +52,8 @@ void RenderModel3dCollection::loadAllModels() {
     tmpModel.moveToCenter();
     wheelRadius = getWheelRadius(tmpModel);
     tmpModel.scale(data.rearWheelRadius / wheelRadius);
+    measures = tmpModel.getMeasures();
+    Assert::isTrue(Numeric::floatEquals(data.rearWheelWidth, measures.xLength, 0.005f));
     _renderModel3dLoader.load(tmpModel, output _vehicleWheels[(int)WheelPosition::rearLeft]);
     tmpModel.rotateByUpAxis180();
     _renderModel3dLoader.load(tmpModel, output _vehicleWheels[(int)WheelPosition::rearRight]);
