@@ -37,8 +37,8 @@ void DebugRenderer::renderDebugInfo(Camera& camera, IGameObjectVisibility& objec
     }
     //renderGrid();
     //renderGlobalAxis();
-    //Vehicle& vehicle = _gameWorld->getPlayerVehicle();
-    //renderVehicleWheels(vehicle);
+    Vehicle& vehicle = _gameWorld->getPlayerVehicle();
+    renderVehicleWheels(vehicle);
     //renderVehicleBody(vehicle);
     //renderVehicleChassis(vehicle);
     //renderVehicleAxis(vehicle);
@@ -48,6 +48,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
     for (int i = 0; i < Constants::wheelsCount; i++) {
         Wheel& wheel = vehicle.getWheel(i);
         glColor3f(0.8f, 0.8f, 0.8f);
+
         // wheel circle
         glPushMatrix();
         glTranslatef(wheel.getCenter());
@@ -55,6 +56,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glRotatef(UnitConverter::radiansToDegrees(vehicle.getChassisRotateAngle()), vehicle.getChassisRotateAxis());
         glDrawCircleYZ(wheel.getRadius(), 16);
         glPopMatrix();
+
         // angle line
         glPushMatrix();
         glTranslatef(wheel.getCenter());
@@ -66,6 +68,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glVertex3f(0.0f, wheel.getRadius(), 0.0f);
         glEnd();
         glPopMatrix();
+
         // front normal
         //glPushMatrix();
         //glTranslatef(wheel.getCenter());
@@ -77,6 +80,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         //glVertex3f(frontNormal);
         //glEnd();
         //glPopMatrix();
+
         // outside normal
         //glPushMatrix();
         //glTranslatef(wheel.getCenter());
@@ -88,6 +92,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         //glVertex3f(outsideNormal);
         //glEnd();
         //glPopMatrix();
+
         // longitudinal force
         glColor3f(0.0f, 1.0f, 0.0f);
         glPushMatrix();
@@ -99,6 +104,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glVertex3f(force);
         glEnd();
         glPopMatrix();
+
         // lateral force
         glColor3f(0.0f, 0.0f, 1.0f);
         glPushMatrix();
@@ -110,6 +116,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glVertex3f(force);
         glEnd();
         glPopMatrix();
+
         // road friction force
         glColor3f(1.0f, 0.0f, 0.0f);
         glPushMatrix();
@@ -121,6 +128,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glVertex3f(force);
         glEnd();
         glPopMatrix();
+
         // spring force
         Spring& spring = vehicle.getSpring(i);
         glColor3f(1.0f, 0.0f, 0.0f);
@@ -133,6 +141,7 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glVertex3f(0.0f, 0.0f, -springForce);
         glEnd();
         glPopMatrix();
+
         // spring
         glColor3f(0.0f, 1.0f, 0.0f);
         glBegin(GL_LINES);
@@ -141,6 +150,15 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         springTo.subMultiplied(vehicle.getChassisUpNormal(), spring.getLength());
         glVertex3f(springTo);
         glEnd();
+
+        // ground contact point
+        if (wheel.hasGroundContact()) {
+            glPointSize(10.0f);
+            glBegin(GL_POINTS);
+            glColor3f(0.0f, 1.0f, 0.0f);
+            glVertex3f(wheel.getGroundContactPoint());
+            glEnd();
+        }
     }
 }
 

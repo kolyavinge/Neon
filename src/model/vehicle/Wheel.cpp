@@ -18,6 +18,7 @@ SlipRatio::SlipRatio(float driven, float linear, float slipRatio) {
 Wheel::Wheel() {
     _position = (WheelPosition)-1; // unset position
     _radius = 0.0f;
+    _width = 0.0f;
     _brakeBias = 0.0f;
     _rotateAngle = 0.0f;
     _steeringAngle = 0.0f;
@@ -78,6 +79,10 @@ bool Wheel::isDrive() {
 
 float Wheel::getRadius() {
     return _radius;
+}
+
+float Wheel::getWidth() {
+    return _width;
 }
 
 float Wheel::getBrakeBias() {
@@ -279,15 +284,8 @@ bool Wheel::gotGroundContactThisFrame() {
 }
 
 Vector3 Wheel::getGroundContactPoint() {
+    // точка находится посередине ширины колеса
     return _groundContactPoint;
-}
-
-Vector3 Wheel::getGroundContactPointMiddleWidth() {
-    Vector3 result = _groundContactPoint;
-    result.addMultiplied(_outsideNormal, _width / 2.0f);
-    // TODO точка не попадает точно на середину покрышки
-
-    return result;
 }
 
 WorldPrimitive* Wheel::getGroundPrimitive() {

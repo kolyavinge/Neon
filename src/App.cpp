@@ -25,15 +25,6 @@ void App::setFullScreenMode(GLFWwindow* window) {
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 }
 
-void App::setWindowedMode(GLFWwindow* window) {
-    const GLFWvidmode* mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
-    glfwSetWindowMonitor(window, NULL,
-        (mode->width - Constants::screenWidth) / 2 + 350, (mode->height - Constants::screenHeight) / 2,
-        Constants::screenWidth, Constants::screenHeight,
-        GLFW_DONT_CARE);
-    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-}
-
 void App::onResize(GLFWwindow*, int width, int) noexcept {
     int scaledHeight = (int)((float)width / Constants::screenAspect);
     glViewport(0, 0, width, scaledHeight);
@@ -52,6 +43,15 @@ void App::onKeyInput(GLFWwindow* window, int key, int, int action, int) noexcept
         }
         _isFullScreenActive = !_isFullScreenActive;
     }
+}
+
+void App::setWindowedMode(GLFWwindow* window) {
+    const GLFWvidmode* mode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+    glfwSetWindowMonitor(window, NULL,
+        (mode->width - Constants::screenWidth) / 2 + 350, (mode->height - Constants::screenHeight) / 2,
+        Constants::screenWidth, Constants::screenHeight,
+        GLFW_DONT_CARE);
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 }
 
 GLFWwindow* App::initMainWindow() {
@@ -107,6 +107,9 @@ void App::run() {
 int main(int, char**) {
     unsigned int state;
     _controlfp_s(&state, 0, _EM_ZERODIVIDE | _EM_INVALID); // аппаратные исключения
+
+    // если игра запущена в полноэкранном режиме и возникает исключение, то мы не можем увидеть ошибку в студии
+    // можно перенести главное окно студии на другой виртуальный десктоп и там подолжить работать с ней
 
     App::run();
 

@@ -11,6 +11,8 @@ enum class CameraViews {
     mainClose,
     bonnet,
     ground,
+    left,
+    right,
     _count
 };
 

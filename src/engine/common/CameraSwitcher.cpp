@@ -11,19 +11,27 @@ CameraSwitcher::CameraSwitcher() {
     _isRearViewActive = false;
     _isRearViewRequestedByPlayer = false;
     _isRearViewRequestedByReverseGear = false;
+
     _frontViews[(int)CameraViews::main] = new MainCameraView();
-    //_frontViews[(int)CameraViews::main] = new RightSideCameraView();
     _frontViews[(int)CameraViews::mainClose] = new MainCloseCameraView();
     _frontViews[(int)CameraViews::bonnet] = new BonnetCameraView();
     _frontViews[(int)CameraViews::ground] = new GroundCameraView();
+    _frontViews[(int)CameraViews::left] = new LeftSideCameraView();
+    _frontViews[(int)CameraViews::right] = new RightSideCameraView();
+
     _rearViews[(int)CameraViews::main] = new RearMainCameraView();
     _rearViews[(int)CameraViews::mainClose] = new RearMainCloseCameraView();
     _rearViews[(int)CameraViews::bonnet] = new RearBonnetCameraView();
     _rearViews[(int)CameraViews::ground] = new RearGroundCameraView();
+    _rearViews[(int)CameraViews::left] = new RearMainCameraView();
+    _rearViews[(int)CameraViews::right] = new RearMainCameraView();
+
     _rearSwitchModes[(int)CameraViews::main] = CameraSwitchModes::smooth;
     _rearSwitchModes[(int)CameraViews::mainClose] = CameraSwitchModes::smooth;
     _rearSwitchModes[(int)CameraViews::bonnet] = CameraSwitchModes::smooth;
     _rearSwitchModes[(int)CameraViews::ground] = CameraSwitchModes::immediately;
+    _rearSwitchModes[(int)CameraViews::left] = CameraSwitchModes::smooth;
+    _rearSwitchModes[(int)CameraViews::right] = CameraSwitchModes::smooth;
 }
 
 void CameraSwitcher::init(Camera& camera, CameraViews initView) {

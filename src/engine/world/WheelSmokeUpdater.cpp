@@ -32,10 +32,10 @@ int WheelSmokeUpdater::generateNewParticlesForWheel(Wheel& wheel, int particlesC
         if (particleIndex == -1) return generatedParticlesCount;
         float wheelDistance = wheel.getCenterVelocity().getLength() * dt;
         wheelDistance = Math::max(wheelDistance, 0.1f);
-        Vector3 position = wheel.getGroundContactPointMiddleWidth();
+        Vector3 position = wheel.getGroundContactPoint();
         // заполняем частицами весь путь, который прошло колесо
         position.subMultiplied(wheel.getFrontNormal(), _rand.getFloat(0.0f, wheelDistance));
-        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-0.1f, 0.1f));
+        position.addMultiplied(wheel.getOutsideNormal(), _rand.getFloat(-wheel.getWidth() / 2.0f, wheel.getWidth() / 2.0f));
         position.addMultiplied(wheel.getGroundPrimitive()->getFrontNormal(), _rand.getFloat(0.0f, 0.05f));
         Vector3 velocity = wheel.getGroundPrimitive()->getFrontNormal();
         velocity.sub(wheel.getFrontNormal());

@@ -77,6 +77,10 @@ void PlayerInputManager::update(Vehicle& vehicle, float dt) {
         _cameraSwitcher.switchTo(CameraViews::bonnet);
     } else if (_inputManager.keyboard.isKeyPressed(Keys::number4)) {
         _cameraSwitcher.switchTo(CameraViews::ground);
+    } else if (_inputManager.keyboard.isKeyPressed(Keys::number9)) {
+        _cameraSwitcher.switchTo(CameraViews::left);
+    } else if (_inputManager.keyboard.isKeyPressed(Keys::number0)) {
+        _cameraSwitcher.switchTo(CameraViews::right);
     }
 
     if (_inputManager.joystick.isKeyPressed(Keys::button1)) {

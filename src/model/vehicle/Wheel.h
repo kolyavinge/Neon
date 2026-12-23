@@ -60,6 +60,7 @@ public:
     WheelPosition getPosition();
     bool isDrive();
     float getRadius();
+    float getWidth();
     float getBrakeBias();
     float getRotateAngle();
     Vector3 getPivotAxis();
@@ -106,7 +107,6 @@ public:
     void setGroundContact(bool value);
     bool gotGroundContactThisFrame();
     Vector3 getGroundContactPoint();
-    Vector3 getGroundContactPointMiddleWidth();
     WorldPrimitive* getGroundPrimitive();
     void setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPrimitive);
     bool isFrozen();
