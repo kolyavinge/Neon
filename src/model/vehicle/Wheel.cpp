@@ -259,15 +259,27 @@ void Wheel::calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, f
 }
 
 void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
+    // TODO вынести в слой логики
     _smokeRate = 0.0f;
     if (!_hasGroundContact) return;
     if (isSpinning() && _angularVelocity > 2.0f * Math::pi) {
         const float min = _data.minSmokeRateSlipRatio;
         const float max = _data.maxSmokeRateSlipRatio;
-        _smokeRate = Numeric::clamp((_slipRatio.value - min) / (max - min), 0.0f, 1.0f);
+        _smokeRate = (_slipRatio.value - min) / (max - min);
+        _smokeRate = Numeric::clamp(_smokeRate, 0.0f, 1.0f);
     } else if (brakeRatio > 0.0f && Math::abs(vehicleLinearVelocity) > _data.minLinearVelocityForSmokeBlockedWheel) {
         _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
     }
+    if (_smokeRate < 1.0f) {
+        Vector3 projCenterVelocity = _groundPrimitive->getProjectedVector(_centerVelocity);
+        float projCenterVelocityLength = projCenterVelocity.getLength();
+        if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
+            float dotProduct = projCenterVelocity.dotProduct(_frontNormal) / projCenterVelocityLength;
+            float skidRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
+            _smokeRate += skidRate;
+        }
+    }
+    _smokeRate = Numeric::clamp(_smokeRate, 0.0f, 1.0f);
 }
 
 bool Wheel::hasGroundContact() {
@@ -284,8 +296,7 @@ bool Wheel::gotGroundContactThisFrame() {
 }
 
 Vector3 Wheel::getGroundContactPoint() {
-    // точка находится посередине ширины колеса
-    return _groundContactPoint;
+    return _groundContactPoint; // точка находится посередине ширины колеса
 }
 
 WorldPrimitive* Wheel::getGroundPrimitive() {

@@ -7,7 +7,10 @@
 class ParticleAdditionalData : public Object {
 
 public:
-    Vector3 pivotAxis;
+    //Vector3 pivotAxis;
+    float sizeTo;
+
+    ParticleAdditionalData();
 };
 
 class Particles : public Object {
@@ -48,6 +51,7 @@ public:
     Material& getMaterial();
     ParticleAdditionalData& getParticleAdditionalData(int particleIndex);
     void setParticleAsAlive(int particleIndex);
+    void setParticleLifetime(int particleIndex, float lifetime);
     void setParticlePosition(int particleIndex, Vector3 position);
     void setParticleVelocity(int particleIndex, Vector3 velocity);
     void setParticleSize(int particleIndex, float size);

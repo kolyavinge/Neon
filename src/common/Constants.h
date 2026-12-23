@@ -33,7 +33,7 @@ public:
     inline static const float cameraRearViewChangeMinVelocitySquared = 0.1f;
     inline static const int wheelSmokeRateParticlesCount = 100;
     inline static const int maxWheelSmokeParticlesCount = 100 * wheelSmokeRateParticlesCount;
-    inline static const float wheelSmokeParticleLifetimeSec = 2.0f;
+    inline static const float wheelSmokeParticleLifetimeSec = 3.0f;
     inline static const int wheelsCount = 4;
     inline static const int oneAxleWheelsCount = 2;
     inline static const float lockedWheelSlipRatio = 1.0f;

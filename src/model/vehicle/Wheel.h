@@ -37,7 +37,7 @@ class Wheel : public Object {
     Vector3 _frontNormal;
     Vector3 _outsideNormal;
     Vector3 _center;
-    Vector3 _centerVelocity; // TODO заменить на rigidbody.getVelocityAtPoint ?
+    Vector3 _centerVelocity;
     Vector3 _longitudinalForce;
     Vector3 _lateralForce;
     Vector3 _rollingResistanceForce;

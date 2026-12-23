@@ -1,5 +1,9 @@
 #include <model/common/Particles.h>
 
+ParticleAdditionalData::ParticleAdditionalData() {
+    sizeTo = 0.0f;
+}
+
 Particles::Particles() {
     _particlesCount = 0;
     _particleLifetimeSec = 0;
@@ -118,8 +122,12 @@ ParticleAdditionalData& Particles::getParticleAdditionalData(int particleIndex) 
 }
 
 void Particles::setParticleAsAlive(int particleIndex) {
+    setParticleLifetime(particleIndex, 1.0f);
+}
+
+void Particles::setParticleLifetime(int particleIndex, float lifetime) {
     int lifetimeIndex = particleIndex * Particles::dataElementsCount;
-    _particleData[lifetimeIndex] = 1.0f;
+    _particleData[lifetimeIndex] = lifetime;
 }
 
 void Particles::setParticlePosition(int particleIndex, Vector3 position) {
