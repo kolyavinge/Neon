@@ -12,7 +12,6 @@ class ShaderCollection : public Object {
     ShaderCompiler& _shaderCompiler;
 
 public:
-    Shader common;
     Shader simpleVertex;
     Shader mainSceneVertex;
     Shader mainSceneFragment;

@@ -840,7 +840,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\render\shaders\common.glsl" />
     <None Include="src\render\shaders\mainScene.frag" />
     <None Include="src\render\shaders\mainScene.vert" />
     <None Include="src\render\shaders\mainSceneBackground.frag" />

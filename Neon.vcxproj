@@ -295,9 +295,6 @@
     <ClInclude Include="src\core\ScreenManager.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\render\shaders\common.glsl">
-      <FileType>Document</FileType>
-    </None>
     <None Include="src\render\shaders\mainScene.frag" />
     <None Include="src\render\shaders\mainScene.vert" />
     <None Include="src\render\shaders\mainSceneBackground.frag" />

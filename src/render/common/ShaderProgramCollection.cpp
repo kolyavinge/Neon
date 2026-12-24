@@ -8,8 +8,6 @@ ShaderProgramCollection::ShaderProgramCollection(
 void ShaderProgramCollection::initAllPrograms() {
     List<Shader*> shaders;
 
-    //initProgram(output mainScene, 1, &_shaderCollection.common);
-
     shaders.clear();
     shaders.add(&_shaderCollection.mainSceneVertex);
     shaders.add(&_shaderCollection.mainSceneFragment);

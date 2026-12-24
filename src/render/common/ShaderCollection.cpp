@@ -9,7 +9,6 @@ ShaderCollection::ShaderCollection(
 }
 
 void ShaderCollection::loadAllShaders() {
-    loadShader(IDR_SHADER_COMMON, ShaderType::vertex, output common);
     loadShader(IDR_SHADER_SIMPLE_VERT, ShaderType::vertex, output simpleVertex);
     loadShader(IDR_SHADER_MAINSCENE_VERT, ShaderType::vertex, output mainSceneVertex);
     loadShader(IDR_SHADER_MAINSCENE_FRAG, ShaderType::fragment, output mainSceneFragment);
