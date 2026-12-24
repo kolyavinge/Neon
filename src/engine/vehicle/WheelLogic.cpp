@@ -279,3 +279,45 @@ void WheelLogic::calculateNormalsBySteeringAngle(
     newRightWheelOutsideNormal = newLeftWheelOutsideNormal;
     newRightWheelOutsideNormal.mul(-1.0f);
 }
+
+void WheelLogic::calculateWheelsSmokeRate(Vehicle& vehicle) {
+    float vehicleLinearVelocity = vehicle.getLinearVelocity().getLength();
+    float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
+    for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
+        Wheel& wheel = vehicle.getWheel(wheelIndex);
+        float smokeRate = 0.0f;
+        if (wheel.hasGroundContact()) {
+            smokeRate = calculateWheelSmokeRate(wheel, vehicleLinearVelocity, brakeRatio);
+        }
+        wheel.setSmokeRate(smokeRate);
+    }
+}
+
+float WheelLogic::calculateWheelSmokeRate(Wheel& wheel, float vehicleLinearVelocity, float brakeRatio) {
+    float smokeRate = 0.0f;
+
+    if (wheel.isSpinning() && wheel.getAngularVelocity() > 2.0f * Math::pi) {
+        const float min = _data.minSmokeRateSlipRatio;
+        const float max = _data.maxSmokeRateSlipRatio;
+        smokeRate = (wheel.getSlipRatio().value - min) / (max - min);
+        smokeRate = Numeric::clamp(smokeRate, 0.0f, 1.0f);
+    } else if (brakeRatio > 0.0f && Math::abs(vehicleLinearVelocity) > _data.minLinearVelocityForSmokeBlockedWheel) {
+        smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
+    }
+
+    if (smokeRate < 1.0f) {
+        Vector3 projCenterVelocity = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
+        float projCenterVelocityLength = projCenterVelocity.getLength();
+        if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
+            float dotProduct = projCenterVelocity.dotProduct(wheel.getFrontNormal()) / projCenterVelocityLength;
+            if (dotProduct < 0.8f) {
+                float skidRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
+                smokeRate += skidRate;
+            }
+        }
+    }
+
+    smokeRate = Numeric::clamp(smokeRate, 0.0f, 1.0f);
+
+    return smokeRate;
+}

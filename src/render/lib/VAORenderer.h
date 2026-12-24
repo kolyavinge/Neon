@@ -15,7 +15,7 @@ public:
     void render(VAO& vao);
     void renderInstances(VAO& vao, int instancesCount);
     void renderScreenQuad();
-    void renderTrianglesInstances(int elementsCount, int instancesCount);
+    void renderTrianglesInstances(int verticesCount, int instancesCount);
 
 private:
     void initScreenQuad();

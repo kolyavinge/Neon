@@ -62,8 +62,8 @@ void VAORenderer::renderScreenQuad() {
     render(_screenQuad);
 }
 
-void VAORenderer::renderTrianglesInstances(int elementsCount, int instancesCount) {
+void VAORenderer::renderTrianglesInstances(int verticesCount, int instancesCount) {
     glBindVertexArray(_emptyVAOId);
-    glDrawArraysInstanced(GL_TRIANGLES, 0, elementsCount, instancesCount);
+    glDrawArraysInstanced(GL_TRIANGLES, 0, verticesCount, instancesCount);
     glBindVertexArray(0);
 }

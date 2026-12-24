@@ -92,6 +92,7 @@ public:
     float getLongitudinalForceBeforeNormalize();
     float getLateralForceBeforeNormalize();
     float getSmokeRate();
+    void setSmokeRate(float smokeRate);
     void setForces(
         Vector3 longitudinalForce,
         Vector3 lateralForce,
@@ -102,7 +103,6 @@ public:
     void mulLongitudinalForceBy(float coeff);
     void clearAllForces();
     void calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, float brakeRatio);
-    void calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio);
     bool hasGroundContact();
     void setGroundContact(bool value);
     bool gotGroundContactThisFrame();

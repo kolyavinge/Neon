@@ -222,6 +222,10 @@ float Wheel::getSmokeRate() {
     return _smokeRate;
 }
 
+void Wheel::setSmokeRate(float smokeRate) {
+    _smokeRate = smokeRate;
+}
+
 void Wheel::setForces(
     Vector3 longitudinalForce,
     Vector3 lateralForce,
@@ -256,30 +260,6 @@ void Wheel::calculateAngularVelocityByLinear(float vehicleFrontLinearVelocity, f
     if (lockedByBrakes) return;
     float destinationAngularVelocity = vehicleFrontLinearVelocity / getRadius();
     _angularVelocity = SmoothValue<float>::getUpdated(_angularVelocity, destinationAngularVelocity, 1.0f);
-}
-
-void Wheel::calculateSmokeRate(float vehicleLinearVelocity, float brakeRatio) {
-    // TODO вынести в слой логики
-    _smokeRate = 0.0f;
-    if (!_hasGroundContact) return;
-    if (isSpinning() && _angularVelocity > 2.0f * Math::pi) {
-        const float min = _data.minSmokeRateSlipRatio;
-        const float max = _data.maxSmokeRateSlipRatio;
-        _smokeRate = (_slipRatio.value - min) / (max - min);
-        _smokeRate = Numeric::clamp(_smokeRate, 0.0f, 1.0f);
-    } else if (brakeRatio > 0.0f && Math::abs(vehicleLinearVelocity) > _data.minLinearVelocityForSmokeBlockedWheel) {
-        _smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
-    }
-    if (_smokeRate < 1.0f) {
-        Vector3 projCenterVelocity = _groundPrimitive->getProjectedVector(_centerVelocity);
-        float projCenterVelocityLength = projCenterVelocity.getLength();
-        if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
-            float dotProduct = projCenterVelocity.dotProduct(_frontNormal) / projCenterVelocityLength;
-            float skidRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
-            _smokeRate += skidRate;
-        }
-    }
-    _smokeRate = Numeric::clamp(_smokeRate, 0.0f, 1.0f);
 }
 
 bool Wheel::hasGroundContact() {
