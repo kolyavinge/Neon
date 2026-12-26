@@ -28,7 +28,7 @@ void ParticleShaderProgram::initAfterLink() {
     }
     _locations.lightsCount = getUniformLocation("lightsCount");
     _locations.isLightEnabled = getUniformLocation("isLightEnabled");
-    _locations.particlesData = createStorageBuffer(1, sizeof(float) * Constants::maxWheelSmokeParticlesCount * Particles::dataElementsCount);
+    _locations.particlesData = createStorageBuffer(1, maxParticlesDataSizeInBytes);
 }
 
 void ParticleShaderProgram::setViewMatrix(TransformMatrix4& viewMatrix) {
@@ -70,5 +70,7 @@ void ParticleShaderProgram::enableLight(bool enable) {
 }
 
 void ParticleShaderProgram::setParticlesData(float* range, int itemsCount) {
-    setStorageBuffer(_locations.particlesData, (int)(itemsCount * sizeof(float)), range);
+    int dataSizeInBytes = (int)(itemsCount * sizeof(float));
+    Assert::isTrue(dataSizeInBytes <= maxParticlesDataSizeInBytes);
+    setStorageBuffer(_locations.particlesData, dataSizeInBytes, range);
 }

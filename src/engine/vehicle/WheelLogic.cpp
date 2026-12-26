@@ -310,7 +310,7 @@ float WheelLogic::calculateWheelSmokeRate(Wheel& wheel, float vehicleLinearVeloc
         float projCenterVelocityLength = projCenterVelocity.getLength();
         if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
             float dotProduct = projCenterVelocity.dotProduct(wheel.getFrontNormal()) / projCenterVelocityLength;
-            if (dotProduct < 0.8f) {
+            if (dotProduct < 0.85f) {
                 float skidRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
                 smokeRate += skidRate;
             }

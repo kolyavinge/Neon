@@ -3,6 +3,7 @@
 #include <lib/calc/TransformMatrix4.h>
 #include <lib/system.h>
 #include <model/common/Light.h>
+#include <model/common/Particles.h>
 #include <render/lib/Material.h>
 #include <render/lib/ShaderProgram.h>
 
@@ -29,6 +30,8 @@ class ParticleShaderProgram : public ShaderProgram {
     TransformMatrix4* _viewMatrix;
 
 public:
+    inline static const float maxParticlesCount = 1000;
+    inline static const float maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
     inline static const int circleVerticesCount = 24; // кол-во вершин circleVertices в particle.vert
 
     ParticleShaderProgram();
