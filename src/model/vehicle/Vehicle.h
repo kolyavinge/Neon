@@ -75,6 +75,7 @@ public:
     bool isFrozen();
     void clearAllVelocitiesAndForces();
     void moveByVector(Vector3 v);
+    void updatePrevStateForAllWheels();
     void calculateVelocitiesAfterCollisionToBarrier(Vector3 collisionPoint, Vector3 collisionNormalToVehicle);
     void calculateVelocitiesAfterCollisionToAnotherVehicle(Vector3 collisionPoint, Vector3 collisionNormalToVehicle, Vehicle& anotherVehicle);
 

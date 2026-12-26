@@ -25,6 +25,7 @@ void VehicleUpdater::update(Collection<Vehicle>& vehicles, float dt) {
 
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
+        vehicle.updatePrevStateForAllWheels();
         if (vehicle.isFrozen()) continue;
         _steeringLogic.steer(vehicle);
         bool isShifted = _gearboxLogic.shift(vehicle);

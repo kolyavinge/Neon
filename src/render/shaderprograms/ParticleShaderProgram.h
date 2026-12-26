@@ -30,8 +30,8 @@ class ParticleShaderProgram : public ShaderProgram {
     TransformMatrix4* _viewMatrix;
 
 public:
-    inline static const float maxParticlesCount = 1000;
-    inline static const float maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
+    inline static const int maxParticlesCount = 5000;
+    inline static const int maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
     inline static const int circleVerticesCount = 24; // кол-во вершин circleVertices в particle.vert
 
     ParticleShaderProgram();

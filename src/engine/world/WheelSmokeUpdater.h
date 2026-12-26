@@ -15,8 +15,8 @@ public:
     void update(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection, float dt);
 
 private:
-    void generateNewParticles(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection, float dt);
-    bool generateNewParticlesForWheel(Wheel& wheel, int particlesCount, WorldSegmentCollection& segmentCollection, float dt);
+    void generateNewParticles(Collection<Vehicle>& vehicles, WorldSegmentCollection& segmentCollection);
+    bool generateNewParticlesForWheel(Wheel& wheel, int particlesCount, WorldSegmentCollection& segmentCollection);
     void setParticleAdditionalData(Particles& particles, int particleIndex);
     void updateParticleVelocities(WorldSegmentCollection& segmentCollection, float dt);
 };

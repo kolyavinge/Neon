@@ -269,8 +269,7 @@ void Vehicle::clearAllVelocitiesAndForces() {
     _rigidBody.setLinearVelocity(Vector3());
     _rigidBody.setAngularVelocity(Vector3());
     for (int i = 0; i < Constants::wheelsCount; i++) {
-        Wheel& wheel = getWheel(i);
-        wheel.clearAllVelocitiesAndForces();
+        getWheel(i).clearAllVelocitiesAndForces();
     }
 }
 
@@ -280,6 +279,12 @@ void Vehicle::moveByVector(Vector3 v) {
     Vector3 newCenter = getCenter();
     newCenter.add(v);
     setCenter(newCenter);
+}
+
+void Vehicle::updatePrevStateForAllWheels() {
+    for (int i = 0; i < Constants::wheelsCount; i++) {
+        getWheel(i).updatePrevState();
+    }
 }
 
 void Vehicle::calculateVelocitiesAfterCollisionToBarrier(Vector3 collisionPoint, Vector3 collisionNormalToVehicle) {

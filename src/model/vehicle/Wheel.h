@@ -24,6 +24,17 @@ public:
     SlipRatio(float driven, float linear, float slipRatio);
 };
 
+class WheelState : public Object {
+
+public:
+    bool hasGroundContact;
+    Vector3 groundContactPoint;
+    float skidmarkRate;
+
+    WheelState();
+    void init();
+};
+
 class Wheel : public Object {
 
     VehicleData _data;
@@ -53,6 +64,7 @@ class Wheel : public Object {
     Vector3 _groundContactPoint;
     WorldPrimitive* _groundPrimitive;
     TransformMatrix4 _modelMatrix;
+    WheelState _prevState;
 
 public:
     Wheel();
@@ -114,4 +126,6 @@ public:
     void clearAllVelocitiesAndForces();
     TransformMatrix4& getModelMatrix();
     void calculateModelMatrix(float chassisRotateAngle, Vector3 chassisRotateAxis);
+    WheelState& getPrevState();
+    void updatePrevState();
 };

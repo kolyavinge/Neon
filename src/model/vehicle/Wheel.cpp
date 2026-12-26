@@ -15,6 +15,16 @@ SlipRatio::SlipRatio(float driven, float linear, float slipRatio) {
     value = slipRatio;
 }
 
+WheelState::WheelState() {
+    hasGroundContact = false;
+    skidmarkRate = 0.0f;
+}
+
+void WheelState::init() {
+    hasGroundContact = false;
+    skidmarkRate = 0.0f;
+}
+
 Wheel::Wheel() {
     _position = (WheelPosition)-1; // unset position
     _radius = 0.0f;
@@ -67,6 +77,7 @@ void Wheel::init(WheelPosition position) {
     _centerVelocity.setZero();
     _longitudinalForce.setZero();
     _lateralForce.setZero();
+    _prevState.init();
 }
 
 WheelPosition Wheel::getPosition() {
@@ -327,4 +338,14 @@ void Wheel::calculateModelMatrix(float chassisRotateAngle, Vector3 chassisRotate
         _modelMatrix.mul(steeringRotate);
     }
     _modelMatrix.mul(angularRotate);
+}
+
+WheelState& Wheel::getPrevState() {
+    return _prevState;
+}
+
+void Wheel::updatePrevState() {
+    _prevState.hasGroundContact = _hasGroundContact;
+    _prevState.groundContactPoint = _groundContactPoint;
+    //_prevState.skidmarkRate = _skidmarkRate;
 }
