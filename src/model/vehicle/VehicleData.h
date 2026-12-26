@@ -74,6 +74,8 @@ public:
     float rearWheelRadius;
     float frontWheelWidth;
     float rearWheelWidth;
+    float frontWheelSkidmarkWidth;
+    float rearWheelSkidmarkWidth;
     float wheelTotalBrakingTorqueOneAxle;
     float frontBrakeBias;
     float rearBrakeBias;

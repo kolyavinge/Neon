@@ -74,6 +74,7 @@ void VehicleUpdater::update(Collection<Vehicle>& vehicles, float dt) {
             vehicle.calculateModelMatrixForAllWheels();
         }
         _wheelLogic.calculateWheelsSmokeRate(vehicle);
+        _wheelLogic.calculateWheelsSkidmarkRate(vehicle);
         vehicle.updateLights(dt);
     }
 }

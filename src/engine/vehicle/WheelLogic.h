@@ -31,6 +31,7 @@ public:
         output Vector3& newLeftWheelOutsideNormal,
         output Vector3& newRightWheelOutsideNormal);
     void calculateWheelsSmokeRate(Vehicle& vehicle);
+    void calculateWheelsSkidmarkRate(Vehicle& vehicle);
 
 private:
     void brake(Wheel& wheel, float brakeRatio, float dt);

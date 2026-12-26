@@ -36,7 +36,7 @@ void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
         vehicle.applyForceAtPoint(wheel.getLongitudinalForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getLateralForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getRollingResistanceForce(), applyPoint);
-        vehicle.applyTorque(wheel.getAntiSpinTorque());
+        vehicle.applyTorque(wheel.getAntiSpinTorque()); // TODO попробовать сделать через линейную силу, а не через крутящий момент
     }
     // силы от подвески
     for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {

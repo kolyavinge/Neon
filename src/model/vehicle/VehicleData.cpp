@@ -81,6 +81,8 @@ VehicleData::VehicleData() {
     rearWheelRadius = 0.26f;
     frontWheelWidth = 0.26f;
     rearWheelWidth = 0.37f;
+    frontWheelSkidmarkWidth = frontWheelWidth / 2.0f;
+    rearWheelSkidmarkWidth = rearWheelWidth / 2.0f;
     wheelTotalBrakingTorqueOneAxle = 3500.0f;
     frontBrakeBias = 0.6f;
     rearBrakeBias = 1.0f - frontBrakeBias;

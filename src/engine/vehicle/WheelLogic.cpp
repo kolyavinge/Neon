@@ -321,3 +321,21 @@ float WheelLogic::calculateWheelSmokeRate(Wheel& wheel, float vehicleLinearVeloc
 
     return smokeRate;
 }
+
+void WheelLogic::calculateWheelsSkidmarkRate(Vehicle& vehicle) {
+    for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
+        Wheel& wheel = vehicle.getWheel(wheelIndex);
+        float skidmarkRate = 0.0f;
+        if (wheel.hasGroundContact()) {
+            Vector3 projCenterVelocity = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
+            float projCenterVelocityLength = projCenterVelocity.getLength();
+            if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
+                float dotProduct = projCenterVelocity.dotProduct(wheel.getFrontNormal()) / projCenterVelocityLength;
+                if (dotProduct < 0.9f) {
+                    skidmarkRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
+                }
+            }
+        }
+        wheel.setSkidmarkRate(skidmarkRate);
+    }
+}

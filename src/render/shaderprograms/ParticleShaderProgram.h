@@ -1,5 +1,6 @@
 #pragma once
 
+#include <common/Constants.h>
 #include <lib/calc/TransformMatrix4.h>
 #include <lib/system.h>
 #include <model/common/Light.h>
@@ -31,6 +32,7 @@ class ParticleShaderProgram : public ShaderProgram {
 
 public:
     inline static const int maxParticlesCount = 5000;
+    static_assert (Constants::maxWheelSmokeParticlesCount <= ParticleShaderProgram::maxParticlesCount);
     inline static const int maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
     inline static const int circleVerticesCount = 24; // кол-во вершин circleVertices в particle.vert
 

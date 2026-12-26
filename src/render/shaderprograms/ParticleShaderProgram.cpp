@@ -1,4 +1,3 @@
-#include <common/Constants.h>
 #include <lib/calc/Vector3.h>
 #include <model/common/Particles.h>
 #include <render/lib/UniformArray.h>

@@ -29,6 +29,7 @@ Wheel::Wheel() {
     _position = (WheelPosition)-1; // unset position
     _radius = 0.0f;
     _width = 0.0f;
+    _skidmarkWidth = 0.0f;
     _brakeBias = 0.0f;
     _rotateAngle = 0.0f;
     _steeringAngle = 0.0f;
@@ -36,6 +37,7 @@ Wheel::Wheel() {
     _longitudinalForceBeforeNormalize = 0.0f;
     _lateralForceBeforeNormalize = 0.0f;
     _smokeRate = 0.0f;
+    _skidmarkRate = 0.0f;
     _accumulatedDeflection = 0.0f;
     _slipAngle = 0.0f;
     _hasGroundContact = false;
@@ -49,10 +51,12 @@ void Wheel::init(WheelPosition position) {
     if (isFrontWheel) {
         _radius = _data.frontWheelRadius;
         _width = _data.frontWheelWidth;
+        _skidmarkWidth = _data.frontWheelSkidmarkWidth;
         _brakeBias = _data.frontBrakeBias;
     } else {
         _radius = _data.rearWheelRadius;
         _width = _data.rearWheelWidth;
+        _skidmarkWidth = _data.rearWheelSkidmarkWidth;
         _brakeBias = _data.rearBrakeBias;
     }
     _rotateAngle = 0.0f;
@@ -61,6 +65,7 @@ void Wheel::init(WheelPosition position) {
     _longitudinalForceBeforeNormalize = 0.0f;
     _lateralForceBeforeNormalize = 0.0f;
     _smokeRate = 0.0f;
+    _skidmarkRate = 0.0f;
     _accumulatedDeflection = 0.0f;
     _slipAngle = 0.0f;
     _hasGroundContact = false;
@@ -94,6 +99,10 @@ float Wheel::getRadius() {
 
 float Wheel::getWidth() {
     return _width;
+}
+
+float Wheel::getSkidmarkWidth() {
+    return _skidmarkWidth;
 }
 
 float Wheel::getBrakeBias() {
@@ -237,6 +246,14 @@ void Wheel::setSmokeRate(float smokeRate) {
     _smokeRate = smokeRate;
 }
 
+float Wheel::getSkidmarkRate() {
+    return _skidmarkRate;
+}
+
+void Wheel::setSkidmarkRate(float skidmarkRate) {
+    _skidmarkRate = skidmarkRate;
+}
+
 void Wheel::setForces(
     Vector3 longitudinalForce,
     Vector3 lateralForce,
@@ -347,5 +364,5 @@ WheelState& Wheel::getPrevState() {
 void Wheel::updatePrevState() {
     _prevState.hasGroundContact = _hasGroundContact;
     _prevState.groundContactPoint = _groundContactPoint;
-    //_prevState.skidmarkRate = _skidmarkRate;
+    _prevState.skidmarkRate = _skidmarkRate;
 }

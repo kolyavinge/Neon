@@ -41,6 +41,7 @@ class Wheel : public Object {
     WheelPosition _position;
     float _radius;
     float _width;
+    float _skidmarkWidth;
     float _brakeBias;
     float _rotateAngle;
     float _steeringAngle;
@@ -56,6 +57,7 @@ class Wheel : public Object {
     float _longitudinalForceBeforeNormalize;
     float _lateralForceBeforeNormalize;
     float _smokeRate;
+    float _skidmarkRate;
     float _accumulatedDeflection;
     SlipRatio _slipRatio;
     float _slipAngle;
@@ -73,6 +75,7 @@ public:
     bool isDrive();
     float getRadius();
     float getWidth();
+    float getSkidmarkWidth();
     float getBrakeBias();
     float getRotateAngle();
     Vector3 getPivotAxis();
@@ -100,11 +103,13 @@ public:
     Vector3 getLongitudinalForce();
     Vector3 getLateralForce();
     Vector3 getRollingResistanceForce();
-    Vector3 getAntiSpinTorque(); // TODO попробовать сделать через линейную силу, а не через крутящий момент
+    Vector3 getAntiSpinTorque();
     float getLongitudinalForceBeforeNormalize();
     float getLateralForceBeforeNormalize();
     float getSmokeRate();
     void setSmokeRate(float smokeRate);
+    float getSkidmarkRate();
+    void setSkidmarkRate(float skidmarkRate);
     void setForces(
         Vector3 longitudinalForce,
         Vector3 lateralForce,
