@@ -149,6 +149,15 @@ void Wheel::setOutsideNormal(Vector3 outsideNormal) {
     _outsideNormal = outsideNormal;
 }
 
+Vector3 Wheel::getOutsideRightNormal() {
+    Vector3 result = _outsideNormal;
+    if (_position == WheelPosition::frontLeft || _position == WheelPosition::rearLeft) {
+        result.mul(-1.0f);
+    }
+
+    return result;
+}
+
 Vector3 Wheel::getCenter() {
     return _center;
 }

@@ -19,12 +19,15 @@ WorldSegment::WorldSegment() {
     _id = 0;
     _hasChildren = false;
     _wheelSmokeParticles = nullptr;
+    _skidmarks = nullptr;
 }
 
 WorldSegment::~WorldSegment() {
     // TODO проверить что вызывается после обновления дерева сегментов
     delete _wheelSmokeParticles;
+    delete _skidmarks;
     _wheelSmokeParticles = nullptr;
+    _skidmarks = nullptr;
 }
 
 int WorldSegment::getId() {
@@ -47,7 +50,16 @@ void WorldSegment::initParticles() {
     Assert::isFalse(_hasChildren);
     Assert::isTrue(_wheelSmokeParticles == nullptr);
     _wheelSmokeParticles = new Particles();
-    _wheelSmokeParticles->init(Constants::maxWheelSmokeParticlesCount, Constants::wheelSmokeParticleLifetimeSec, Material(0.2f, 1.0f, 0.0f, 0.0f));
+    _wheelSmokeParticles->init(
+        Constants::maxWheelSmokeParticlesCount,
+        Constants::wheelSmokeParticleLifetimeSec,
+        Material(0.2f, 1.0f, 0.0f, 0.0f));
+}
+
+void WorldSegment::initSkidmarks() {
+    Assert::isFalse(_hasChildren);
+    Assert::isTrue(_skidmarks == nullptr);
+    _skidmarks = new Skidmarks(Material(0.2f, 1.0f, 0.0f, 0.0f));
 }
 
 Collection<WorldPrimitive*>& WorldSegment::getGroundPrimitives() {
@@ -86,6 +98,10 @@ Particles& WorldSegment::getWheelSmokeParticles() {
     return *_wheelSmokeParticles;
 }
 
+Skidmarks& WorldSegment::getSkidmarks() {
+    return *_skidmarks;
+}
+
 Rect2d& WorldSegment::getBoundaryBox() {
     return _boundaryBox;
 }
@@ -94,8 +110,8 @@ Vector3 WorldSegment::getCenter() {
     return _center;
 }
 
-Collection<WorldSegment*>& WorldSegment::getChildSegmentsWithParticles() {
-    return _childSegmentsWithParticles;
+Collection<WorldSegment*>& WorldSegment::getLeafSegments() {
+    return _leafSegments;
 }
 
 void WorldSegment::setGroundPrimitives(Collection<WorldPrimitive>& primitives) {
@@ -160,12 +176,12 @@ void WorldSegment::addLight(Light& light) {
     _lights.add(&light);
 }
 
-void WorldSegment::addChildSegmentWithParticles(WorldSegment& segment) {
-    _childSegmentsWithParticles.add(&segment);
+void WorldSegment::addLeafSegment(WorldSegment& segment) {
+    _leafSegments.add(&segment);
 }
 
-void WorldSegment::addChildSegmentsWithParticles(Collection<WorldSegment*>& segments) {
-    _childSegmentsWithParticles.addRange(segments);
+void WorldSegment::addLeafSegments(Collection<WorldSegment*>& segments) {
+    _leafSegments.addRange(segments);
 }
 
 void WorldSegment::calculateBoundaryBox() {

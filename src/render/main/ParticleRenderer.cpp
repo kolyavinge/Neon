@@ -30,7 +30,7 @@ void ParticleRenderer::renderSegmentParticles(
     ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility, WorldSegment& worldSegment, VisibilityState state) {
     bool withDetails = state > VisibilityState::shape;
     shader.enableLight(withDetails);
-    Collection<WorldSegment*>& segmentsWithParticles = worldSegment.getChildSegmentsWithParticles();
+    Collection<WorldSegment*>& segmentsWithParticles = worldSegment.getLeafSegments();
     if (segmentsWithParticles.getCount() > 0) {
         for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
             renderParticles(shader, objectVisibility, *segmentsWithParticles[i], withDetails);

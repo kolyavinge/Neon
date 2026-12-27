@@ -15,7 +15,8 @@ void WorldSegmentTreeBuilder::build(Track& track, BSPTree<WorldSegment>& segment
     removeEmptySegments(segmentTree);
     setIdForAllSegments(segmentTree);
     joinLightsForSegments(segmentTree);
-    initParticlesForSegments(segmentTree);
+    addLeafSegmentsToParents(segmentTree);
+    initLeafSegments(segmentTree);
 }
 
 void WorldSegmentTreeBuilder::initRoot(WorldSegment& rootSegment) {
@@ -169,18 +170,26 @@ void WorldSegmentTreeBuilder::joinLightsForSegments(BSPTree<WorldSegment>& segme
     }
 }
 
-void WorldSegmentTreeBuilder::initParticlesForSegments(BSPTree<WorldSegment>& segmentTree) {
+void WorldSegmentTreeBuilder::addLeafSegmentsToParents(BSPTree<WorldSegment>& segmentTree) {
     auto searchRec = [&](BSPTreeNode<WorldSegment>* parent, BSPTreeNode<WorldSegment>& child, auto&& self) -> void {
         if (child.isLeaf) {
-            child.data.initParticles();
-            parent->data.addChildSegmentWithParticles(child.data);
+            parent->data.addLeafSegment(child.data);
         } else {
             self(&child, *child.frontNode, self);
             self(&child, *child.backNode, self);
             if (parent != nullptr) {
-                parent->data.addChildSegmentsWithParticles(child.data.getChildSegmentsWithParticles());
+                parent->data.addLeafSegments(child.data.getLeafSegments());
             }
         }
     };
     searchRec(nullptr, segmentTree.getRoot(), searchRec);
+}
+
+void WorldSegmentTreeBuilder::initLeafSegments(BSPTree<WorldSegment>& segmentTree) {
+    Collection<WorldSegment*>& leafSegments = segmentTree.getRoot().data.getLeafSegments();
+    for (int i = 0; i < leafSegments.getCount(); i++) {
+        WorldSegment& segment = *leafSegments[i];
+        segment.initParticles();
+        segment.initSkidmarks();
+    }
 }

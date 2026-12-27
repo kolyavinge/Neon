@@ -5,6 +5,7 @@
 #include <model/common/Light.h>
 #include <model/common/Particles.h>
 #include <model/common/common.h>
+#include <model/world/Skidmarks.h>
 #include <model/world/WorldObject.h>
 #include <model/world/WorldPrimitive.h>
 
@@ -31,7 +32,8 @@ class WorldSegment : public Object {
     List<Line*> _outerCorners;
     List<Light*> _lights;
     Particles* _wheelSmokeParticles;
-    List<WorldSegment*> _childSegmentsWithParticles;
+    Skidmarks* _skidmarks;
+    List<WorldSegment*> _leafSegments;
     Rect2d _boundaryBox;
     Vector3 _center;
 
@@ -43,6 +45,7 @@ public:
     bool hasChildren();
     void setHasChildren(bool value);
     void initParticles();
+    void initSkidmarks();
     Collection<WorldPrimitive*>& getGroundPrimitives();
     Collection<WorldPrimitive*>& getBarrierPrimitives();
     Collection<WorldPrimitive*>& getGroundAndBarrierPrimitives();
@@ -52,9 +55,10 @@ public:
     Collection<Line*>& getOuterCorners();
     Collection<Light*>& getLights();
     Particles& getWheelSmokeParticles();
+    Skidmarks& getSkidmarks();
     Rect2d& getBoundaryBox();
     Vector3 getCenter();
-    Collection<WorldSegment*>& getChildSegmentsWithParticles();
+    Collection<WorldSegment*>& getLeafSegments();
     void setGroundPrimitives(Collection<WorldPrimitive>& primitives);
     void setBarrierPrimitives(Collection<WorldPrimitive>& primitives);
     void setWorldObjects(Collection<WorldObject>& objects);
@@ -65,7 +69,7 @@ public:
     void addWorldObject(WorldObject& object);
     void addOuterCorner(Line& outerCorner);
     void addLight(Light& light);
-    void addChildSegmentWithParticles(WorldSegment& segment);
-    void addChildSegmentsWithParticles(Collection<WorldSegment*>& segments);
+    void addLeafSegment(WorldSegment& segment);
+    void addLeafSegments(Collection<WorldSegment*>& segments);
     void calculateBoundaryBox();
 };

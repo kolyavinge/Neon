@@ -30,5 +30,6 @@ private:
     void removeEmptySegments(BSPTree<WorldSegment>& segmentTree);
     void setIdForAllSegments(BSPTree<WorldSegment>& segmentTree);
     void joinLightsForSegments(BSPTree<WorldSegment>& segmentTree);
-    void initParticlesForSegments(BSPTree<WorldSegment>& segmentTree);
+    void addLeafSegmentsToParents(BSPTree<WorldSegment>& segmentTree);
+    void initLeafSegments(BSPTree<WorldSegment>& segmentTree);
 };

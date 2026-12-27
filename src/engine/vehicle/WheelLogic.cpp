@@ -331,8 +331,9 @@ void WheelLogic::calculateWheelsSkidmarkRate(Vehicle& vehicle) {
             float projCenterVelocityLength = projCenterVelocity.getLength();
             if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
                 float dotProduct = projCenterVelocity.dotProduct(wheel.getFrontNormal()) / projCenterVelocityLength;
-                if (dotProduct < 0.9f) {
+                if (dotProduct < 0.999f) {
                     skidmarkRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
+                    if (skidmarkRate < 0.05f) skidmarkRate = 0.0f;
                 }
             }
         }

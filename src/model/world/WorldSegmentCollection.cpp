@@ -15,5 +15,5 @@ Collection<WorldPrimitive*>& WorldSegmentCollection::getGroundPrimitivesForSprin
 }
 
 Collection<WorldSegment*>& WorldSegmentCollection::getSegmentsWithParticles() {
-    return _segmentTree.getRoot().data.getChildSegmentsWithParticles();
+    return _segmentTree.getRoot().data.getLeafSegments();
 }

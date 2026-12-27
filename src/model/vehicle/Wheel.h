@@ -85,6 +85,7 @@ public:
     void setFrontNormal(Vector3 frontNormal);
     Vector3 getOutsideNormal();
     void setOutsideNormal(Vector3 outsideNormal);
+    Vector3 getOutsideRightNormal();
     Vector3 getCenter();
     void setCenter(Vector3 center);
     Vector3 getCenterVelocity();

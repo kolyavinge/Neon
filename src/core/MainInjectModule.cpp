@@ -20,6 +20,7 @@
 #include <engine/world/GameObjectVisibilityUpdater.h>
 #include <engine/world/GameWorldInitializer.h>
 #include <engine/world/GameWorldUpdater.h>
+#include <engine/world/SkidmarkUpdater.h>
 #include <engine/world/TrackCollection.h>
 #include <engine/world/VehiclesCollisionLogic.h>
 #include <engine/world/VisibilityStateLogic.h>
@@ -70,6 +71,7 @@ void MainInjectModule::init(Binder& binder) {
     binder.bindSingleton<GameObjectVisibilityUpdater>(GameObjectVisibilityUpdater::resolve);
     binder.bindSingleton<GameWorldInitializer>(GameWorldInitializer::resolve);
     binder.bindSingleton<GameWorldUpdater>(GameWorldUpdater::resolve);
+    binder.bindSingleton<SkidmarkUpdater>();
     binder.bindSingleton<TrackCollection>();
     binder.bindSingleton<VehiclesCollisionLogic>();
     binder.bindSingleton<VisibilityStateLogic>();

@@ -6,12 +6,14 @@ GameWorldUpdater::GameWorldUpdater(
     PlayerInputManager& playerInputManager,
     VehicleUpdater& vehicleUpdater,
     WheelSmokeUpdater& wheelSmokeUpdater,
+    SkidmarkUpdater& skidmarkUpdater,
     GameObjectVisibilityUpdater& gameObjectVisibilityUpdater,
     CameraSwitcher& cameraSwitcher,
     VehicleDebuger& vehicleDebuger) :
     _playerInputManager(playerInputManager),
     _vehicleUpdater(vehicleUpdater),
     _wheelSmokeUpdater(wheelSmokeUpdater),
+    _skidmarkUpdater(skidmarkUpdater),
     _gameObjectVisibilityUpdater(gameObjectVisibilityUpdater),
     _cameraSwitcher(cameraSwitcher),
     _vehicleDebuger(vehicleDebuger) {
@@ -22,6 +24,7 @@ void GameWorldUpdater::update(GameWorld& gameWorld) {
     _playerInputManager.update(gameWorld.getPlayerVehicle(), dt);
     _vehicleUpdater.update(gameWorld.getAllVehicles(), dt);
     _wheelSmokeUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection(), dt);
+    _skidmarkUpdater.update(gameWorld.getAllVehicles(), gameWorld.getSegmentCollection());
     // TODO спрятать логику прохода по частицам в отдельный класс
     Collection<WorldSegment*>& segmentsWithParticles = gameWorld.getSegmentCollection().getSegmentsWithParticles();
     for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
