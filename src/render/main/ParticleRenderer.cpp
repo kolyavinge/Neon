@@ -18,26 +18,16 @@ void ParticleRenderer::render(ParticleShaderProgram& shader, IGameObjectVisibili
     for (int segmentIndex = 0; segmentIndex < visibleSegments.getCount(); segmentIndex++) {
         WorldSegment& worldSegment = *visibleSegments[segmentIndex];
         VisibilityState state = objectVisibility.getSegmentVisibilityState(segmentIndex);
-        renderSegmentParticles(shader, objectVisibility, worldSegment, state);
+        bool withDetails = state > VisibilityState::shape;
+        shader.enableLight(withDetails);
+        worldSegment.forEachLeafSegment([&](WorldSegment& leafSegment) {
+            renderParticles(shader, objectVisibility, leafSegment, withDetails);
+        });
     }
     glDisable(GL_BLEND);
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
-}
-
-void ParticleRenderer::renderSegmentParticles(
-    ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility, WorldSegment& worldSegment, VisibilityState state) {
-    bool withDetails = state > VisibilityState::shape;
-    shader.enableLight(withDetails);
-    Collection<WorldSegment*>& segmentsWithParticles = worldSegment.getLeafSegments();
-    if (segmentsWithParticles.getCount() > 0) {
-        for (int i = 0; i < segmentsWithParticles.getCount(); i++) {
-            renderParticles(shader, objectVisibility, *segmentsWithParticles[i], withDetails);
-        }
-    } else {
-        renderParticles(shader, objectVisibility, worldSegment, withDetails);
-    }
 }
 
 void ParticleRenderer::renderParticles(

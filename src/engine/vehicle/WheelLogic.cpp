@@ -280,21 +280,22 @@ void WheelLogic::calculateNormalsBySteeringAngle(
     newRightWheelOutsideNormal.mul(-1.0f);
 }
 
-void WheelLogic::calculateWheelsSmokeRate(Vehicle& vehicle) {
+void WheelLogic::calculateWheelsSmokeAndSkidmarkRate(Vehicle& vehicle) {
     float vehicleLinearVelocity = vehicle.getLinearVelocity().getLength();
     float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
     for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
-        float smokeRate = 0.0f;
+        wheel.setSmokeRate(0.0f);
+        wheel.setSkidmarkRate(0.0f);
         if (wheel.hasGroundContact()) {
-            smokeRate = calculateWheelSmokeRate(wheel, vehicleLinearVelocity, brakeRatio);
+            calculateWheelSmokeAndSkidmarkRate(wheel, vehicleLinearVelocity, brakeRatio);
         }
-        wheel.setSmokeRate(smokeRate);
     }
 }
 
-float WheelLogic::calculateWheelSmokeRate(Wheel& wheel, float vehicleLinearVelocity, float brakeRatio) {
+void WheelLogic::calculateWheelSmokeAndSkidmarkRate(Wheel& wheel, float vehicleLinearVelocity, float brakeRatio) {
     float smokeRate = 0.0f;
+    float skidmarkRate = 0.0f;
 
     if (wheel.isSpinning() && wheel.getAngularVelocity() > 2.0f * Math::pi) {
         const float min = _data.minSmokeRateSlipRatio;
@@ -318,25 +319,9 @@ float WheelLogic::calculateWheelSmokeRate(Wheel& wheel, float vehicleLinearVeloc
     }
 
     smokeRate = Numeric::clamp(smokeRate, 0.0f, 1.0f);
+    skidmarkRate = smokeRate;
+    if (skidmarkRate < 0.05f) skidmarkRate = 0.0f;
 
-    return smokeRate;
-}
-
-void WheelLogic::calculateWheelsSkidmarkRate(Vehicle& vehicle) {
-    for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
-        Wheel& wheel = vehicle.getWheel(wheelIndex);
-        float skidmarkRate = 0.0f;
-        if (wheel.hasGroundContact()) {
-            Vector3 projCenterVelocity = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
-            float projCenterVelocityLength = projCenterVelocity.getLength();
-            if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {
-                float dotProduct = projCenterVelocity.dotProduct(wheel.getFrontNormal()) / projCenterVelocityLength;
-                if (dotProduct < 0.999f) {
-                    skidmarkRate = (1.0f - Math::abs(dotProduct)) * Numeric::clamp(projCenterVelocityLength, 0.0f, 1.0f);
-                    if (skidmarkRate < 0.05f) skidmarkRate = 0.0f;
-                }
-            }
-        }
-        wheel.setSkidmarkRate(skidmarkRate);
-    }
+    wheel.setSmokeRate(smokeRate);
+    wheel.setSkidmarkRate(skidmarkRate);
 }

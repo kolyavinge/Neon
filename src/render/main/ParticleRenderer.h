@@ -23,6 +23,5 @@ public:
     void render(ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility);
 
 private:
-    void renderSegmentParticles(ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility, WorldSegment& worldSegment, VisibilityState state);
     void renderParticles(ParticleShaderProgram& shader, IGameObjectVisibility& objectVisibility, WorldSegment& worldSegment, bool withDetails);
 };

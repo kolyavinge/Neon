@@ -72,4 +72,15 @@ public:
     void addLeafSegment(WorldSegment& segment);
     void addLeafSegments(Collection<WorldSegment*>& segments);
     void calculateBoundaryBox();
+
+    template <class T>
+    void forEachLeafSegment(T&& action) {
+        if (_leafSegments.getCount() > 0) {
+            for (int i = 0; i < _leafSegments.getCount(); i++) {
+                action(*_leafSegments[i]);
+            }
+        } else {
+            action(*this);
+        }
+    }
 };
