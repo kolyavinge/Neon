@@ -32,9 +32,14 @@ void SkidmarkUpdater::update(Collection<Vehicle>& vehicles, WorldSegmentCollecti
             float densityFrom = prevState.skidmarkRate;
             float densityTo = currentSkidmarkRate;
             // prevent z-fighting
-            lineFrom.z += 0.001f;
-            lineTo.z += 0.001f;
-            skidmarks.addSkidmark(wheel.getOutsideRightNormal(), lineFrom, lineTo, densityFrom, densityTo, wheel.getSkidmarkWidth());
+            lineFrom.z += 0.01f;
+            lineTo.z += 0.01f;
+            skidmarks.addSkidmark(
+                vehicle.getChassisUpNormal(),
+                prevState.outsideRightNormal, wheel.getOutsideRightNormal(),
+                lineFrom, lineTo,
+                densityFrom, densityTo,
+                wheel.getSkidmarkWidth());
         }
     }
 }

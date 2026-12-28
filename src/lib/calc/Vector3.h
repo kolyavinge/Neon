@@ -19,6 +19,7 @@ public:
     void setZero();
     bool isZero(float eps = Numeric::epsilonFloat);
     bool equals(Object& v) override;
+    bool equals(Object& v, float eps);
     int getHashCode() override;
     bool lengthEquals(float value, float eps = Numeric::epsilonFloat);
     float getLength();
@@ -51,6 +52,7 @@ public:
 
     static Vector3& getLongest(Collection<Vector3>& vectors);
     static Vector3 getRightNormal(Vector3 front, Vector3 up);
+    static Vector3 getUpNormal(Vector3 right, Vector3 front);
     static Vector3 getAxisOrZero(Vector3 from, Vector3 to);
 
     template<class TAction>

@@ -371,6 +371,7 @@ WheelState& Wheel::getPrevState() {
 }
 
 void Wheel::updatePrevState() {
+    _prevState.outsideRightNormal = getOutsideRightNormal();
     _prevState.hasGroundContact = _hasGroundContact;
     _prevState.groundContactPoint = _groundContactPoint;
     _prevState.skidmarkRate = _skidmarkRate;

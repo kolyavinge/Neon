@@ -27,6 +27,7 @@ public:
 class WheelState : public Object {
 
 public:
+    Vector3 outsideRightNormal;
     bool hasGroundContact;
     Vector3 groundContactPoint;
     float skidmarkRate;

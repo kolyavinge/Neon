@@ -6,23 +6,32 @@ Skidmarks::Skidmarks(Material material) {
     _material = material;
 }
 
-void Skidmarks::addSkidmark(Vector3 rightNormal, Vector3 lineFrom, Vector3 lineTo, float densityFrom, float densityTo, float width) {
+void Skidmarks::addSkidmark(
+    Vector3 groundFrontNormal,
+    Vector3 rightNormalFrom, Vector3 rightNormalTo,
+    Vector3 lineFrom, Vector3 lineTo,
+    float densityFrom, float densityTo,
+    float width) {
     float widthHalf = width / 2.0f;
 
     // points of polygons
     Vector3 leftFrom = lineFrom;
-    leftFrom.subMultiplied(rightNormal, widthHalf);
+    leftFrom.subMultiplied(rightNormalFrom, widthHalf);
 
     Vector3 rightFrom = lineFrom;
-    rightFrom.addMultiplied(rightNormal, widthHalf);
+    rightFrom.addMultiplied(rightNormalFrom, widthHalf);
 
     Vector3 leftTo = lineTo;
-    leftTo.subMultiplied(rightNormal, widthHalf);
+    leftTo.subMultiplied(rightNormalTo, widthHalf);
 
     Vector3 rightTo = lineTo;
-    rightTo.addMultiplied(rightNormal, widthHalf);
+    rightTo.addMultiplied(rightNormalTo, widthHalf);
 
     int dataIndex = getLastSkidmarksDataIndex();
+
+    _skidmarksData[dataIndex++] = groundFrontNormal.x;
+    _skidmarksData[dataIndex++] = groundFrontNormal.y;
+    _skidmarksData[dataIndex++] = groundFrontNormal.z;
 
     // first polygon
     _skidmarksData[dataIndex++] = leftFrom.x;

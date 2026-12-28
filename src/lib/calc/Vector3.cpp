@@ -39,6 +39,14 @@ bool Vector3::equals(Object& v) {
     return x == other.x && y == other.y && z == other.z;
 }
 
+bool Vector3::equals(Object& v, float eps) {
+    Vector3& other = (Vector3&)v;
+    return
+        Numeric::floatEquals(x, other.x, eps) &&
+        Numeric::floatEquals(y, other.y, eps) &&
+        Numeric::floatEquals(z, other.z, eps);
+}
+
 int Vector3::getHashCode() {
     HashCode hash;
     hash.add(x);
@@ -219,6 +227,14 @@ Vector3& Vector3::getLongest(Collection<Vector3>& vectors) {
 Vector3 Vector3::getRightNormal(Vector3 front, Vector3 up) {
     Vector3 result = front;
     result.crossProduct(up);
+    result.normalize();
+
+    return result;
+}
+
+Vector3 Vector3::getUpNormal(Vector3 right, Vector3 front) {
+    Vector3 result = right;
+    result.crossProduct(front);
     result.normalize();
 
     return result;
