@@ -11,8 +11,8 @@ SkidmarkRenderer::SkidmarkRenderer(
 void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibility& objectVisibility) {
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
-    //glEnable(GL_BLEND);
-    //glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     Texture::dummy.bind(GL_TEXTURE0);
     Collection<WorldSegment*>& visibleSegments = objectVisibility.getVisibleSegments();
     for (int segmentIndex = 0; segmentIndex < visibleSegments.getCount(); segmentIndex++) {
@@ -21,7 +21,7 @@ void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibili
         renderSegmentSkidmarks(shader, objectVisibility, worldSegment, state);
     }
     Texture::unbind();
-    //glDisable(GL_BLEND);
+    glDisable(GL_BLEND);
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);
 }

@@ -59,7 +59,6 @@ void WorldSegmentRenderer::renderWorldSegment(
     }
 
     // render ground
-    shader.setAlphaFactor(1.0f);
     shader.useTexture(withDetails);
     shader.enableInstances(false);
     shader.setModelMatrix(TransformMatrix4::identity);

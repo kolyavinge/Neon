@@ -18,7 +18,6 @@ class MainSceneShaderProgram : public ShaderProgram {
         GLint projectionMatrix;
         GLint enableInstances;
         GLuint modelMatrices;
-        GLint alphaFactor;
         GLint useTexture;
         GLint materialAmbient;
         GLint materialDiffuse;
@@ -45,7 +44,6 @@ public:
     void setProjectionMatrix(TransformMatrix4& projectionMatrix);
     void enableInstances(bool enable);
     void setModelMatricesForInstances(List<float>& modelMatrices);
-    void setAlphaFactor(float alphaFactor);
     void useTexture(bool useTexture);
     void setMaterial(Material& material);
     void setGlobalLight(Light& globalLight);

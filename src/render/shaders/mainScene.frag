@@ -7,8 +7,6 @@ in vec3 NormalView;
 in vec4 Color;
 in vec2 TexCoord;
 
-uniform float alphaFactor;
-
 uniform bool useTexture;
 uniform sampler2D ourTexture;
 
@@ -77,7 +75,7 @@ void calculateLightColor(int lightIndex, inout vec3 ambient, inout vec3 diffuse,
 void main() {
     float depthFactor = 1.0 - clamp(length(PositionView) / maxDepth, 0.0, 1.0);
     if (depthFactor == 0.0) {
-        FragColor = vec4(0.0, 0.0, 0.0, alphaFactor);
+        FragColor = vec4(0.0, 0.0, 0.0, 1.0);
         return;
     }
     if (useTexture) {
@@ -92,7 +90,7 @@ void main() {
         for (int lightIndex = 0; lightIndex < lightsCount; lightIndex++) {
             calculateLightColor(lightIndex, ambient, diffuse, specular);
         }
-        FragColor *= vec4(diffuse + specular + ambient, alphaFactor);
+        FragColor *= vec4(diffuse + specular + ambient, 1.0);
     }
     FragColor *= vec4(vec3(1.5), 1.0); // общая контрастность
 }

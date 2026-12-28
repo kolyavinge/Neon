@@ -12,7 +12,6 @@ void MainSceneShaderProgram::initAfterLink() {
     _locations.projectionMatrix = getUniformLocation("projectionMatrix");
     _locations.enableInstances = getUniformLocation("enableInstances");
     _locations.modelMatrices = createStorageBuffer(0, Constants::maxWorldObjectsCountInSegment * TransformMatrix4::sizeInBytes);
-    _locations.alphaFactor = getUniformLocation("alphaFactor");
     _locations.useTexture = getUniformLocation("useTexture");
     _locations.materialAmbient = getUniformLocation("material.ambient");
     _locations.materialDiffuse = getUniformLocation("material.diffuse");
@@ -58,10 +57,6 @@ void MainSceneShaderProgram::enableInstances(bool enable) {
 void MainSceneShaderProgram::setModelMatricesForInstances(List<float>& modelMatrices) {
     Assert::isTrue((modelMatrices.getCount() / TransformMatrix4::itemsCount) < Constants::maxWorldObjectsCountInSegment);
     setStorageBuffer(_locations.modelMatrices, modelMatrices);
-}
-
-void MainSceneShaderProgram::setAlphaFactor(float alphaFactor) {
-    setFloat32(_locations.alphaFactor, alphaFactor);
 }
 
 void MainSceneShaderProgram::useTexture(bool useTexture) {
