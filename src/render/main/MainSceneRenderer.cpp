@@ -5,6 +5,7 @@
 MainSceneRenderer::MainSceneRenderer(
     WorldSegmentRenderer& worldSegmentRenderer,
     VehicleRenderer& vehicleRenderer,
+    SkidmarkRenderer& skidmarkRenderer,
     ParticleRenderer& particleRenderer,
     BackgroundRenderer& backgroundRenderer,
     DebugRenderer& debugRenderer,
@@ -12,10 +13,12 @@ MainSceneRenderer::MainSceneRenderer(
     RenderDebuger& renderDebuger) :
     _worldSegmentRenderer(worldSegmentRenderer),
     _vehicleRenderer(vehicleRenderer),
+    _skidmarkRenderer(skidmarkRenderer),
     _particleRenderer(particleRenderer),
     _backgroundRenderer(backgroundRenderer),
     _debugRenderer(debugRenderer),
     _mainSceneShader(shaderProgramCollection.mainScene),
+    _skidmarkShader(shaderProgramCollection.skidmark),
     _particleShader(shaderProgramCollection.particle),
     _renderDebuger(renderDebuger) {
 }
@@ -38,6 +41,14 @@ void MainSceneRenderer::render(
     _worldSegmentRenderer.render(_mainSceneShader, objectVisibility);
     _vehicleRenderer.render(_mainSceneShader, vehicles, objectVisibility);
     _mainSceneShader.unuse();
+
+    // skidmarks
+    _skidmarkShader.use();
+    _skidmarkShader.setViewMatrix(camera.getViewMatrix());
+    _skidmarkShader.setProjectionMatrix(camera.getProjectionMatrix());
+    _skidmarkShader.setGlobalLight(globalLight);
+    _skidmarkRenderer.render(_skidmarkShader, objectVisibility);
+    _skidmarkShader.unuse();
 
     // particles
     _particleShader.use();

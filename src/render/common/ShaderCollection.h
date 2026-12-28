@@ -18,6 +18,7 @@ public:
     Shader mainSceneBackgroundFragment;
     Shader particleVertex;
     Shader particleFragment;
+    Shader skidmarkVertex;
 
     static ShaderCollection* resolve(Resolver& resolver) {
         return new ShaderCollection(

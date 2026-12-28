@@ -11,6 +11,9 @@
 class ParticleShaderProgram : public ShaderProgram {
 
     inline static const int maxLightsCount = 20; // есть в particle.vert
+    inline static const int maxParticlesCount = 5000;
+    static_assert (Constants::maxWheelSmokeParticlesCount <= ParticleShaderProgram::maxParticlesCount);
+    inline static const int maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
 
     struct {
         GLint viewMatrix;
@@ -31,9 +34,6 @@ class ParticleShaderProgram : public ShaderProgram {
     TransformMatrix4* _viewMatrix;
 
 public:
-    inline static const int maxParticlesCount = 5000;
-    static_assert (Constants::maxWheelSmokeParticlesCount <= ParticleShaderProgram::maxParticlesCount);
-    inline static const int maxParticlesDataSizeInBytes = maxParticlesCount * Particles::dataElementsCount * sizeof(float);
     inline static const int circleVerticesCount = 24; // кол-во вершин circleVertices в particle.vert
 
     ParticleShaderProgram();

@@ -10,50 +10,50 @@ void Skidmarks::addSkidmark(Vector3 rightNormal, Vector3 lineFrom, Vector3 lineT
     float widthHalf = width / 2.0f;
 
     // points of polygons
-    Vector3 leftLineFrom = lineFrom;
-    leftLineFrom.subMultiplied(rightNormal, widthHalf);
+    Vector3 leftFrom = lineFrom;
+    leftFrom.subMultiplied(rightNormal, widthHalf);
 
-    Vector3 rightLineFrom = lineFrom;
-    rightLineFrom.addMultiplied(rightNormal, widthHalf);
+    Vector3 rightFrom = lineFrom;
+    rightFrom.addMultiplied(rightNormal, widthHalf);
 
-    Vector3 leftLineTo = lineTo;
-    leftLineTo.subMultiplied(rightNormal, widthHalf);
+    Vector3 leftTo = lineTo;
+    leftTo.subMultiplied(rightNormal, widthHalf);
 
-    Vector3 rightLineTo = lineTo;
-    rightLineTo.addMultiplied(rightNormal, widthHalf);
+    Vector3 rightTo = lineTo;
+    rightTo.addMultiplied(rightNormal, widthHalf);
 
     int dataIndex = getLastSkidmarksDataIndex();
 
     // first polygon
-    _skidmarksData[dataIndex++] = leftLineFrom.x;
-    _skidmarksData[dataIndex++] = leftLineFrom.y;
-    _skidmarksData[dataIndex++] = leftLineFrom.z;
+    _skidmarksData[dataIndex++] = leftFrom.x;
+    _skidmarksData[dataIndex++] = leftFrom.y;
+    _skidmarksData[dataIndex++] = leftFrom.z;
     _skidmarksData[dataIndex++] = densityFrom;
 
-    _skidmarksData[dataIndex++] = rightLineFrom.x;
-    _skidmarksData[dataIndex++] = rightLineFrom.y;
-    _skidmarksData[dataIndex++] = rightLineFrom.z;
+    _skidmarksData[dataIndex++] = rightFrom.x;
+    _skidmarksData[dataIndex++] = rightFrom.y;
+    _skidmarksData[dataIndex++] = rightFrom.z;
     _skidmarksData[dataIndex++] = densityFrom;
 
-    _skidmarksData[dataIndex++] = rightLineTo.x;
-    _skidmarksData[dataIndex++] = rightLineTo.y;
-    _skidmarksData[dataIndex++] = rightLineTo.z;
+    _skidmarksData[dataIndex++] = rightTo.x;
+    _skidmarksData[dataIndex++] = rightTo.y;
+    _skidmarksData[dataIndex++] = rightTo.z;
     _skidmarksData[dataIndex++] = densityTo;
 
     // second polygon
-    _skidmarksData[dataIndex++] = leftLineFrom.x;
-    _skidmarksData[dataIndex++] = leftLineFrom.y;
-    _skidmarksData[dataIndex++] = leftLineFrom.z;
+    _skidmarksData[dataIndex++] = leftFrom.x;
+    _skidmarksData[dataIndex++] = leftFrom.y;
+    _skidmarksData[dataIndex++] = leftFrom.z;
     _skidmarksData[dataIndex++] = densityFrom;
 
-    _skidmarksData[dataIndex++] = rightLineTo.x;
-    _skidmarksData[dataIndex++] = rightLineTo.y;
-    _skidmarksData[dataIndex++] = rightLineTo.z;
+    _skidmarksData[dataIndex++] = rightTo.x;
+    _skidmarksData[dataIndex++] = rightTo.y;
+    _skidmarksData[dataIndex++] = rightTo.z;
     _skidmarksData[dataIndex++] = densityTo;
 
-    _skidmarksData[dataIndex++] = leftLineTo.x;
-    _skidmarksData[dataIndex++] = leftLineTo.y;
-    _skidmarksData[dataIndex++] = leftLineTo.z;
+    _skidmarksData[dataIndex++] = leftTo.x;
+    _skidmarksData[dataIndex++] = leftTo.y;
+    _skidmarksData[dataIndex++] = leftTo.z;
     _skidmarksData[dataIndex++] = densityTo;
 
     if (_skidmarksCount < Constants::maxSkidmarksCountInSegment) {
@@ -65,6 +65,10 @@ void Skidmarks::addSkidmark(Vector3 rightNormal, Vector3 lineFrom, Vector3 lineT
     if (_lastSkidmarkIndex == Constants::maxSkidmarksCountInSegment) {
         _lastSkidmarkIndex = 0;
     }
+}
+
+int Skidmarks::getSkidmarksCount() {
+    return _skidmarksCount;
 }
 
 float* Skidmarks::getSkidmarksData() {

@@ -8,3 +8,4 @@ IDR_SHADER_MAINSCENE_FRAG           TEXTFILE "src\\render\\shaders\\mainScene.fr
 IDR_SHADER_MAINSCENEBACKGROUND_FRAG TEXTFILE "src\\render\\shaders\\mainSceneBackground.frag"
 IDR_SHADER_PARTICLE_VERT            TEXTFILE "src\\render\\shaders\\particle.vert"
 IDR_SHADER_PARTICLE_FRAG            TEXTFILE "src\\render\\shaders\\particle.frag"
+IDR_SHADER_SKIDMARK_VERT            TEXTFILE "src\\render\\shaders\\skidmark.vert"

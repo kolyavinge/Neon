@@ -22,4 +22,9 @@ void ShaderProgramCollection::initAllPrograms() {
     shaders.add(&_shaderCollection.particleVertex);
     shaders.add(&_shaderCollection.particleFragment);
     particle.init(shaders);
+
+    shaders.clear();
+    shaders.add(&_shaderCollection.skidmarkVertex);
+    shaders.add(&_shaderCollection.mainSceneFragment);
+    skidmark.init(shaders);
 }

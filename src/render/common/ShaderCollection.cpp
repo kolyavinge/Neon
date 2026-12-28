@@ -15,6 +15,7 @@ void ShaderCollection::loadAllShaders() {
     loadShader(IDR_SHADER_MAINSCENEBACKGROUND_FRAG, ShaderType::fragment, output mainSceneBackgroundFragment);
     loadShader(IDR_SHADER_PARTICLE_VERT, ShaderType::vertex, output particleVertex);
     loadShader(IDR_SHADER_PARTICLE_FRAG, ShaderType::fragment, output particleFragment);
+    loadShader(IDR_SHADER_SKIDMARK_VERT, ShaderType::vertex, output skidmarkVertex);
 }
 
 void ShaderCollection::loadShader(int shaderResourceId, ShaderType shaderType, output Shader& shader) {

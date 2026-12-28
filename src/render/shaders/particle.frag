@@ -9,7 +9,7 @@ in vec3 Color;
 in float ParticleSize;
 
 void main() {
-    // мягкие края частицы
+    // РјВ¤РіРєРёРµ РєСЂР°В¤ С‡Р°СЃС‚РёС†С‹
     float centerDist = clamp(length(PositionView - CenterPositionView) / ParticleSize, 0.0, 1.0);
     float alpha = (1.0 - centerDist) * Lifetime;
     FragColor = vec4(Color, alpha);

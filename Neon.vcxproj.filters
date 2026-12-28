@@ -387,6 +387,12 @@
     <ClCompile Include="src\model\world\Skidmarks.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\render\main\SkidmarkRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\render\shaderprograms\SkidmarkShaderProgram.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\lib\Object.h">
@@ -845,6 +851,12 @@
     <ClInclude Include="src\model\world\Skidmarks.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\render\main\SkidmarkRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\render\shaderprograms\SkidmarkShaderProgram.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\common\Resource.rc">
@@ -858,5 +870,6 @@
     <None Include="src\render\shaders\simple.vert" />
     <None Include="src\render\shaders\particle.frag" />
     <None Include="src\render\shaders\particle.vert" />
+    <None Include="src\render\shaders\skidmark.vert" />
   </ItemGroup>
 </Project>

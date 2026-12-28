@@ -9,7 +9,7 @@ out float ParticleSize;
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
 
-const int dataElementsCount = 5; // есть в Particles.h
+const int dataElementsCount = 5; // РµСЃС‚СЊ РІ Particles.h
 layout (std430, binding = 1) readonly buffer particlesDataBuffer {
     float particlesData[];
 };
@@ -24,7 +24,7 @@ uniform struct {
     vec3 color;
 } globalLight;
 
-const int maxLightsCount = 20; // есть в ParticleShaderProgram
+const int maxLightsCount = 20; // РµСЃС‚СЊ РІ ParticleShaderProgram
 uniform struct {
     vec3 positionView;
     vec3 directionView;
