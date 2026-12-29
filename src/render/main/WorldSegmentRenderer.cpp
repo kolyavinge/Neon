@@ -73,9 +73,6 @@ void WorldSegmentRenderer::renderWorldSegment(
 
     // render objects
     shader.enableInstances(true);
-    if (!withDetails) {
-        Texture::dummy.bind(0);
-    }
     Collection<WorldObjectKindInfo>& objectKindInfo = worldSegment.getWorldObjectKindInfo();
     for (int objectKindIndex = 0; objectKindIndex < objectKindInfo.getCount(); objectKindIndex++) {
         WorldObjectKindInfo& info = objectKindInfo[objectKindIndex];
@@ -89,13 +86,10 @@ void WorldSegmentRenderer::renderWorldSegment(
         for (int meshIndex = 0; meshIndex < objectRenderModel.getMeshesCount(); meshIndex++) {
             RenderMesh& mesh = objectRenderModel.getMesh(meshIndex);
             if (withDetails) {
-                //glEnable(GL_BLEND);
-                //glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
                 mesh.texture->bind(0);
                 shader.setMaterial(mesh.material);
             }
             _vaoRenderer.renderInstances(mesh.vao, info.count);
-            //glDisable(GL_BLEND);
         }
     }
 }
