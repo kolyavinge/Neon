@@ -117,13 +117,25 @@ void DebugRenderer::renderVehicleWheels(Vehicle& vehicle) {
         glEnd();
         glPopMatrix();
 
-        // road friction force
+        // rolling resistance force
         glColor3f(1.0f, 0.0f, 0.0f);
         glPushMatrix();
         glTranslatef(wheel.getCenter());
         glBegin(GL_LINES);
         glVertex3f(0.0f, 0.0f, 0.0f);
         force = wheel.getRollingResistanceForce();
+        force.div(_forceDivider);
+        glVertex3f(force);
+        glEnd();
+        glPopMatrix();
+
+        // skidding force
+        glColor3f(1.0f, 0.0f, 0.0f);
+        glPushMatrix();
+        glTranslatef(wheel.getCenter());
+        glBegin(GL_LINES);
+        glVertex3f(0.0f, 0.0f, 0.0f);
+        force = wheel.getSkiddingForce();
         force.div(_forceDivider);
         glVertex3f(force);
         glEnd();

@@ -81,6 +81,8 @@ public:
     float rearBrakeBias;
     float maxSteeringAngle;
     float minRollingResistanceCoeff;
+    float skiddingCoeff;
+    float minSkiddingForce;
     float antiSpinCoeff;
     float wheelInertia;
     float tireStiffness;
@@ -111,7 +113,6 @@ public:
     float optimalSlipRatioTo;
 
     VehicleData();
-    //float getRollingResistanceCoeff(float linearVelocityNormalizedProjection);
     float getLongitudinalForceCoeff(int wheelIndex, float slipRatio);
     float getLateralForceCoeff(int wheelIndex, float slipAngle);
     float getLongitudinalForceMaxCoeff(int wheelIndex);

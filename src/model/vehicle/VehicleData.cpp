@@ -88,6 +88,8 @@ VehicleData::VehicleData() {
     rearBrakeBias = 1.0f - frontBrakeBias;
     maxSteeringAngle = UnitConverter::degreesToRadians(30.0f);
     minRollingResistanceCoeff = 0.025f;
+    skiddingCoeff = 200.0f;
+    minSkiddingForce = 1000.0f;
     antiSpinCoeff = 2000.0f;
     wheelInertia = 1.2f;
     tireStiffness = 50000.0f;
@@ -137,11 +139,6 @@ VehicleData::VehicleData() {
     optimalSlipRatioFrom = optimalSlipRatio - 0.05f;
     optimalSlipRatioTo = optimalSlipRatio + 0.05f;
 }
-
-//float VehicleData::getRollingResistanceCoeff(float linearVelocityNormalizedProjection) { TODO удалить
-//    float friction = (1.0f - linearVelocityNormalizedProjection) * 500.0f;
-//    return Math::max(friction, minRollingResistanceCoeff);
-//}
 
 float VehicleData::getLongitudinalForceCoeff(int wheelIndex, float slipRatio) {
     return _longitudinalForceCurve[wheelIndex].getValue(slipRatio);

@@ -235,6 +235,10 @@ Vector3 Wheel::getRollingResistanceForce() {
     return _rollingResistanceForce;
 }
 
+Vector3 Wheel::getSkiddingForce() {
+    return _skiddingForce;
+}
+
 Vector3 Wheel::getAntiSpinTorque() {
     return _antiSpinTorque;
 }
@@ -267,12 +271,14 @@ void Wheel::setForces(
     Vector3 longitudinalForce,
     Vector3 lateralForce,
     Vector3 rollingResistanceForce,
+    Vector3 skiddingForce,
     Vector3 antiSpinTorque,
     float longitudinalForceBeforeNormalize,
     float lateralForceBeforeNormalize) {
     _longitudinalForce = longitudinalForce;
     _lateralForce = lateralForce;
     _rollingResistanceForce = rollingResistanceForce;
+    _skiddingForce = skiddingForce;
     _antiSpinTorque = antiSpinTorque;
     _longitudinalForceBeforeNormalize = longitudinalForceBeforeNormalize;
     _lateralForceBeforeNormalize = lateralForceBeforeNormalize;
@@ -286,6 +292,7 @@ void Wheel::clearAllForces() {
     _longitudinalForce.setZero();
     _lateralForce.setZero();
     _rollingResistanceForce.setZero();
+    _skiddingForce.setZero();
     _antiSpinTorque.setZero();
     _longitudinalForceBeforeNormalize = 0.0f;
     _lateralForceBeforeNormalize = 0.0f;

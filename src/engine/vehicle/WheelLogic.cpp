@@ -199,6 +199,21 @@ Vector3 WheelLogic::calculateRollingResistanceForce(Wheel& wheel, float vehicleF
     return rollingResistanceForce;
 }
 
+Vector3 WheelLogic::calculateSkiddingForce(Wheel& wheel, Vector3 vehicleLinearVelocity) {
+    Vector3 skiddingForce;
+    float vehicleLinearVelocityLength = vehicleLinearVelocity.getLength();
+    if (Numeric::floatEquals(vehicleLinearVelocityLength, 0.0f, Constants::linearVelocityEps)) return skiddingForce;
+    float dotProduct = Math::abs(vehicleLinearVelocity.dotProduct(wheel.getOutsideRightNormal()) / vehicleLinearVelocityLength);
+    if (dotProduct < 0.9f) return skiddingForce;
+    skiddingForce = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
+    if (skiddingForce.isZero()) return skiddingForce;
+    skiddingForce.normalize();
+    float force = -1.0f * Math::max(_data.skiddingCoeff * dotProduct * vehicleLinearVelocityLength, _data.minSkiddingForce);
+    skiddingForce.mul(force);
+
+    return skiddingForce;
+}
+
 Vector3 WheelLogic::calculateAntiSpinTorque(Vector3 vehicleAngularVelocity) {
     Vector3 force = vehicleAngularVelocity;
     force.mul(-_data.antiSpinCoeff);

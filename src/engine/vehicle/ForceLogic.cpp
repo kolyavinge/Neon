@@ -36,6 +36,7 @@ void ForceLogic::applyForces(Vehicle& vehicle, float dt) {
         vehicle.applyForceAtPoint(wheel.getLongitudinalForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getLateralForce(), applyPoint);
         vehicle.applyForceAtPoint(wheel.getRollingResistanceForce(), applyPoint);
+        vehicle.applyForceAtPoint(wheel.getSkiddingForce(), applyPoint);
         vehicle.applyTorque(wheel.getAntiSpinTorque()); // TODO попробовать сделать через линейную силу, а не через крутящий момент
     }
     // силы от подвески
@@ -123,11 +124,13 @@ void ForceLogic::calculateWheelForces(Vehicle& vehicle, float dt) {
         Vector3 longitudinalForce = _wheelLogic.calculateLongitudinalForce(wheel, vehicleLinearVelocity, chassisFrontNormal, springForce, dt);
         Vector3 lateralForce = _wheelLogic.calculateLateralForce(wheel, vehicleLinearVelocity, springForce);
         Vector3 rollingResistanceForce = _wheelLogic.calculateRollingResistanceForce(wheel, vehicleFrontLinearVelocity);
+        Vector3 skiddingForce = _wheelLogic.calculateSkiddingForce(wheel, vehicleLinearVelocity);
         Vector3 antiSpinTorque = _wheelLogic.calculateAntiSpinTorque(vehicle.getAngularVelocity());
         float longitudinalForceBeforeNormalize = longitudinalForce.getLength();
         float lateralForceBeforeNormalize = lateralForce.getLength();
         _wheelLogic.normalizeLongitudinalAndLateralForces(longitudinalForce, lateralForce, springForce, wheel.getPosition());
-        wheel.setForces(longitudinalForce, lateralForce, rollingResistanceForce, antiSpinTorque, longitudinalForceBeforeNormalize, lateralForceBeforeNormalize);
+        wheel.setForces(
+            longitudinalForce, lateralForce, rollingResistanceForce, skiddingForce, antiSpinTorque, longitudinalForceBeforeNormalize, lateralForceBeforeNormalize);
     }
 }
 

@@ -54,6 +54,7 @@ class Wheel : public Object {
     Vector3 _longitudinalForce;
     Vector3 _lateralForce;
     Vector3 _rollingResistanceForce;
+    Vector3 _skiddingForce;
     Vector3 _antiSpinTorque;
     float _longitudinalForceBeforeNormalize;
     float _lateralForceBeforeNormalize;
@@ -105,6 +106,7 @@ public:
     Vector3 getLongitudinalForce();
     Vector3 getLateralForce();
     Vector3 getRollingResistanceForce();
+    Vector3 getSkiddingForce();
     Vector3 getAntiSpinTorque();
     float getLongitudinalForceBeforeNormalize();
     float getLateralForceBeforeNormalize();
@@ -116,6 +118,7 @@ public:
         Vector3 longitudinalForce,
         Vector3 lateralForce,
         Vector3 rollingResistanceForce,
+        Vector3 skiddingForce,
         Vector3 antiSpinTorque,
         float longitudinalForceBeforeNormalize,
         float lateralForceBeforeNormalize);
