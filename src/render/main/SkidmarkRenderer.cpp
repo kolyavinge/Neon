@@ -17,7 +17,7 @@ void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibili
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     shader.useTexture(true);
-    _skidmarkTexture.bind(GL_TEXTURE0);
+    _skidmarkTexture.bind(0);
     Collection<WorldSegment*>& visibleSegments = objectVisibility.getVisibleSegments();
     for (int segmentIndex = 0; segmentIndex < visibleSegments.getCount(); segmentIndex++) {
         WorldSegment& worldSegment = *visibleSegments[segmentIndex];

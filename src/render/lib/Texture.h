@@ -26,6 +26,6 @@ public:
     GLuint getId();
     GLint getWidth();
     GLint getHeight();
-    void bind(GLenum textureIndex);
+    void bind(GLuint textureIndex);
     static void unbind();
 };

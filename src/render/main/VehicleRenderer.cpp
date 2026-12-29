@@ -15,7 +15,7 @@ void VehicleRenderer::render(MainSceneShaderProgram& shader, Collection<Vehicle>
     glEnable(GL_DEPTH_TEST);
     shader.enableInstances(false);
     shader.useTexture(false);
-    Texture::dummy.bind(GL_TEXTURE0);
+    Texture::dummy.bind(0);
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
         VisibilityState state = objectVisibility.getVehicleVisibilityState(vehicle);

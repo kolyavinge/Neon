@@ -66,7 +66,7 @@ void WorldSegmentRenderer::renderWorldSegment(
     for (int meshIndex = 0; meshIndex < groundRenderModel.getMeshesCount(); meshIndex++) {
         RenderMesh& mesh = groundRenderModel.getMesh(meshIndex);
         if (withDetails) {
-            mesh.texture->bind(GL_TEXTURE0);
+            mesh.texture->bind(0);
             shader.setMaterial(mesh.material);
         }
         _vaoRenderer.render(mesh.vao);
@@ -75,7 +75,7 @@ void WorldSegmentRenderer::renderWorldSegment(
     // render objects
     shader.enableInstances(true);
     if (!withDetails) {
-        Texture::dummy.bind(GL_TEXTURE0);
+        Texture::dummy.bind(0);
     }
     Collection<WorldObjectKindInfo>& objectKindInfo = worldSegment.getWorldObjectKindInfo();
     for (int objectKindIndex = 0; objectKindIndex < objectKindInfo.getCount(); objectKindIndex++) {
@@ -92,7 +92,7 @@ void WorldSegmentRenderer::renderWorldSegment(
             if (withDetails) {
                 //glEnable(GL_BLEND);
                 //glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-                mesh.texture->bind(GL_TEXTURE0);
+                mesh.texture->bind(0);
                 shader.setMaterial(mesh.material);
             }
             _vaoRenderer.renderInstances(mesh.vao, info.count);
