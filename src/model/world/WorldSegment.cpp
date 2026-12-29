@@ -23,7 +23,6 @@ WorldSegment::WorldSegment() {
 }
 
 WorldSegment::~WorldSegment() {
-    // TODO проверить что вызывается после обновления дерева сегментов
     delete _wheelSmokeParticles;
     delete _skidmarks;
     _wheelSmokeParticles = nullptr;

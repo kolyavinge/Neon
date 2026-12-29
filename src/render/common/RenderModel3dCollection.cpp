@@ -1,3 +1,4 @@
+#include <lib/Log.h>
 #include <model/common/common.h>
 #include <model/vehicle/VehicleData.h>
 #include <render/common/RenderModel3dCollection.h>
@@ -69,7 +70,9 @@ void RenderModel3dCollection::loadAllModels() {
             modelPath = models3dDirectory;
             modelPath.append(getModelNameFrom(kind, state));
             if (!_fileSystem.fileExists(modelPath)) {
-                // TODO log
+                char buf[1024];
+                modelPath.getCharPointer(buf, 1024);
+                Log::printWarning("3d model file does not exist: %s", buf);
                 continue;
             }
             _model3dLoader.load(modelPath, output tmpModel);
