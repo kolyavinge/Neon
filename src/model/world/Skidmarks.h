@@ -39,17 +39,5 @@ public:
     Material& getMaterial();
 
 private:
-    bool tryAppendToLast(
-        Vector3 groundFrontNormal,
-        Vector3 rightNormalFrom, Vector3 rightNormalTo,
-        Vector3 lineFrom, Vector3 lineTo,
-        float densityTo,
-        float width);
-    void addNew(
-        Vector3 groundFrontNormal,
-        Vector3 rightNormalFrom, Vector3 rightNormalTo,
-        Vector3 lineFrom, Vector3 lineTo,
-        float densityFrom, float densityTo,
-        float width);
     int getLastSkidmarksDataIndex();
 };
