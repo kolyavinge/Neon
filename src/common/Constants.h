@@ -34,7 +34,7 @@ public:
     inline static const int wheelSmokeRateParticlesCount = 50;
     inline static const int maxWheelSmokeParticlesCount = 100 * wheelSmokeRateParticlesCount; // есть static_assert в ParticleShaderProgram
     inline static const float wheelSmokeParticleLifetimeSec = 3.0f;
-    inline static const int maxSkidmarksCountInSegment = 1000;
+    inline static const int maxSkidmarksCountInSegment = 5000;
     inline static const int wheelsCount = 4;
     inline static const int oneAxleWheelsCount = 2;
     inline static const float lockedWheelSlipRatio = 1.0f;

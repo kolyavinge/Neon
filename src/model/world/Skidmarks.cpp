@@ -12,18 +12,70 @@ void Skidmarks::addSkidmark(
     Vector3 lineFrom, Vector3 lineTo,
     float densityFrom, float densityTo,
     float width) {
+    bool appended = tryAppendToLast(groundFrontNormal, rightNormalFrom, rightNormalTo, lineFrom, lineTo, densityTo, width);
+    if (!appended) {
+        addNew(groundFrontNormal, rightNormalFrom, rightNormalTo, lineFrom, lineTo, densityFrom, densityTo, width);
+    }
+}
+
+bool Skidmarks::tryAppendToLast(
+    Vector3 groundFrontNormal,
+    Vector3 rightNormalFrom, Vector3 rightNormalTo,
+    Vector3 lineFrom, Vector3 lineTo,
+    float densityTo,
+    float width) {
+    return false;
+    int dataIndex = getLastSkidmarksDataIndex();
+    dataIndex -= Constants::wheelsCount * skidmarkDataLength;
+    if (dataIndex < 0) return false;
+    Vector3 lastGroundFrontNormal(_skidmarksData[dataIndex], _skidmarksData[dataIndex + 1], _skidmarksData[dataIndex + 2]);
+    dataIndex += 3;
+    if (!groundFrontNormal.isCollinear(lastGroundFrontNormal)) return false;
+    float widthHalf = width / 2.0f;
+    Vector3 leftFrom = lineFrom;
+    leftFrom.subMultiplied(rightNormalFrom, widthHalf);
+    Vector3 rightFrom = lineFrom;
+    rightFrom.addMultiplied(rightNormalFrom, widthHalf);
+    dataIndex += 4 * dataElementsOnVertex; // skip four points
+    int lastRightToDataIndex = dataIndex;
+    Vector3 lastRightTo(_skidmarksData[dataIndex], _skidmarksData[dataIndex + 1], _skidmarksData[dataIndex + 2]);
+    dataIndex += 3;
+    if (!rightFrom.equals(lastRightTo, 0.01f)) return false;
+    dataIndex++; // skip density
+    int lastLeftToDataIndex = dataIndex;
+    Vector3 lastLeftTo(_skidmarksData[dataIndex], _skidmarksData[dataIndex + 1], _skidmarksData[dataIndex + 2]);
+    if (!leftFrom.equals(lastLeftTo, 0.01f)) return false;
+    Vector3 leftTo = lineTo;
+    leftTo.subMultiplied(rightNormalTo, widthHalf);
+    Vector3 rightTo = lineTo;
+    rightTo.addMultiplied(rightNormalTo, widthHalf);
+    _skidmarksData[lastRightToDataIndex++] = rightTo.x;
+    _skidmarksData[lastRightToDataIndex++] = rightTo.y;
+    _skidmarksData[lastRightToDataIndex++] = rightTo.z;
+    _skidmarksData[lastRightToDataIndex] = densityTo;
+    _skidmarksData[lastLeftToDataIndex++] = leftTo.x;
+    _skidmarksData[lastLeftToDataIndex++] = leftTo.y;
+    _skidmarksData[lastLeftToDataIndex++] = leftTo.z;
+    _skidmarksData[lastLeftToDataIndex] = densityTo;
+
+    return true;
+}
+
+void Skidmarks::addNew(
+    Vector3 groundFrontNormal,
+    Vector3 rightNormalFrom, Vector3 rightNormalTo,
+    Vector3 lineFrom, Vector3 lineTo,
+    float densityFrom, float densityTo,
+    float width) {
     float widthHalf = width / 2.0f;
 
     // points of polygons
     Vector3 leftFrom = lineFrom;
     leftFrom.subMultiplied(rightNormalFrom, widthHalf);
-
     Vector3 rightFrom = lineFrom;
     rightFrom.addMultiplied(rightNormalFrom, widthHalf);
-
     Vector3 leftTo = lineTo;
     leftTo.subMultiplied(rightNormalTo, widthHalf);
-
     Vector3 rightTo = lineTo;
     rightTo.addMultiplied(rightNormalTo, widthHalf);
 
