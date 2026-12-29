@@ -4,16 +4,20 @@
 #include <render/main/SkidmarkRenderer.h>
 
 SkidmarkRenderer::SkidmarkRenderer(
+    TextureCollection& textureCollection,
     VAORenderer& vaoRenderer) :
+    _skidmarkTexture(textureCollection.skidmark),
     _vaoRenderer(vaoRenderer) {
 }
 
 void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibility& objectVisibility) {
+    glDepthMask(GL_FALSE);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    Texture::dummy.bind(GL_TEXTURE0);
+    shader.useTexture(true);
+    _skidmarkTexture.bind(GL_TEXTURE0);
     Collection<WorldSegment*>& visibleSegments = objectVisibility.getVisibleSegments();
     for (int segmentIndex = 0; segmentIndex < visibleSegments.getCount(); segmentIndex++) {
         WorldSegment& worldSegment = *visibleSegments[segmentIndex];
@@ -24,6 +28,7 @@ void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibili
     glDisable(GL_BLEND);
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
 }
 
 void SkidmarkRenderer::renderSegmentSkidmarks(

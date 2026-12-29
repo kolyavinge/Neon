@@ -22,6 +22,10 @@ void TextureCollection::loadAllTextures() {
     loadWorldPrimitiveTextures(L"asphalt1.png", WorldPrimitiveKind::asphalt1);
     loadWorldPrimitiveTextures(L"asphalt2.png", WorldPrimitiveKind::asphalt2);
     loadWorldPrimitiveTextures(L"asphalt3.png", WorldPrimitiveKind::asphalt3);
+
+    String texturePath = texturesDirectory;
+    texturePath.append(L"skidmark.png");
+    _textureLoader.loadTexture(texturePath, TextureWrapMode::clampToEdge, TextureWrapMode::clampToEdge, output skidmark);
 }
 
 Texture& TextureCollection::getByWorldPrimitiveKind(WorldPrimitiveKind kind) {

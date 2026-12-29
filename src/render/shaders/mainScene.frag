@@ -6,6 +6,7 @@ in vec3 PositionView;
 in vec3 NormalView;
 in vec4 Color;
 in vec2 TexCoord;
+in float TexAlpha;
 
 uniform bool useTexture;
 uniform sampler2D ourTexture;
@@ -80,6 +81,7 @@ void main() {
     }
     if (useTexture) {
         FragColor = texture(ourTexture, TexCoord);
+        FragColor.a = TexAlpha;
     } else {
         FragColor = Color;
     }

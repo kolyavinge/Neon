@@ -8,6 +8,7 @@ SkidmarkShaderProgram::SkidmarkShaderProgram() {
 void SkidmarkShaderProgram::initAfterLink() {
     _locations.viewMatrix = getUniformLocation("viewMatrix");
     _locations.projectionMatrix = getUniformLocation("projectionMatrix");
+    _locations.useTexture = getUniformLocation("useTexture");
     _locations.materialAmbient = getUniformLocation("material.ambient");
     _locations.materialDiffuse = getUniformLocation("material.diffuse");
     _locations.materialSpecular = getUniformLocation("material.specular");
@@ -37,6 +38,10 @@ void SkidmarkShaderProgram::setViewMatrix(TransformMatrix4& viewMatrix) {
 
 void SkidmarkShaderProgram::setProjectionMatrix(TransformMatrix4& projectionMatrix) {
     setTransformMatrix4(_locations.projectionMatrix, projectionMatrix);
+}
+
+void SkidmarkShaderProgram::useTexture(bool useTexture) {
+    setBoolean(_locations.useTexture, useTexture);
 }
 
 void SkidmarkShaderProgram::setMaterial(Material& material) {

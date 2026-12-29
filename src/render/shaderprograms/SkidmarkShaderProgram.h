@@ -15,6 +15,7 @@ class SkidmarkShaderProgram : public ShaderProgram {
     struct {
         GLint viewMatrix;
         GLint projectionMatrix;
+        GLint useTexture;
         GLint materialAmbient;
         GLint materialDiffuse;
         GLint materialSpecular;
@@ -38,6 +39,7 @@ public:
     SkidmarkShaderProgram();
     void setViewMatrix(TransformMatrix4& viewMatrix);
     void setProjectionMatrix(TransformMatrix4& projectionMatrix);
+    void useTexture(bool useTexture);
     void setMaterial(Material& material);
     void setGlobalLight(Light& globalLight);
     void addLights(Collection<Light*>& lights);

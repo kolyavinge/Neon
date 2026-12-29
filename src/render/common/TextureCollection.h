@@ -19,6 +19,8 @@ public:
             resolver.resolve<TextureLoader>());
     }
 
+    Texture skidmark;
+
     TextureCollection(
         AssetsDirectory& assetsDirectory,
         TextureLoader& textureLoader);

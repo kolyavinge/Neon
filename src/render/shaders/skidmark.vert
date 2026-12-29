@@ -4,6 +4,7 @@ out vec3 PositionView;
 out vec3 NormalView;
 out vec4 Color;
 out vec2 TexCoord;
+out float TexAlpha;
 
 uniform mat4 viewMatrix;
 uniform mat4 projectionMatrix;
@@ -18,6 +19,16 @@ const int skidmarkDataLength = dataElementsBeforeFirstVertex + polygonsOnSkidmar
 layout (std430, binding = 2) readonly buffer skidmarksDataBuffer {
     float skidmarksData[];
 };
+
+const vec2 texCoords[] = vec2[6]
+(
+    vec2(0.0, 0.0),
+    vec2(1.0, 0.0),
+    vec2(1.0, 1.0),
+    vec2(0.0, 0.0),
+    vec2(1.0, 1.0),
+    vec2(1.0, 0.0)
+);
 
 void main() {
     mat4 modelViewMatrix = viewMatrix;
@@ -36,7 +47,7 @@ void main() {
         1.0);
     PositionView = vec3(modelViewMatrix * position);
     NormalView = normalize(normalMatrix * normal);
-    Color = vec4(0.0, 0.0, 0.0, skidmarksData[dataIndex + 3]);
-    //TexCoord = in_TexCoord;
+    TexCoord = texCoords[gl_VertexID];
+    TexAlpha = skidmarksData[dataIndex + 3];
     gl_Position = modelViewProjectionMatrix * position;
 }

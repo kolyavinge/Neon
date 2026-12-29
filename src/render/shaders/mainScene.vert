@@ -9,6 +9,7 @@ out vec3 PositionView;
 out vec3 NormalView;
 out vec4 Color;
 out vec2 TexCoord;
+out float TexAlpha;
 
 uniform mat4 modelMatrix;
 uniform mat4 viewMatrix;
@@ -28,5 +29,6 @@ void main() {
     NormalView = normalize(normalMatrix * in_Normal);
     Color = in_Color;
     TexCoord = in_TexCoord;
+    TexAlpha = 1.0;
     gl_Position = modelViewProjectionMatrix * vec4(in_Position, 1.0);
 }
