@@ -28,7 +28,6 @@ void VehicleRenderer::render(MainSceneShaderProgram& shader, Collection<Vehicle>
         }
         render(shader, vehicle);
     }
-    Texture::unbind();
     glDisable(GL_DEPTH_TEST);
 }
 

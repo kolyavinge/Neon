@@ -44,7 +44,6 @@ void WorldSegmentRenderer::render(MainSceneShaderProgram& shader, IGameObjectVis
         VisibilityState state = objectVisibility.getSegmentVisibilityState(segmentIndex);
         renderWorldSegment(shader, objectVisibility, worldSegment, state);
     }
-    Texture::unbind();
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);
 }

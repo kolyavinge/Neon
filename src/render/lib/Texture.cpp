@@ -53,7 +53,3 @@ GLint Texture::getHeight() {
 void Texture::bind(GLuint textureIndex) {
     glBindTextureUnit(textureIndex, _id);
 }
-
-void Texture::unbind() {
-    glBindTextureUnit(0, 0);
-}

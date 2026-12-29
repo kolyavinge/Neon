@@ -24,7 +24,6 @@ void SkidmarkRenderer::render(SkidmarkShaderProgram& shader, IGameObjectVisibili
         VisibilityState state = objectVisibility.getSegmentVisibilityState(segmentIndex);
         renderSegmentSkidmarks(shader, objectVisibility, worldSegment, state);
     }
-    Texture::unbind();
     glDisable(GL_BLEND);
     glDisable(GL_CULL_FACE);
     glDisable(GL_DEPTH_TEST);

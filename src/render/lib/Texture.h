@@ -27,5 +27,4 @@ public:
     GLint getWidth();
     GLint getHeight();
     void bind(GLuint textureIndex);
-    static void unbind();
 };
