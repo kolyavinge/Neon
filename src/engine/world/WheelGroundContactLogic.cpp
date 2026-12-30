@@ -50,6 +50,9 @@ bool WheelGroundContactLogic::resolveWheelGroundContacts(Vehicle& vehicle) {
 
 bool WheelGroundContactLogic::wheelHasSameGroundContact(
     bool isVehicleStopped, bool hasNewGroundContact, Wheel& wheel, WorldPrimitive& groundPrimitive, Vector3 newGroundContactPoint) {
+    // алгоритм поиска точки пересечения колеса с землей не будет выдавать одну и ту же точку, если колесо стоит на месте
+    // по этому проверяем, равна ли новая точка и предыдущая (с заданной точностью)
+    // если равна, то считаем что колесо не двигалось
     return
         isVehicleStopped &&
         hasNewGroundContact &&

@@ -131,7 +131,6 @@ public:
     Vector3 getGroundContactPoint();
     WorldPrimitive* getGroundPrimitive();
     void setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPrimitive);
-    bool isFrozen();
     bool isSpinning();
     void clearAllVelocitiesAndForces();
     TransformMatrix4& getModelMatrix();

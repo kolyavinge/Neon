@@ -57,10 +57,6 @@ float Spring::getLength() {
     return _currentLength;
 }
 
-bool Spring::isFrozen() {
-    return Numeric::floatEquals(_prevLength - _currentLength, 0.0f, 1e-3f);
-}
-
 float Spring::getSpringForce() {
     return _springForce + _antiRollForce;
 }

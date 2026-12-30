@@ -250,21 +250,6 @@ bool Vehicle::allWheelsHaveGroundContact() {
     return result;
 }
 
-bool Vehicle::isFrozen() {
-    return
-        !_drivingInputData.anyInput() &&
-        Numeric::floatEquals(_rigidBody.getLinearVelocity().getLength(), 0.0f, Constants::linearVelocityEps) &&
-        Numeric::floatEquals(_rigidBody.getAngularVelocity().getLength(), 0.0f, Constants::angularVelocityEps) &&
-        _wheels[(int)WheelPosition::frontLeft].isFrozen() &&
-        _wheels[(int)WheelPosition::frontRight].isFrozen() &&
-        _wheels[(int)WheelPosition::rearLeft].isFrozen() &&
-        _wheels[(int)WheelPosition::rearRight].isFrozen() &&
-        _springs[(int)WheelPosition::frontLeft].isFrozen() &&
-        _springs[(int)WheelPosition::frontRight].isFrozen() &&
-        _springs[(int)WheelPosition::rearLeft].isFrozen() &&
-        _springs[(int)WheelPosition::rearRight].isFrozen();
-}
-
 void Vehicle::clearAllVelocitiesAndForces() {
     _rigidBody.setLinearVelocity(Vector3());
     _rigidBody.setAngularVelocity(Vector3());

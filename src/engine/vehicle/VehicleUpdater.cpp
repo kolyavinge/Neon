@@ -26,7 +26,6 @@ void VehicleUpdater::update(Collection<Vehicle>& vehicles, float dt) {
     for (int i = 0; i < vehicles.getCount(); i++) {
         Vehicle& vehicle = vehicles[i];
         vehicle.updatePrevStateForAllWheels();
-        if (vehicle.isFrozen()) continue;
         _steeringLogic.steer(vehicle);
         bool isShifted = _gearboxLogic.shift(vehicle);
         if (isShifted) {
@@ -48,7 +47,7 @@ void VehicleUpdater::update(Collection<Vehicle>& vehicles, float dt) {
             _wheelLogic.updateFrontAndOutsideNormals(vehicle);
             _engineLogic.synchEngineAndWheels(vehicle);
         } else {
-            // сбрасываем на предыдущую, машинка будет заморожена (frozen)
+            // сбрасываем на предыдущую
             vehicle.resetToPrevPosition();
             vehicle.calculatePositionForAllSprings();
             vehicle.clearAllVelocitiesAndForces();

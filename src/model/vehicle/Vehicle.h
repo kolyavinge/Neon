@@ -72,7 +72,6 @@ public:
     void updateLights(float dt);
     float getAverageDriveWheelsRpm();
     bool allWheelsHaveGroundContact();
-    bool isFrozen();
     void clearAllVelocitiesAndForces();
     void moveByVector(Vector3 v);
     void updatePrevStateForAllWheels();

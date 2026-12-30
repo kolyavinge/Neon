@@ -332,13 +332,6 @@ void Wheel::setGroundContactPoint(Vector3 groundPoint, WorldPrimitive* groundPri
     _groundPrimitive = groundPrimitive;
 }
 
-bool Wheel::isFrozen() {
-    return
-        _hasGroundContact &&
-        Numeric::floatEquals(_angularVelocity, 0.0f, Constants::angularVelocityEps) &&
-        Numeric::floatEquals(_centerVelocity.getLength(), 0.0f, Constants::linearVelocityEps);
-}
-
 bool Wheel::isSpinning() {
     return !Numeric::floatEquals(_angularVelocity, 0.0f, Constants::angularVelocityEps);
 }

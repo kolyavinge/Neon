@@ -38,7 +38,7 @@ public:
     inline static const int wheelsCount = 4;
     inline static const int oneAxleWheelsCount = 2;
     inline static const float lockedWheelSlipRatio = 1.0f;
-    inline static const float linearVelocityEps = 0.1f;
+    inline static const float linearVelocityEps = 0.01f;
     inline static const float angularVelocityEps = UnitConverter::degreesToRadians(2.0f);
     inline static const float slipAngleEps = UnitConverter::degreesToRadians(0.1f);
 };
