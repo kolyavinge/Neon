@@ -119,13 +119,8 @@ float WheelLogic::calculateSlipAngle(Wheel& wheel, Vector3 vehicleLinearVelocity
 Vector3 WheelLogic::calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal, float springForce, float dt) {
     Vector3 longitudinalForce;
     if (wheel.isSpinning()) {
-        // колесо вращается - силу ориентируем по нормали колеса
         longitudinalForce = wheel.getGroundPrimitive()->getProjectedVector(wheel.getFrontNormal());
-    } else {
-        // колесо заблокировано - силу ориентируем по скорости машины
-        longitudinalForce = wheel.getGroundPrimitive()->getProjectedVector(vehicleLinearVelocity);
     }
-
     if (longitudinalForce.isZero()) return longitudinalForce;
     longitudinalForce.normalize();
     float maxForce = springForce * _data.getLongitudinalForceMaxCoeff((int)wheel.getPosition());
@@ -156,11 +151,6 @@ Vector3 WheelLogic::calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLine
     float resultForce = Math::lerp(slowVelocityForce, fastVelocityForce, blendFactor);
     if (blendFactor > 0.9f && maxForce > 0) {
         accumulatedDeflection = fastVelocityForce / _data.tireStiffness;
-    }
-
-    if (!wheel.isSpinning()) {
-        // колесо заблокировано и скользит - сила всегда направлена против скорости
-        Numeric::setNegativeSign(output resultForce);
     }
     longitudinalForce.mul(resultForce);
     wheel.setAccumulatedDeflection(accumulatedDeflection);
@@ -199,16 +189,22 @@ Vector3 WheelLogic::calculateRollingResistanceForce(Wheel& wheel, float vehicleF
     return rollingResistanceForce;
 }
 
-Vector3 WheelLogic::calculateSkiddingForce(Wheel& wheel, Vector3 vehicleLinearVelocity) {
+Vector3 WheelLogic::calculateSkiddingForce(Wheel& wheel, Vector3 vehicleLinearVelocity, float brakeRatio) {
     Vector3 skiddingForce;
     float vehicleLinearVelocityLength = vehicleLinearVelocity.getLength();
     if (Numeric::floatEquals(vehicleLinearVelocityLength, 0.0f, Constants::linearVelocityEps)) return skiddingForce;
-    float dotProduct = Math::abs(vehicleLinearVelocity.dotProduct(wheel.getOutsideRightNormal()) / vehicleLinearVelocityLength);
-    if (dotProduct < 0.9f) return skiddingForce;
+    float force = 0.0f;
+    if (wheel.isSpinning()) {
+        float dotProduct = Math::abs(vehicleLinearVelocity.dotProduct(wheel.getOutsideRightNormal()) / vehicleLinearVelocityLength);
+        if (dotProduct < 0.9f) return skiddingForce;
+        force = -1.0f * Math::max(_data.skiddingCoeff * dotProduct * vehicleLinearVelocityLength, _data.minSkiddingForce);
+    } else if (brakeRatio > 0.0f) { // blocked by brakes
+        // линейная скорость не равна нулю (проверили выше)
+        force = -1.0f * Math::max(_data.skiddingCoeff * vehicleLinearVelocityLength, _data.minSkiddingForce);
+    }
     skiddingForce = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
     if (skiddingForce.isZero()) return skiddingForce;
     skiddingForce.normalize();
-    float force = -1.0f * Math::max(_data.skiddingCoeff * dotProduct * vehicleLinearVelocityLength, _data.minSkiddingForce);
     skiddingForce.mul(force);
 
     return skiddingForce;
@@ -321,7 +317,7 @@ void WheelLogic::calculateWheelSmokeAndSkidmarkRate(Wheel& wheel, float vehicleL
         smokeRate = _data.smokeRateBlockedWheel; // blocked by brakes
     }
 
-    if (smokeRate < 1.0f) {
+    if (smokeRate < 1.0f && Math::abs(vehicleLinearVelocity) > _data.minLinearVelocityForSmokeBlockedWheel) {
         Vector3 projCenterVelocity = wheel.getGroundPrimitive()->getProjectedVector(wheel.getCenterVelocity());
         float projCenterVelocityLength = projCenterVelocity.getLength();
         if (!Numeric::floatEquals(projCenterVelocityLength, 0.0f, Constants::linearVelocityEps)) {

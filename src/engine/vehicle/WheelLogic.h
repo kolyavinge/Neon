@@ -20,7 +20,7 @@ public:
     Vector3 calculateLongitudinalForce(Wheel& wheel, Vector3 vehicleLinearVelocity, Vector3 chassisFrontNormal, float springForce, float dt);
     Vector3 calculateLateralForce(Wheel& wheel, Vector3 vehicleLinearVelocity, float springForce);
     Vector3 calculateRollingResistanceForce(Wheel& wheel, float vehicleFrontLinearVelocity);
-    Vector3 calculateSkiddingForce(Wheel& wheel, Vector3 vehicleLinearVelocity);
+    Vector3 calculateSkiddingForce(Wheel& wheel, Vector3 vehicleLinearVelocity, float brakeRatio);
     Vector3 calculateAntiSpinTorque(Vector3 vehicleAngularVelocity);
     void normalizeLongitudinalAndLateralForces(inoutput Vector3& longitudinalForce, inoutput Vector3& lateralForce, float springForce, WheelPosition position);
     void updateFrontAndOutsideNormals(Vehicle& vehicle);

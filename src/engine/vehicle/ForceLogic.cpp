@@ -111,6 +111,7 @@ void ForceLogic::calculateWheelForces(Vehicle& vehicle, float dt) {
     Vector3 vehicleLinearVelocity = vehicle.getLinearVelocity();
     Vector3 chassisFrontNormal = vehicle.getChassisFrontNormal();
     float vehicleFrontLinearVelocity = vehicleLinearVelocity.dotProduct(chassisFrontNormal);
+    float brakeRatio = vehicle.getDrivingInputData().getBrakeRatio();
     for (int wheelIndex = 0; wheelIndex < Constants::wheelsCount; wheelIndex++) {
         Wheel& wheel = vehicle.getWheel(wheelIndex);
         wheel.clearAllForces();
@@ -124,7 +125,7 @@ void ForceLogic::calculateWheelForces(Vehicle& vehicle, float dt) {
         Vector3 longitudinalForce = _wheelLogic.calculateLongitudinalForce(wheel, vehicleLinearVelocity, chassisFrontNormal, springForce, dt);
         Vector3 lateralForce = _wheelLogic.calculateLateralForce(wheel, vehicleLinearVelocity, springForce);
         Vector3 rollingResistanceForce = _wheelLogic.calculateRollingResistanceForce(wheel, vehicleFrontLinearVelocity);
-        Vector3 skiddingForce = _wheelLogic.calculateSkiddingForce(wheel, vehicleLinearVelocity);
+        Vector3 skiddingForce = _wheelLogic.calculateSkiddingForce(wheel, vehicleLinearVelocity, brakeRatio);
         Vector3 antiSpinTorque = _wheelLogic.calculateAntiSpinTorque(vehicle.getAngularVelocity());
         float longitudinalForceBeforeNormalize = longitudinalForce.getLength();
         float lateralForceBeforeNormalize = lateralForce.getLength();
