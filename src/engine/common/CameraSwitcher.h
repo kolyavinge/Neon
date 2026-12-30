@@ -32,6 +32,7 @@ class CameraSwitcher : public Object {
 
 public:
     CameraSwitcher();
+    ~CameraSwitcher();
     void init(Camera& camera, CameraViews initView);
     void switchTo(CameraViews view, CameraSwitchModes mode = CameraSwitchModes::smooth);
     void switchToNextView();

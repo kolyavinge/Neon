@@ -34,6 +34,15 @@ CameraSwitcher::CameraSwitcher() {
     _rearSwitchModes[(int)CameraViews::right] = CameraSwitchModes::smooth;
 }
 
+CameraSwitcher::~CameraSwitcher() {
+    for (int i = 0; i < _frontViews.getCount(); i++) {
+        delete _frontViews[i];
+    }
+    for (int i = 0; i < _rearViews.getCount(); i++) {
+        delete _rearViews[i];
+    }
+}
+
 void CameraSwitcher::init(Camera& camera, CameraViews initView) {
     _camera = &camera;
     switchTo(initView, CameraSwitchModes::immediately);
